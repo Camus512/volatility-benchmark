@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.pytest_cache/
+*.npz
+*.npy
+*.bin
+.DS_Store
+private/
+.ruff_cache/
+catboost_info/

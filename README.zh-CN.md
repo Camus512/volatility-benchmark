@@ -1,0 +1,47 @@
+# Volatility Benchmark · 波动率预测对照实验
+
+**[在线体验中文版](https://camus512.github.io/volatility-benchmark/#lang=zh)** · [English](README.md) · [研究方法与复现细节](METHOD.md) · [下载离线版](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
+
+五个模型给同一只股票打分，意见越不一致，是否越有助于预测它接下来 20 个交易日的波动？我们用 15 种算法做了两组对照。
+
+[![加入分歧后，15 种算法中有 14 种的平均绝对误差下降。点击查看中文交互图。](docs/preview.png)](https://camus512.github.io/volatility-benchmark/#lang=zh)
+
+## 先看两个问题
+
+**同一个模型，多给一项信息有用吗？** 固定算法与样本，加入分歧后再训练。15 个模型中有 14 个的平均绝对误差（MAE）下降。[XGBoost](https://camus512.github.io/volatility-benchmark/#lang=zh&model=XGBoost) 降幅最大，约 0.71%。采用随机傅里叶特征近似的核岭回归误差略有上升。
+
+**信息相同，换算法有用吗？** 普通最小二乘回归（OLS）自己也能利用分歧，它的 MAE 从 79.845 降到 79.411 日基点。[ExtraTrees](https://camus512.github.io/volatility-benchmark/#lang=zh&vs=ols) 进一步降到 79.038，约低 0.47%。14 个对手中有 8 个误差更低，经过多重比较校正后，没有一个达到显著优于 OLS 的参考标准。
+
+**试一试**　先看全样本的 MAE 冠军，再切换到 [RMSE](https://camus512.github.io/volatility-benchmark/#lang=zh&metric=rmse&model=LinearSVR)。RMSE 会把大误差放大，这时 LinearSVR 排在第一。选择评价指标，等于先决定哪类错误更值得在意。
+
+## 怎样控制变量
+
+- **目标**　收盘后预测未来 20 个简单日收益率的总体标准差。单位是日基点，不年化。1 个基点等于 0.01 个百分点。
+- **特征**　过去 20 日波动率及其平方、平均打分在当日股票池中的中心化排名及其绝对值，以及五个底层模型打分标准差的百分位 D。五个 LightGBM 只改变训练行抽样种子。
+- **对照**　去掉 D 时将标准化后的该列置零，保留列数与其他输入，重新训练。15 种算法 × 2 套特征 × 3 个股票池 × 3 个测试年份，共 270 次拟合。
+- **时间**　沪深 300、中证 500、中证 1000 分池训练。从 2023 年开始逐年扩充训练集，评估 2024、2025 和 2026 年部分时段。最后一个预测日为 2026 年 11 月 18 日，最后一个收盘价为 12 月 16 日。
+- **样本**　656 个预测日，共 1,145,933 条股票日观测。每天先在股票池内等权，再对三个股票池和各日期等权。相邻 20 日窗口大量重叠，不能把每条观测当成一次独立试验。
+- **统计**　按年做 5,000 次配对循环分块自助抽样，分别使用 20 日和 40 日块。每种块长对 29 项检验做 Holm 校正。图中 95% 区间为逐项区间，p 值经过校正。分年份、分股票池和 RMSE 结果只作描述。
+
+这些年份已用于早期探索。每种算法使用一组固定配置，排名会随年份、评价指标和采样方式变化。预测误差的变化无法证明能获得投资收益。
+
+## 自己复算
+
+用 Python 3.9 或更高版本即可从每日汇总重算排名，无需下载行情或安装第三方库。
+
+```bash
+git clone https://github.com/Camus512/volatility-benchmark.git
+cd volatility-benchmark
+python3 -m volbench
+python3 -m volbench --pool csi500 --year 2025
+python3 -m volbench --demo
+python3 -m unittest discover -s tests
+```
+
+也可以照着[模拟文件](examples/pairs.csv)准备自己的 CSV。每行需要日期、资产、真实值、基准预测、候选预测，使用相同单位。运行 `python3 -m volbench --csv my_forecasts.csv --block 20`，文件只在本机读取。`gain` 为正代表候选模型的 MAE 更低。
+
+自带工具对单个股票池的日期进行 2,000 次配对循环分块抽样。可用日期不足两块时不报区间。完整研究的分年抽样、多重检验和重新训练步骤见[复现指南](METHOD.md#reproduction)。
+
+[每日误差](data/daily.csv) · [全部排名](data/summary.csv) · [配对统计](data/intervals.csv) · [训练窗口](data/windows.csv) · [贡献指南](CONTRIBUTING.md)
+
+代码采用 [MIT 许可](LICENSE)。仓库只发布汇总结果，不含逐股行情、逐股预测或模型权重。底层数据由原提供者规定使用条件。

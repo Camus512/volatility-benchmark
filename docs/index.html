@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volatility Benchmark · 15 models, one extra signal</title>
+<meta name="description" content="Does model disagreement help predict volatility? Compare 15 models across three CSI universes, inspect paired tests and export the results.">
+<meta property="og:title" content="Does model disagreement help predict volatility?">
+<meta property="og:description" content="15 models, 270 fits and a controlled feature test. See where a simple linear model holds up.">
+<meta property="og:image" content="https://camus512.github.io/volatility-benchmark/preview.png">
+<meta property="og:url" content="https://camus512.github.io/volatility-benchmark/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121e33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23121e33'/%3E%3Cpath d='M7 10l8 13 10-17' fill='none' stroke='%23bdff8b' stroke-width='4'/%3E%3C/svg%3E">
+<style>:root{--ink:#121e33;--jade:#b8fa84;--paper:#f5f7fa;--gray:#54657b;--line:#dce3eb;--blue:#285be1;--red:#b3442a;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:0}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffac40;outline-offset:2px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1160px,91%);margin:auto}
+header{background:var(--ink);color:white}
+nav,.brand,.links,.head,.controls,.tools,.selects,footer,.part{display:flex;align-items:center;gap:18px}
+nav,.head,.controls,.part{justify-content:space-between}
+nav{height:69px;border-bottom:1px solid #344258}
+.brand{letter-spacing:-.5px;font-weight:660;font-size:19px;gap:10px}
+.brand svg{color:var(--jade)}
+.links{font-size:14px;color:#dce6f6;gap:24px}
+#language{min-width:57px;border:1px solid #55627a;font-size:13px;padding:4px 8px;border-radius:7px}
+#language:hover{background:#324357}
+.hero{padding:45px 0 50px;display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:6%}
+.kicker,.tag{font:600 12px/1.4 var(--mono);letter-spacing:1.2px;color:var(--jade)}
+h1{font-size:clamp(36px,4.04vw,57px);max-width:670px;line-height:1.045;letter-spacing:-2.25px;margin:15px 0}
+.deck{font-size:16px;max-width:560px;color:#c7d4e8;line-height:1.55}
+.results{background:#1d2c45;border:1px solid #374864;padding:24px 28px;border-radius:16px}
+.resultLabel{color:#c4d3ec;font-size:11px}
+.fact{display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:center;line-height:1.25;margin:14px 0}
+.big{font-size:23px;letter-spacing:-1.2px;color:#c3d0e6;font-variant-numeric:tabular-nums}
+.big b{font-size:48px;color:var(--jade);font-weight:610;letter-spacing:-2px;padding-right:3px}
+.fact:nth-of-type(3) b{color:white}
+.fact p{font-size:14px;letter-spacing:-.15px}
+.strip{display:flex;gap:4px;margin-top:9px}
+.strip i{display:block;flex:1;background:#54657e;height:10px;border-radius:2px}
+.strip i.yes{background:var(--jade)}
+.results small{display:block;color:#bbc9e1;font-size:12px;border-top:1px solid #41516b;padding-top:14px}
+.head{margin:30px 0 21px}
+h2{font-size:28px;letter-spacing:-1px}
+.tools{gap:10px}
+.tools button{padding:8px 12px;background:white;border:1px solid #cbd5e3;border-radius:8px;font-weight:550;font-size:13px}
+.tools button:hover,.tools #csv{color:var(--blue);border-color:#b8cfee}
+.tools #csv:hover{background:#e6efff}
+.segments{background:#e3e9f1;display:flex;padding:4px;gap:2px;border-radius:10px}
+.segments button{font-size:14px;font-weight:600;color:#435671;padding:9px 16px;border-radius:7px}
+.segments button[aria-pressed=true]{background:white;color:#214fbe;box-shadow:0 1px 4px #263c641c}
+.selects{gap:15px}
+label{display:flex;align-items:center;color:var(--gray);gap:8px;font-size:13px}
+select{border:1px solid #ced7e5;border-radius:8px;font-size:14px;padding:9px 11px;background:white;color:var(--ink);font-weight:550}
+.help,.panel p,.notes p{font-size:14px;color:var(--gray);line-height:1.6}
+.help{margin:16px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(320px,1fr);gap:20px;align-items:start}
+.panel{border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 4px #13284903;padding:24px}
+h3{font-weight:650;font-size:19px;letter-spacing:-.45px;margin-bottom:6px}
+.row{display:grid;grid-template-columns:25px minmax(106px,1.3fr) 68px minmax(80px,2.7fr) 72px;gap:10px;align-items:center;width:100%;text-align:left;padding:0 9px}
+.labels{margin-top:17px;height:33px;font:600 12px/1 var(--mono);color:#54657b;letter-spacing:-.15px}
+.right{text-align:right}
+.center{text-align:center}
+button.row{height:41px;border-top:1px solid #edf0f6;font-size:14px;font-weight:580}
+button.row:hover{background:#f3f6fc}
+button.row[aria-pressed=true]{background:#eaf1ff;color:#174ac1;border-radius:5px;box-shadow:inset 3px 0 var(--blue)}
+.n,.num,.pct,.stat,.leader b,.range{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.n{font-size:12px;color:#64748b;font-weight:400}
+.num,.pct{font-size:13px}
+.track{position:relative;height:24px;margin:0 8px}
+.track:after{content:'';position:absolute;left:50%;top:0;height:100%;background:#9caec7;width:1px}
+.track i{position:absolute;top:6px;height:12px;background:#4878ef;border-radius:2px}
+.row[aria-pressed=true] i{background:#174ace}
+.row .track i.neg{background:#d97754}
+.pos{color:#2054c5}
+.neg{color:var(--red)}
+.panel .foot{font-size:12px;padding-top:14px;border-top:1px solid #e6ebf3}
+aside{display:grid;gap:18px}
+.tag{color:#3a64c7;font-size:11px}
+.detail h3{font-size:26px;margin:7px 0 12px;letter-spacing:-1px}
+.detail .arrow{color:#6f829f;font-size:24px}
+.pair{background:#f5f8fc;border-radius:9px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pair small,.leader small{display:block;font-size:12px;color:#53657d}
+.stat{font-size:clamp(17px,1.6vw,24px);letter-spacing:-.6px;font-weight:650}
+.detail .gain{margin-top:10px;font-size:14px}
+.detail h4{border-top:1px solid var(--line);margin:17px 0 3px;padding-top:15px;font-size:14px}
+.detail svg{display:block;margin:9px 0;width:100%;max-height:110px}
+.detail .meta,.years p{font-size:12px;margin-top:10px}
+.range{font-size:12px;line-height:1.9;display:flex;justify-content:space-between;gap:3px}
+.verdict{background:#eef3fa;font-size:13px;padding:10px 12px;margin-top:13px;border-radius:8px}
+.pass{background:#e2f6eb;color:#116241}
+.leader{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;font-size:14px;width:100%;padding:11px 0;border-bottom:1px solid #e5ebf4;text-align:left}
+.leader:hover,.leader b{color:#2354bd}
+.leader b{font-size:13px;text-align:right}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:36px auto}
+.notes h3{font-size:17px}
+footer.wrap{font-size:13px;color:#53657d;padding:22px 0 33px;border-top:1px solid #d8e0eb;flex-wrap:wrap}
+footer span{margin-right:auto}
+footer a{color:#1e51c0}
+html[lang=zh-CN] h1{letter-spacing:-1px;line-height:1.21;max-width:11.4em}
+html[lang=zh-CN] .deck{line-height:1.8}
+html[lang=zh-CN] .center{white-space:nowrap}
+@media(max-width:1020px){
+  .wrap{width:94%}.hero{gap:3%;grid-template-columns:1.12fr 1fr}.results{padding:18px}.fact{grid-template-columns:84px 1fr}.big b{font-size:39px}.links{gap:15px}
+  .panel{padding:17px}.layout{gap:14px;grid-template-columns:minmax(0,1.9fr) 304px}
+  .row{gap:6px;grid-template-columns:20px 103px 60px minmax(62px,1fr) 64px;padding:0 6px}
+  .selects label{flex-direction:column;align-items:start;gap:3px}.controls{align-items:end}.selects{gap:10px}
+}
+@media(max-width:810px){
+  .wrap{width:91%}.hero{grid-template-columns:1fr;padding:32px 0;gap:24px}
+  .results{padding:16px 21px}.fact{grid-template-columns:90px 1fr;margin:9px 0}
+  .layout{grid-template-columns:1fr}.notes{grid-template-columns:1fr;gap:18px}
+  .controls{align-items:stretch;flex-direction:column;gap:12px}
+  .segments button,.selects label{flex:1}.selects select{width:100%}
+  .method{display:none}.hero h1{font-size:clamp(34px,7vw,47px);letter-spacing:-1.5px}
+  .hero .deck{font-size:15px}.head{margin:23px 0 15px}.stat{font-size:22px}
+  .panel{padding:20px}.detail{scroll-margin-top:15px}.detail svg{max-width:350px;margin:10px auto}
+  .row{grid-template-columns:22px minmax(100px,1.1fr) 65px 2fr 70px}
+}
+@media(max-width:560px){
+  nav{height:58px;gap:8px}.brand{font-size:15px;gap:6px;letter-spacing:-.5px}.brand svg{width:23px}
+  .links,.tools{gap:9px;font-size:12px}#language{min-width:39px;padding:4px 6px;font-size:12px}
+  .kicker{font-size:10px;letter-spacing:.6px}.fact p{font-size:13px}.fact{grid-template-columns:69px 1fr;gap:10px}.strip{gap:3px}.big{font-size:17px}.big b{font-size:34px}
+  .results small{font-size:11px;padding-top:10px}.results{padding:15px 16px}.hero{padding:24px 0;gap:19px}
+  .head{flex-wrap:wrap;gap:9px}h2{font-size:20px;letter-spacing:-.65px}.tools button{font-size:11px;padding:6px 7px}.tools{gap:5px}
+  .segments button{font-size:13px;padding:9px 1px}label{font-size:12px}select{font-size:13px;padding:9px 4px}.selects{gap:6px}
+  .help,.panel p{font-size:13px}.help{margin:13px 0}.panel{padding:15px}h3{font-size:17px}
+  .row{grid-template-columns:17px 82px 50px 1fr 54px;padding:0 3px;gap:4px}
+  .labels,.n{font-size:10px}.num,.pct{font-size:11px;letter-spacing:-.4px}button.row{font-size:12px;letter-spacing:-.25px;height:42px}
+  .track{margin:0 2px}.labels .center{font-size:0}.labels .center:after{content:"−　0　+";font-size:10px}
+  .notes{margin:25px 0}.range{font-size:11px}.links a{white-space:nowrap}
+  footer.wrap{gap:10px}footer span{width:100%}
+}
+@media(max-width:374px){
+  .wrap{width:94%}.ranking{padding:12px 7px}.row{grid-template-columns:14px 77px 44px 1fr 48px;gap:3px}.num,.pct{font-size:10px}.brand{font-size:14px}button.row{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap">
+  <a class="brand" href="https://github.com/Camus512/volatility-benchmark"><svg viewBox="0 0 38 31" width="36" height="32" aria-hidden="true"><path d="M2 6l11 21L26 3M14 6l11 21L36 6" fill="none" stroke="currentColor" stroke-width="4"/></svg>Volatility Benchmark</a>
+  <div class="links">
+    <a data-zh="研究方法" class="method" href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md">Method</a>
+    <a href="https://github.com/Camus512/volatility-benchmark">GitHub ↗</a>
+    <button id="language" aria-label="Switch language · 切换语言">中文</button>
+  </div>
+</nav>
+<div class="hero wrap">
+  <div>
+    <div class="kicker" data-zh="实证研究　 /　未来 20 个交易日的波动率">RESEARCH NOTE　/　20-SESSION VOLATILITY</div>
+    <h1 data-zh="模型意见不一，能让波动率预测更准吗？">Does disagreement improve volatility forecasts?</h1>
+    <p class="deck" data-zh="让五个 LightGBM 模型给同一只股票打分。把评分的分歧程度作为一项新特征，看看 15 种算法的预测误差如何变化。">Five LightGBM models score the same stock. We use the spread of their scores as one extra input and refit 15 forecasting models.</p>
+  </div>
+  <div class="results">
+    <div class="kicker resultLabel" data-zh="总样本　 /　平均绝对误差">POOLED RESULTS　/　MEAN ABSOLUTE ERROR</div>
+    <div class="fact">
+      <div class="big"><b id="improved">14</b><span>/15</span></div>
+      <div><p data-zh="加入分歧后，平均绝对误差下降">had lower error with disagreement</p><div class="strip" id="strip1" aria-hidden="true"></div></div>
+    </div>
+    <div class="fact">
+      <div class="big"><b id="better">0</b><span>/14</span></div>
+      <div><p data-zh="经多重比较校正后显著优于线性回归">beat linear regression after correction</p><div class="strip" id="strip2" aria-hidden="true"></div></div>
+    </div>
+    <small data-zh="2024 至 2026 部分时段 · Holm 校正 · 两种分块长度均低于 5%">2024–partial 2026 · Holm 5% at both block lengths</small>
+  </div>
+</div>
+</header>
+<main class="wrap">
+  <div class="head"><h2 data-zh="对照实验">Explore the results</h2><div class="tools"><button id="share" data-zh="复制链接">Copy link</button><button id="csv" data-zh="导出 CSV ↓">Export CSV ↓</button></div></div>
+  <div class="controls">
+    <div class="segments" role="group" aria-label="Comparison">
+      <button id="feature" data-zh="加入分歧">Add disagreement</button>
+      <button id="ols" data-zh="与线性回归比较">Compare with OLS</button>
+    </div>
+    <div class="selects">
+      <label><span data-zh="股票池">Universe</span><select id="pool"><option value="all" data-zh="全部股票池">All pools</option><option value="csi300">CSI 300</option><option value="csi500">CSI 500</option><option value="csi1000">CSI 1000</option></select></label>
+      <label><span data-zh="年份">Year</span><select id="year"><option value="all" data-zh="全部年份">All years</option><option>2024</option><option>2025</option><option value="2026" data-zh="2026 部分">2026 part</option></select></label>
+      <label><span data-zh="指标">Loss</span><select id="metric"><option value="mae">MAE</option><option value="rmse">RMSE</option></select></label>
+    </div>
+  </div>
+  <p class="help" id="sample" aria-live="polite"></p>
+  <div class="layout">
+    <section class="panel ranking">
+      <h3 id="chartTitle"></h3>
+      <p id="context"></p>
+      <div class="row labels"><span>#</span><span data-zh="模型">Model</span><span class="right" id="loss"></span><span class="center" data-zh="← 变差　改善 →">← Worse　Better →</span><span class="right" data-zh="降幅">Gain</span></div>
+      <div id="chart"></div>
+      <p class="foot" id="foot"></p>
+    </section>
+    <aside>
+      <div class="panel detail" id="detail" aria-live="polite"></div>
+      <div class="panel years"><h3 data-zh="分年看，谁的误差最小？">Who led each year?</h3><div id="leaders"></div><p id="annual"></p></div>
+    </aside>
+  </div>
+  <section class="notes">
+    <div><h3 data-zh="分歧怎么算？">What is disagreement?</h3><p data-zh="五个底层模型只改变训练样本抽样种子。算出它们对同一只股票打分的标准差，再看它在当天股票池中的百分位。数值越高，分歧越大。">Five base models differ in their training-row sampling seed. We take the standard deviation of their scores for a stock and rank it within its pool that day. A high percentile means greater disagreement.</p></div>
+    <div><h3 data-zh="误差的单位是什么？">What is a daily basis point?</h3><p data-zh="1 个基点等于 0.01 个百分点。预测目标是未来 20 个交易日日收益率的标准差，未年化。MAE 衡量平均偏差的绝对大小，RMSE 对大误差更敏感。">One basis point is 0.01 percentage points. We forecast the unannualized standard deviation of the next 20 daily returns. MAE averages absolute errors. RMSE gives larger misses more weight.</p></div>
+    <div><h3 data-zh="为什么要校正？">Why adjust the tests?</h3><p data-zh="同时比较很多模型时，偶然领先的机会也会增加。我们对 29 项检验做 Holm 校正。样本曾用于探索，结果仅衡量历史预测误差，无法推断交易收益。">More comparisons give chance more opportunities to produce a winner. We apply Holm correction across 29 tests. These years were explored previously. Historical errors cannot establish trading profitability.</p></div>
+  </section>
+</main>
+<footer class="wrap"><span>Volatility Benchmark　/　v0.1.0</span><a href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md" data-zh="方法与局限 ↗">Method &amp; limits ↗</a><a href="https://github.com/Camus512/volatility-benchmark#bring-your-own-forecasts" data-zh="用自己的预测做对比 ↗">Bring your own forecasts ↗</a></footer>
+<noscript>Enable JavaScript for the interactive tables or read the CSV files on GitHub.</noscript>
+<script id="study" type="application/json">{"summary":[{"pool":"all","year":"all","model":"ExtraTrees","days":656.0,"mae":79.037506695066,"rmse":112.320989330195,"mae_noD":79.562493738635,"rmse_noD":112.783493566805},{"pool":"all","year":"all","model":"RandomForest","days":656.0,"mae":79.059171123,"rmse":112.351701176253,"mae_noD":79.599244132101,"rmse_noD":112.829286680505},{"pool":"all","year":"all","model":"XGBoost","days":656.0,"mae":79.066500542737,"rmse":112.397394285271,"mae_noD":79.632752583751,"rmse_noD":112.895984627408},{"pool":"all","year":"all","model":"LightGBM","days":656.0,"mae":79.074956318373,"rmse":112.406121486501,"mae_noD":79.636771384332,"rmse_noD":112.898018732242},{"pool":"all","year":"all","model":"HistGB","days":656.0,"mae":79.077733442768,"rmse":112.410224996098,"mae_noD":79.637180748922,"rmse_noD":112.897269751673},{"pool":"all","year":"all","model":"CatBoost","days":656.0,"mae":79.084384041428,"rmse":112.424591578059,"mae_noD":79.63718671704,"rmse_noD":112.904366713957},{"pool":"all","year":"all","model":"MLP","days":656.0,"mae":79.241381100887,"rmse":112.766873964873,"mae_noD":79.772273982186,"rmse_noD":113.254798026199},{"pool":"all","year":"all","model":"CART","days":656.0,"mae":79.282972451445,"rmse":112.624711208854,"mae_noD":79.702162097918,"rmse_noD":112.946278455341},{"pool":"all","year":"all","model":"OLS","days":656.0,"mae":79.411258111161,"rmse":112.384297845636,"mae_noD":79.845355370592,"rmse_noD":112.789876048924},{"pool":"all","year":"all","model":"GammaGLM","days":656.0,"mae":79.476065655401,"rmse":112.31884531235,"mae_noD":79.939584946503,"rmse_noD":112.761187628461},{"pool":"all","year":"all","model":"LinearSVR","days":656.0,"mae":79.508460791574,"rmse":112.249329896165,"mae_noD":79.954044422101,"rmse_noD":112.663664563859},{"pool":"all","year":"all","model":"Ridge","days":656.0,"mae":79.513205777278,"rmse":112.459615121054,"mae_noD":79.955259594302,"rmse_noD":112.871951958203},{"pool":"all","year":"all","model":"ElasticNet","days":656.0,"mae":79.591532120932,"rmse":112.523678223589,"mae_noD":80.026760293352,"rmse_noD":112.928636569152},{"pool":"all","year":"all","model":"Huber","days":656.0,"mae":79.916257260707,"rmse":116.369563720349,"mae_noD":80.203779937416,"rmse_noD":116.674350819386},{"pool":"all","year":"all","model":"RBF-Ridge","days":656.0,"mae":80.301927946857,"rmse":114.294310014822,"mae_noD":80.099770301056,"rmse_noD":113.675564015722},{"pool":"all","year":"2024","model":"CatBoost","days":222.0,"mae":84.583455740101,"rmse":126.518888346967,"mae_noD":85.122818370197,"rmse_noD":126.612483657387},{"pool":"all","year":"2024","model":"ExtraTrees","days":222.0,"mae":84.675523285424,"rmse":126.384615817776,"mae_noD":85.195618689828,"rmse_noD":126.519941480855},{"pool":"all","year":"2024","model":"XGBoost","days":222.0,"mae":84.682812481798,"rmse":126.547661439197,"mae_noD":85.216882801687,"rmse_noD":126.651619705338},{"pool":"all","year":"2024","model":"LightGBM","days":222.0,"mae":84.717261158602,"rmse":126.586026157779,"mae_noD":85.229127142547,"rmse_noD":126.668653682251},{"pool":"all","year":"2024","model":"HistGB","days":222.0,"mae":84.718602954912,"rmse":126.589013223426,"mae_noD":85.225197488152,"rmse_noD":126.664858517631},{"pool":"all","year":"2024","model":"RandomForest","days":222.0,"mae":84.794129609428,"rmse":126.529820233358,"mae_noD":85.280382332143,"rmse_noD":126.635785253308},{"pool":"all","year":"2024","model":"CART","days":222.0,"mae":84.942366394721,"rmse":126.681931026048,"mae_noD":85.399091761249,"rmse_noD":126.731382928401},{"pool":"all","year":"2024","model":"MLP","days":222.0,"mae":85.026575267892,"rmse":127.083618912192,"mae_noD":85.445360047208,"rmse_noD":127.149527976125},{"pool":"all","year":"2024","model":"LinearSVR","days":222.0,"mae":85.287181171501,"rmse":126.476476086178,"mae_noD":85.678587391839,"rmse_noD":126.692344541506},{"pool":"all","year":"2024","model":"OLS","days":222.0,"mae":85.364428396637,"rmse":126.709468181567,"mae_noD":85.744552907099,"rmse_noD":126.916253882548},{"pool":"all","year":"2024","model":"RBF-Ridge","days":222.0,"mae":85.412380708248,"rmse":127.834056157448,"mae_noD":85.392141106487,"rmse_noD":127.261140798387},{"pool":"all","year":"2024","model":"Ridge","days":222.0,"mae":85.445321090421,"rmse":126.837518552106,"mae_noD":85.831862037309,"rmse_noD":127.054852832884},{"pool":"all","year":"2024","model":"ElasticNet","days":222.0,"mae":85.555489356201,"rmse":126.975514441023,"mae_noD":85.935875259186,"rmse_noD":127.187282946122},{"pool":"all","year":"2024","model":"GammaGLM","days":222.0,"mae":85.808298754323,"rmse":127.298656133223,"mae_noD":86.273653911035,"rmse_noD":127.529369199891},{"pool":"all","year":"2024","model":"Huber","days":222.0,"mae":86.765733871019,"rmse":130.544278285058,"mae_noD":86.987552886165,"rmse_noD":130.639861622294},{"pool":"all","year":"2025","model":"Huber","days":223.0,"mae":70.406945474902,"rmse":96.480466528172,"mae_noD":70.774002602207,"rmse_noD":96.974127987333},{"pool":"all","year":"2025","model":"RandomForest","days":223.0,"mae":72.624116138278,"rmse":95.437165963895,"mae_noD":73.182652450179,"rmse_noD":96.249785514451},{"pool":"all","year":"2025","model":"ExtraTrees","days":223.0,"mae":72.642447684274,"rmse":95.439298871408,"mae_noD":73.168351356628,"rmse_noD":96.220429239471},{"pool":"all","year":"2025","model":"LightGBM","days":223.0,"mae":72.687158370593,"rmse":95.401388605523,"mae_noD":73.255725217355,"rmse_noD":96.230816215744},{"pool":"all","year":"2025","model":"XGBoost","days":223.0,"mae":72.693441745946,"rmse":95.423437132275,"mae_noD":73.255521470071,"rmse_noD":96.255426772698},{"pool":"all","year":"2025","model":"HistGB","days":223.0,"mae":72.694240297404,"rmse":95.416760673426,"mae_noD":73.261442102966,"rmse_noD":96.244227442498},{"pool":"all","year":"2025","model":"CatBoost","days":223.0,"mae":72.776668985282,"rmse":95.411272658076,"mae_noD":73.329642528037,"rmse_noD":96.235710586783},{"pool":"all","year":"2025","model":"CART","days":223.0,"mae":72.846936053462,"rmse":95.718583599673,"mae_noD":73.312813700232,"rmse_noD":96.425578803109},{"pool":"all","year":"2025","model":"MLP","days":223.0,"mae":72.849805608911,"rmse":95.514614300956,"mae_noD":73.396403951819,"rmse_noD":96.309083275678},{"pool":"all","year":"2025","model":"OLS","days":223.0,"mae":73.547425257789,"rmse":95.867419436972,"mae_noD":73.94735284842,"rmse_noD":96.372595825805},{"pool":"all","year":"2025","model":"Ridge","days":223.0,"mae":73.703969190663,"rmse":95.938529210774,"mae_noD":74.114395366044,"rmse_noD":96.451545422365},{"pool":"all","year":"2025","model":"GammaGLM","days":223.0,"mae":73.768695032084,"rmse":95.951199400224,"mae_noD":74.168634944154,"rmse_noD":96.494517330927},{"pool":"all","year":"2025","model":"ElasticNet","days":223.0,"mae":73.796639604931,"rmse":95.991890881666,"mae_noD":74.198842505214,"rmse_noD":96.494682652656},{"pool":"all","year":"2025","model":"RBF-Ridge","days":223.0,"mae":73.888722948831,"rmse":96.340769394226,"mae_noD":73.779518397397,"rmse_noD":96.437970915411},{"pool":"all","year":"2025","model":"LinearSVR","days":223.0,"mae":73.931127764083,"rmse":95.992554396426,"mae_noD":74.334933226289,"rmse_noD":96.4996741485},{"pool":"all","year":"2026","model":"GammaGLM","days":211.0,"mae":78.8456765608,"rmse":111.54251496502,"mae_noD":79.374459545543,"rmse_noD":112.155739206736},{"pool":"all","year":"2026","model":"LinearSVR","days":211.0,"mae":79.323007430373,"rmse":112.269030151139,"mae_noD":79.869747063732,"rmse_noD":112.842334306459},{"pool":"all","year":"2026","model":"OLS","days":211.0,"mae":79.345053954414,"rmse":112.525122269211,"mae_noD":79.872050675519,"rmse_noD":113.084113410255},{"pool":"all","year":"2026","model":"Ridge","days":211.0,"mae":79.411452977741,"rmse":112.543230145179,"mae_noD":79.94534007086,"rmse_noD":113.103825953958},{"pool":"all","year":"2026","model":"ElasticNet","days":211.0,"mae":79.441117546707,"rmse":112.530501763786,"mae_noD":79.968950550886,"rmse_noD":113.084250847729},{"pool":"all","year":"2026","model":"RandomForest","days":211.0,"mae":79.826263433928,"rmse":113.022050437438,"mae_noD":80.403449177878,"rmse_noD":113.646308523675},{"pool":"all","year":"2026","model":"ExtraTrees","days":211.0,"mae":79.864324118513,"rmse":113.096153579956,"mae_noD":80.393489056277,"rmse_noD":113.667012164795},{"pool":"all","year":"2026","model":"HistGB","days":211.0,"mae":79.889325574143,"rmse":113.151365264466,"mae_noD":80.496185497449,"rmse_noD":113.826954113114},{"pool":"all","year":"2026","model":"LightGBM","days":211.0,"mae":79.889587919434,"rmse":113.15590598247,"mae_noD":80.496820279649,"rmse_noD":113.836803507372},{"pool":"all","year":"2026","model":"XGBoost","days":211.0,"mae":79.892902728578,"rmse":113.154454085802,"mae_noD":80.497423815832,"rmse_noD":113.82848194367},{"pool":"all","year":"2026","model":"MLP","days":211.0,"mae":79.909666549395,"rmse":113.58326587745,"mae_noD":80.541913367669,"rmse_noD":114.303668980011},{"pool":"all","year":"2026","model":"CatBoost","days":211.0,"mae":79.965078545765,"rmse":113.283075439945,"mae_noD":80.531841348068,"rmse_noD":113.917721012842},{"pool":"all","year":"2026","model":"CART","days":211.0,"mae":80.130605917525,"rmse":113.435282407644,"mae_noD":80.460959763438,"rmse_noD":113.737957368722},{"pool":"all","year":"2026","model":"RBF-Ridge","days":211.0,"mae":81.702990513356,"rmse":116.664640921789,"mae_noD":81.211191418165,"rmse_noD":115.351893585612},{"pool":"all","year":"2026","model":"Huber","days":211.0,"mae":82.759824657605,"rmse":119.723171901698,"mae_noD":83.032418568361,"rmse_noD":120.113562700043},{"pool":"csi1000","year":"all","model":"ExtraTrees","days":656.0,"mae":89.97878765874,"rmse":124.5881757168,"mae_noD":90.644776143024,"rmse_noD":125.066070565976},{"pool":"csi1000","year":"all","model":"RandomForest","days":656.0,"mae":89.994473518771,"rmse":124.612758285624,"mae_noD":90.647335384007,"rmse_noD":125.075418224281},{"pool":"csi1000","year":"all","model":"XGBoost","days":656.0,"mae":90.03728050987,"rmse":124.731317061189,"mae_noD":90.705528849592,"rmse_noD":125.203336062248},{"pool":"csi1000","year":"all","model":"LightGBM","days":656.0,"mae":90.049698552204,"rmse":124.731147565618,"mae_noD":90.708743573894,"rmse_noD":125.198095779333},{"pool":"csi1000","year":"all","model":"HistGB","days":656.0,"mae":90.051984271048,"rmse":124.731741684131,"mae_noD":90.713611639615,"rmse_noD":125.203892956158},{"pool":"csi1000","year":"all","model":"CatBoost","days":656.0,"mae":90.083784194821,"rmse":124.775577343771,"mae_noD":90.734530652755,"rmse_noD":125.234694000975},{"pool":"csi1000","year":"all","model":"CART","days":656.0,"mae":90.187649856955,"rmse":124.836190121571,"mae_noD":90.750473911509,"rmse_noD":125.220520803904},{"pool":"csi1000","year":"all","model":"OLS","days":656.0,"mae":90.389434416333,"rmse":124.56356419424,"mae_noD":91.024049029453,"rmse_noD":125.064184277652},{"pool":"csi1000","year":"all","model":"MLP","days":656.0,"mae":90.420672028888,"rmse":125.250101864174,"mae_noD":91.050278867234,"rmse_noD":125.648394787933},{"pool":"csi1000","year":"all","model":"Ridge","days":656.0,"mae":90.446830623867,"rmse":124.594089056046,"mae_noD":91.092462351997,"rmse_noD":125.102909101504},{"pool":"csi1000","year":"all","model":"LinearSVR","days":656.0,"mae":90.447607114674,"rmse":124.396167151356,"mae_noD":91.09449869125,"rmse_noD":124.90656759503},{"pool":"csi1000","year":"all","model":"ElasticNet","days":656.0,"mae":90.502701025199,"rmse":124.624099113668,"mae_noD":91.141372796034,"rmse_noD":125.131947640745},{"pool":"csi1000","year":"all","model":"GammaGLM","days":656.0,"mae":90.656012726663,"rmse":124.849800532615,"mae_noD":91.326206435143,"rmse_noD":125.393444212437},{"pool":"csi1000","year":"all","model":"Huber","days":656.0,"mae":91.13986512852,"rmse":129.137204588845,"mae_noD":91.566382450675,"rmse_noD":129.511731310454},{"pool":"csi1000","year":"all","model":"RBF-Ridge","days":656.0,"mae":91.313642984211,"rmse":126.417370560699,"mae_noD":91.302943048926,"rmse_noD":125.991251035522},{"pool":"csi1000","year":"2024","model":"ExtraTrees","days":222.0,"mae":97.81486228479,"rmse":141.491649270385,"mae_noD":98.214143505633,"rmse_noD":141.315474485394},{"pool":"csi1000","year":"2024","model":"CatBoost","days":222.0,"mae":97.854884960067,"rmse":141.754978529586,"mae_noD":98.197469410686,"rmse_noD":141.49985472559},{"pool":"csi1000","year":"2024","model":"XGBoost","days":222.0,"mae":97.885642991781,"rmse":141.675508631459,"mae_noD":98.21789405252,"rmse_noD":141.443455485843},{"pool":"csi1000","year":"2024","model":"LightGBM","days":222.0,"mae":97.903141004975,"rmse":141.692898473291,"mae_noD":98.218866087253,"rmse_noD":141.4427359456},{"pool":"csi1000","year":"2024","model":"HistGB","days":222.0,"mae":97.907706943179,"rmse":141.68688214668,"mae_noD":98.227855614788,"rmse_noD":141.450973360455},{"pool":"csi1000","year":"2024","model":"RandomForest","days":222.0,"mae":97.911212396368,"rmse":141.529834337925,"mae_noD":98.247512518282,"rmse_noD":141.313284085905},{"pool":"csi1000","year":"2024","model":"CART","days":222.0,"mae":97.924464157201,"rmse":141.517264530935,"mae_noD":98.286129365138,"rmse_noD":141.368698005581},{"pool":"csi1000","year":"2024","model":"MLP","days":222.0,"mae":98.197359480201,"rmse":142.154517793012,"mae_noD":98.304956432123,"rmse_noD":141.642244314608},{"pool":"csi1000","year":"2024","model":"LinearSVR","days":222.0,"mae":98.333413482069,"rmse":141.43447920957,"mae_noD":98.849749187802,"rmse_noD":141.630319440172},{"pool":"csi1000","year":"2024","model":"Ridge","days":222.0,"mae":98.478282008425,"rmse":141.779270138051,"mae_noD":98.992136223752,"rmse_noD":141.976073075965},{"pool":"csi1000","year":"2024","model":"OLS","days":222.0,"mae":98.495433062954,"rmse":141.762307650454,"mae_noD":98.999266300157,"rmse_noD":141.94867551811},{"pool":"csi1000","year":"2024","model":"ElasticNet","days":222.0,"mae":98.523602087075,"rmse":141.820452557214,"mae_noD":99.035457874856,"rmse_noD":142.025641503705},{"pool":"csi1000","year":"2024","model":"RBF-Ridge","days":222.0,"mae":99.256097610237,"rmse":143.612628466195,"mae_noD":98.88577962526,"rmse_noD":142.574461148084},{"pool":"csi1000","year":"2024","model":"GammaGLM","days":222.0,"mae":99.435866430583,"rmse":142.922030967694,"mae_noD":100.057184455214,"rmse_noD":143.135585969569},{"pool":"csi1000","year":"2024","model":"Huber","days":222.0,"mae":101.059572444576,"rmse":147.156324450258,"mae_noD":101.339221587527,"rmse_noD":147.208314016304},{"pool":"csi1000","year":"2025","model":"Huber","days":223.0,"mae":81.408298128058,"rmse":108.801522048153,"mae_noD":81.985801778133,"rmse_noD":109.469582694179},{"pool":"csi1000","year":"2025","model":"RandomForest","days":223.0,"mae":83.808164776961,"rmse":107.691159931937,"mae_noD":84.581969266634,"rmse_noD":108.635320648098},{"pool":"csi1000","year":"2025","model":"XGBoost","days":223.0,"mae":83.85658974413,"rmse":107.659511236585,"mae_noD":84.663533642563,"rmse_noD":108.644988999427},{"pool":"csi1000","year":"2025","model":"ExtraTrees","days":223.0,"mae":83.877728963406,"rmse":107.698658210023,"mae_noD":84.624333257945,"rmse_noD":108.630565121713},{"pool":"csi1000","year":"2025","model":"HistGB","days":223.0,"mae":83.883030248569,"rmse":107.669828534144,"mae_noD":84.67713163366,"rmse_noD":108.641490416905},{"pool":"csi1000","year":"2025","model":"LightGBM","days":223.0,"mae":83.88440247865,"rmse":107.665273474789,"mae_noD":84.672498613627,"rmse_noD":108.630129646278},{"pool":"csi1000","year":"2025","model":"CatBoost","days":223.0,"mae":83.996345343461,"rmse":107.671607235449,"mae_noD":84.746501801759,"rmse_noD":108.623897649131},{"pool":"csi1000","year":"2025","model":"CART","days":223.0,"mae":84.094168325817,"rmse":108.034839031798,"mae_noD":84.739192008502,"rmse_noD":108.846269693024},{"pool":"csi1000","year":"2025","model":"MLP","days":223.0,"mae":84.20653106456,"rmse":107.787858685068,"mae_noD":85.207963392373,"rmse_noD":108.830267210084},{"pool":"csi1000","year":"2025","model":"RBF-Ridge","days":223.0,"mae":85.147027741541,"rmse":108.452915172787,"mae_noD":85.350022142706,"rmse_noD":108.860828470049},{"pool":"csi1000","year":"2025","model":"OLS","days":223.0,"mae":85.173977372768,"rmse":108.385229619286,"mae_noD":85.813413091589,"rmse_noD":109.076106828932},{"pool":"csi1000","year":"2025","model":"Ridge","days":223.0,"mae":85.302373532773,"rmse":108.449657038668,"mae_noD":85.956740905685,"rmse_noD":109.151849771019},{"pool":"csi1000","year":"2025","model":"ElasticNet","days":223.0,"mae":85.389607688724,"rmse":108.505704436177,"mae_noD":86.033496892335,"rmse_noD":109.199465374627},{"pool":"csi1000","year":"2025","model":"GammaGLM","days":223.0,"mae":85.392546801318,"rmse":108.555683768386,"mae_noD":86.023080036772,"rmse_noD":109.287636803011},{"pool":"csi1000","year":"2025","model":"LinearSVR","days":223.0,"mae":85.541689543243,"rmse":108.515757992831,"mae_noD":86.183941830241,"rmse_noD":109.209346792094},{"pool":"csi1000","year":"2026","model":"GammaGLM","days":211.0,"mae":86.981251490082,"rmse":120.479809170858,"mae_noD":87.744784948797,"rmse_noD":121.266442527987},{"pool":"csi1000","year":"2026","model":"LinearSVR","days":211.0,"mae":87.335619460018,"rmse":120.905199740242,"mae_noD":88.1247762731,"rmse_noD":121.637760230598},{"pool":"csi1000","year":"2026","model":"OLS","days":211.0,"mae":87.372918876833,"rmse":121.160543901981,"mae_noD":88.140037560484,"rmse_noD":121.876950145429},{"pool":"csi1000","year":"2026","model":"Ridge","days":211.0,"mae":87.433710832122,"rmse":121.17630963171,"mae_noD":88.208757532083,"rmse_noD":121.895267972324},{"pool":"csi1000","year":"2026","model":"ElasticNet","days":211.0,"mae":87.467534097699,"rmse":121.168522695926,"mae_noD":88.234118952558,"rmse_noD":121.882107605609},{"pool":"csi1000","year":"2026","model":"ExtraTrees","days":211.0,"mae":88.182235630666,"rmse":122.214557341451,"mae_noD":89.04363495285,"rmse_noD":123.071871443792},{"pool":"csi1000","year":"2026","model":"RandomForest","days":211.0,"mae":88.203150384159,"rmse":122.252934884285,"mae_noD":89.061256333606,"rmse_noD":123.099612104024},{"pool":"csi1000","year":"2026","model":"LightGBM","days":211.0,"mae":88.302763954513,"rmse":122.453491304332,"mae_noD":89.186636598414,"rmse_noD":123.335520190772},{"pool":"csi1000","year":"2026","model":"HistGB","days":211.0,"mae":88.306516563936,"rmse":122.458464217677,"mae_noD":89.187416752599,"rmse_noD":123.333300838487},{"pool":"csi1000","year":"2026","model":"XGBoost","days":211.0,"mae":88.311960935347,"rmse":122.48054920916,"mae_noD":89.187139542092,"rmse_noD":123.337357497783},{"pool":"csi1000","year":"2026","model":"CatBoost","days":211.0,"mae":88.341198858179,"rmse":122.512722695659,"mae_noD":89.211108991673,"rmse_noD":123.387895896645},{"pool":"csi1000","year":"2026","model":"CART","days":211.0,"mae":88.487524770648,"rmse":122.655803967268,"mae_noD":89.17512013741,"rmse_noD":123.294206370953},{"pool":"csi1000","year":"2026","model":"MLP","days":211.0,"mae":88.806116677483,"rmse":123.419655310756,"mae_noD":89.591975225001,"rmse_noD":124.327839631044},{"pool":"csi1000","year":"2026","model":"RBF-Ridge","days":211.0,"mae":89.474449961165,"rmse":124.721007086381,"mae_noD":89.61626836713,"rmse_noD":124.257190456708},{"pool":"csi1000","year":"2026","model":"Huber","days":211.0,"mae":90.988037720648,"rmse":128.655102414579,"mae_noD":91.409506628855,"rmse_noD":129.163054077463},{"pool":"csi300","year":"all","model":"ExtraTrees","days":656.0,"mae":66.924264481907,"rmse":97.291148719121,"mae_noD":67.302738934578,"rmse_noD":97.762096255808},{"pool":"csi300","year":"all","model":"MLP","days":656.0,"mae":66.975397458091,"rmse":97.591767378511,"mae_noD":67.324103677426,"rmse_noD":98.184049806793},{"pool":"csi300","year":"all","model":"CatBoost","days":656.0,"mae":66.976307161519,"rmse":97.379557007083,"mae_noD":67.418990247523,"rmse_noD":97.917462465345},{"pool":"csi300","year":"all","model":"HistGB","days":656.0,"mae":66.989514898682,"rmse":97.406224420883,"mae_noD":67.419794505602,"rmse_noD":97.934001941375},{"pool":"csi300","year":"all","model":"XGBoost","days":656.0,"mae":66.990684714338,"rmse":97.393341336505,"mae_noD":67.427317793187,"rmse_noD":97.939697220474},{"pool":"csi300","year":"all","model":"LightGBM","days":656.0,"mae":66.993218556448,"rmse":97.407753551388,"mae_noD":67.423906770373,"rmse_noD":97.934011861691},{"pool":"csi300","year":"all","model":"RandomForest","days":656.0,"mae":66.995328667077,"rmse":97.390897433585,"mae_noD":67.398082751155,"rmse_noD":97.924645089496},{"pool":"csi300","year":"all","model":"Huber","days":656.0,"mae":67.035617932223,"rmse":100.152531823914,"mae_noD":67.220424661871,"rmse_noD":100.400030420281},{"pool":"csi300","year":"all","model":"GammaGLM","days":656.0,"mae":67.214445013256,"rmse":97.089221697154,"mae_noD":67.489973098249,"rmse_noD":97.41758737015},{"pool":"csi300","year":"all","model":"CART","days":656.0,"mae":67.222388360202,"rmse":97.670513580833,"mae_noD":67.510470286023,"rmse_noD":98.02415661803},{"pool":"csi300","year":"all","model":"OLS","days":656.0,"mae":67.337789731752,"rmse":97.489706319815,"mae_noD":67.596917125703,"rmse_noD":97.805307748483},{"pool":"csi300","year":"all","model":"Ridge","days":656.0,"mae":67.508494387089,"rmse":97.644222584552,"mae_noD":67.773424169536,"rmse_noD":97.967944213782},{"pool":"csi300","year":"all","model":"LinearSVR","days":656.0,"mae":67.521751930362,"rmse":97.439521327495,"mae_noD":67.789046047603,"rmse_noD":97.76202854638},{"pool":"csi300","year":"all","model":"ElasticNet","days":656.0,"mae":67.592029166304,"rmse":97.720114561465,"mae_noD":67.849305333123,"rmse_noD":98.024097104427},{"pool":"csi300","year":"all","model":"RBF-Ridge","days":656.0,"mae":68.198035156584,"rmse":99.431182222393,"mae_noD":67.827770649281,"rmse_noD":98.708192532437},{"pool":"csi300","year":"2024","model":"CatBoost","days":222.0,"mae":70.987749534265,"rmse":110.402472847503,"mae_noD":71.47301813699,"rmse_noD":110.679814718671},{"pool":"csi300","year":"2024","model":"ExtraTrees","days":222.0,"mae":71.108351554063,"rmse":110.330734561576,"mae_noD":71.519366514977,"rmse_noD":110.588811993826},{"pool":"csi300","year":"2024","model":"XGBoost","days":222.0,"mae":71.186559894689,"rmse":110.573025715007,"mae_noD":71.633296543988,"rmse_noD":110.813079598749},{"pool":"csi300","year":"2024","model":"HistGB","days":222.0,"mae":71.224406090496,"rmse":110.623955486531,"mae_noD":71.62524729952,"rmse_noD":110.827321670645},{"pool":"csi300","year":"2024","model":"LightGBM","days":222.0,"mae":71.230198823105,"rmse":110.623449145717,"mae_noD":71.639820139645,"rmse_noD":110.838808566645},{"pool":"csi300","year":"2024","model":"RandomForest","days":222.0,"mae":71.342986958591,"rmse":110.681885460203,"mae_noD":71.719856982584,"rmse_noD":110.946637065264},{"pool":"csi300","year":"2024","model":"RBF-Ridge","days":222.0,"mae":71.426602725984,"rmse":111.377351196176,"mae_noD":71.552206806268,"rmse_noD":111.167266331364},{"pool":"csi300","year":"2024","model":"CART","days":222.0,"mae":71.539794070956,"rmse":110.904678353752,"mae_noD":71.854798137835,"rmse_noD":110.986533684612},{"pool":"csi300","year":"2024","model":"GammaGLM","days":222.0,"mae":71.562725531565,"rmse":110.65823386804,"mae_noD":71.852566555658,"rmse_noD":110.849929022892},{"pool":"csi300","year":"2024","model":"MLP","days":222.0,"mae":71.66740936876,"rmse":111.052402755269,"mae_noD":72.091982708467,"rmse_noD":111.553169695392},{"pool":"csi300","year":"2024","model":"OLS","days":222.0,"mae":71.700855602694,"rmse":110.636528634721,"mae_noD":71.964636060514,"rmse_noD":110.85579770908},{"pool":"csi300","year":"2024","model":"LinearSVR","days":222.0,"mae":71.725929164276,"rmse":110.524544921378,"mae_noD":71.999313115761,"rmse_noD":110.752628505872},{"pool":"csi300","year":"2024","model":"Ridge","days":222.0,"mae":71.877771838092,"rmse":110.889883127855,"mae_noD":72.145413642887,"rmse_noD":111.122653640847},{"pool":"csi300","year":"2024","model":"ElasticNet","days":222.0,"mae":71.968030042584,"rmse":111.023368839431,"mae_noD":72.221477909809,"rmse_noD":111.220960433075},{"pool":"csi300","year":"2024","model":"Huber","days":222.0,"mae":72.05465230346,"rmse":112.746618692437,"mae_noD":72.226804955061,"rmse_noD":112.884135735934},{"pool":"csi300","year":"2025","model":"Huber","days":223.0,"mae":59.554035875668,"rmse":82.287109567619,"mae_noD":59.732524309351,"rmse_noD":82.60125887114},{"pool":"csi300","year":"2025","model":"MLP","days":223.0,"mae":61.645174203048,"rmse":81.799431413976,"mae_noD":61.752282421724,"rmse_noD":82.283210718},{"pool":"csi300","year":"2025","model":"ExtraTrees","days":223.0,"mae":61.71670081773,"rmse":81.713238479657,"mae_noD":62.054476851132,"rmse_noD":82.320942270853},{"pool":"csi300","year":"2025","model":"RandomForest","days":223.0,"mae":61.729732431151,"rmse":81.699939355927,"mae_noD":62.091155660353,"rmse_noD":82.370099904408},{"pool":"csi300","year":"2025","model":"LightGBM","days":223.0,"mae":61.79043985155,"rmse":81.674299975155,"mae_noD":62.179448783876,"rmse_noD":82.358908524423},{"pool":"csi300","year":"2025","model":"HistGB","days":223.0,"mae":61.795994818506,"rmse":81.688555034918,"mae_noD":62.179138135597,"rmse_noD":82.369451597314},{"pool":"csi300","year":"2025","model":"XGBoost","days":223.0,"mae":61.816337840759,"rmse":81.709560233537,"mae_noD":62.174438576501,"rmse_noD":82.383158823945},{"pool":"csi300","year":"2025","model":"CatBoost","days":223.0,"mae":61.899896359912,"rmse":81.710552938911,"mae_noD":62.297559954004,"rmse_noD":82.405494617637},{"pool":"csi300","year":"2025","model":"CART","days":223.0,"mae":61.925518859848,"rmse":81.949193058902,"mae_noD":62.206304984148,"rmse_noD":82.505631981654},{"pool":"csi300","year":"2025","model":"OLS","days":223.0,"mae":62.527785835164,"rmse":82.09420710922,"mae_noD":62.697678788952,"rmse_noD":82.399286591538},{"pool":"csi300","year":"2025","model":"Ridge","days":223.0,"mae":62.743873085668,"rmse":82.203111559657,"mae_noD":62.919148476944,"rmse_noD":82.513363397972},{"pool":"csi300","year":"2025","model":"ElasticNet","days":223.0,"mae":62.849382405363,"rmse":82.260030999718,"mae_noD":63.020041256632,"rmse_noD":82.558095044936},{"pool":"csi300","year":"2025","model":"GammaGLM","days":223.0,"mae":62.853846487676,"rmse":82.182232144284,"mae_noD":63.038043487039,"rmse_noD":82.520397069786},{"pool":"csi300","year":"2025","model":"LinearSVR","days":223.0,"mae":62.965236525696,"rmse":82.263895724941,"mae_noD":63.137283788584,"rmse_noD":82.569104094438},{"pool":"csi300","year":"2025","model":"RBF-Ridge","days":223.0,"mae":63.164384864049,"rmse":82.861383291155,"mae_noD":62.735847781378,"rmse_noD":82.677142732882},{"pool":"csi300","year":"2026","model":"GammaGLM","days":211.0,"mae":67.248071535246,"rmse":96.357736015904,"mae_noD":67.605065779554,"rmse_noD":96.849592119791},{"pool":"csi300","year":"2026","model":"MLP","days":211.0,"mae":67.672142205514,"rmse":97.792540928516,"mae_noD":68.196364317853,"rmse_noD":98.603778758951},{"pool":"csi300","year":"2026","model":"OLS","days":211.0,"mae":67.830824071041,"rmse":97.710908704489,"mae_noD":68.179365208962,"rmse_noD":98.157579618159},{"pool":"csi300","year":"2026","model":"LinearSVR","days":211.0,"mae":67.914053301507,"rmse":97.537631250034,"mae_noD":68.275603842057,"rmse_noD":97.995117970411},{"pool":"csi300","year":"2026","model":"Ridge","days":211.0,"mae":67.947029724029,"rmse":97.791622700716,"mae_noD":68.303859318182,"rmse_noD":98.243033868616},{"pool":"csi300","year":"2026","model":"RandomForest","days":211.0,"mae":67.986076628666,"rmse":97.699768353163,"mae_noD":68.459745603629,"rmse_noD":98.444979697882},{"pool":"csi300","year":"2026","model":"ElasticNet","days":211.0,"mae":68.000266290264,"rmse":97.817367179918,"mae_noD":68.35311375508,"rmse_noD":98.260412484533},{"pool":"csi300","year":"2026","model":"HistGB","days":211.0,"mae":68.022733539897,"rmse":97.826282735599,"mae_noD":68.533803274613,"rmse_noD":98.615744494535},{"pool":"csi300","year":"2026","model":"ExtraTrees","days":211.0,"mae":68.025778070025,"rmse":97.796870997678,"mae_noD":68.413028611164,"rmse_noD":98.409758525433},{"pool":"csi300","year":"2026","model":"LightGBM","days":211.0,"mae":68.034024395285,"rmse":97.844196601711,"mae_noD":68.530927448146,"rmse_noD":98.611498414151},{"pool":"csi300","year":"2026","model":"XGBoost","days":211.0,"mae":68.044689751164,"rmse":97.828444648705,"mae_noD":68.553691170644,"rmse_noD":98.638064534952},{"pool":"csi300","year":"2026","model":"CatBoost","days":211.0,"mae":68.12085409047,"rmse":97.987442112502,"mae_noD":68.566311403889,"rmse_noD":98.707115207889},{"pool":"csi300","year":"2026","model":"CART","days":211.0,"mae":68.27801789002,"rmse":98.080403255093,"mae_noD":68.545484879465,"rmse_noD":98.585517329297},{"pool":"csi300","year":"2026","model":"Huber","days":211.0,"mae":69.662002615621,"rmse":103.219209021904,"mae_noD":69.866800744923,"rmse_noD":103.542908935292},{"pool":"csi300","year":"2026","model":"RBF-Ridge","days":211.0,"mae":70.12107788089,"rmse":102.12371457194,"mae_noD":69.290680472461,"rmse_noD":100.325987419527},{"pool":"csi500","year":"all","model":"XGBoost","days":656.0,"mae":80.171536404002,"rmse":113.385000479993,"mae_noD":80.765411108474,"rmse_noD":113.879104238757},{"pool":"csi500","year":"all","model":"LightGBM","days":656.0,"mae":80.181951846466,"rmse":113.398760213462,"mae_noD":80.777663808729,"rmse_noD":113.895803412154},{"pool":"csi500","year":"all","model":"RandomForest","days":656.0,"mae":80.187711183153,"rmse":113.381602745437,"mae_noD":80.75231426114,"rmse_noD":113.834298164533},{"pool":"csi500","year":"all","model":"HistGB","days":656.0,"mae":80.191701158574,"rmse":113.411622471121,"mae_noD":80.77813610155,"rmse_noD":113.887211768995},{"pool":"csi500","year":"all","model":"CatBoost","days":656.0,"mae":80.193060767944,"rmse":113.429024284408,"mae_noD":80.758039250842,"rmse_noD":113.888673853323},{"pool":"csi500","year":"all","model":"ExtraTrees","days":656.0,"mae":80.209467944552,"rmse":113.402966384548,"mae_noD":80.739966138302,"rmse_noD":113.848143560873},{"pool":"csi500","year":"all","model":"MLP","days":656.0,"mae":80.328073815681,"rmse":113.742527290284,"mae_noD":80.942439401898,"rmse_noD":114.246755221398},{"pool":"csi500","year":"all","model":"CART","days":656.0,"mae":80.438879137178,"rmse":113.70740141882,"mae_noD":80.845542096222,"rmse_noD":113.937137666597},{"pool":"csi500","year":"all","model":"OLS","days":656.0,"mae":80.506550185398,"rmse":113.447639215954,"mae_noD":80.915099956619,"rmse_noD":113.832069315221},{"pool":"csi500","year":"all","model":"LinearSVR","days":656.0,"mae":80.556023329685,"rmse":113.273427898757,"mae_noD":80.97858852745,"rmse_noD":113.667229600259},{"pool":"csi500","year":"all","model":"GammaGLM","days":656.0,"mae":80.557739226285,"rmse":113.281858097869,"mae_noD":81.002575306115,"rmse_noD":113.71699136745},{"pool":"csi500","year":"all","model":"Ridge","days":656.0,"mae":80.584292320879,"rmse":113.505127054594,"mae_noD":80.999892261372,"rmse_noD":113.893707716584},{"pool":"csi500","year":"all","model":"ElasticNet","days":656.0,"mae":80.679866171294,"rmse":113.597304603138,"mae_noD":81.0896027509,"rmse_noD":113.982029015973},{"pool":"csi500","year":"all","model":"RBF-Ridge","days":656.0,"mae":81.394105699777,"rmse":115.419479844907,"mae_noD":81.16859720496,"rmse_noD":114.670392658092},{"pool":"csi500","year":"all","model":"Huber","days":656.0,"mae":81.573288721379,"rmse":117.977450564215,"mae_noD":81.824532699701,"rmse_noD":118.259281927258},{"pool":"csi500","year":"2024","model":"CatBoost","days":222.0,"mae":84.907732725971,"rmse":125.450816565258,"mae_noD":85.697967562916,"rmse_noD":125.777314250836},{"pool":"csi500","year":"2024","model":"XGBoost","days":222.0,"mae":84.976234558923,"rmse":125.477440543847,"mae_noD":85.799457808552,"rmse_noD":125.841601277249},{"pool":"csi500","year":"2024","model":"LightGBM","days":222.0,"mae":85.018443647727,"rmse":125.529443066541,"mae_noD":85.828695200744,"rmse_noD":125.87118193126},{"pool":"csi500","year":"2024","model":"HistGB","days":222.0,"mae":85.023695831061,"rmse":125.544823496267,"mae_noD":85.822489550149,"rmse_noD":125.860581821975},{"pool":"csi500","year":"2024","model":"ExtraTrees","days":222.0,"mae":85.103356017418,"rmse":125.405165539822,"mae_noD":85.853346048873,"rmse_noD":125.785285744078},{"pool":"csi500","year":"2024","model":"RandomForest","days":222.0,"mae":85.128189473325,"rmse":125.491882000835,"mae_noD":85.873777495564,"rmse_noD":125.822358048683},{"pool":"csi500","year":"2024","model":"MLP","days":222.0,"mae":85.214956954716,"rmse":126.135623440704,"mae_noD":85.939141001034,"rmse_noD":126.468859210818},{"pool":"csi500","year":"2024","model":"CART","days":222.0,"mae":85.362840956007,"rmse":125.769436288781,"mae_noD":86.056347780773,"rmse_noD":126.013534279919},{"pool":"csi500","year":"2024","model":"RBF-Ridge","days":222.0,"mae":85.554441788522,"rmse":126.471879588116,"mae_noD":85.738436887933,"rmse_noD":126.097405987061},{"pool":"csi500","year":"2024","model":"LinearSVR","days":222.0,"mae":85.802200868159,"rmse":125.57670990344,"mae_noD":86.186699871954,"rmse_noD":125.807624532803},{"pool":"csi500","year":"2024","model":"OLS","days":222.0,"mae":85.896996524264,"rmse":125.812855630272,"mae_noD":86.269756360626,"rmse_noD":126.034805239173},{"pool":"csi500","year":"2024","model":"Ridge","days":222.0,"mae":85.979909424747,"rmse":125.957694153155,"mae_noD":86.35803624529,"rmse_noD":126.187786282595},{"pool":"csi500","year":"2024","model":"ElasticNet","days":222.0,"mae":86.174835938944,"rmse":126.210596269483,"mae_noD":86.550689992894,"rmse_noD":126.445363479472},{"pool":"csi500","year":"2024","model":"GammaGLM","days":222.0,"mae":86.426304300821,"rmse":126.265165034737,"mae_noD":86.911210722232,"rmse_noD":126.553219201781},{"pool":"csi500","year":"2024","model":"Huber","days":222.0,"mae":87.182976865021,"rmse":129.455173425447,"mae_noD":87.396632115906,"rmse_noD":129.565444921495},{"pool":"csi500","year":"2025","model":"Huber","days":223.0,"mae":70.25850242098,"rmse":96.52202683063,"mae_noD":70.603681719138,"rmse_noD":96.981374471473},{"pool":"csi500","year":"2025","model":"ExtraTrees","days":223.0,"mae":72.332913271687,"rmse":95.131093676702,"mae_noD":72.826243960807,"rmse_noD":95.905035290438},{"pool":"csi500","year":"2025","model":"RandomForest","days":223.0,"mae":72.334451206723,"rmse":95.144584309418,"mae_noD":72.874832423551,"rmse_noD":95.945804411429},{"pool":"csi500","year":"2025","model":"LightGBM","days":223.0,"mae":72.386632781578,"rmse":95.088235101685,"mae_noD":72.915228254562,"rmse_noD":95.904197449033},{"pool":"csi500","year":"2025","model":"HistGB","days":223.0,"mae":72.403695825136,"rmse":95.117099682259,"mae_noD":72.928056539643,"rmse_noD":95.92264566598},{"pool":"csi500","year":"2025","model":"XGBoost","days":223.0,"mae":72.40739765295,"rmse":95.130828174434,"mae_noD":72.928592191148,"rmse_noD":95.940622559401},{"pool":"csi500","year":"2025","model":"CatBoost","days":223.0,"mae":72.433765252474,"rmse":95.079668617711,"mae_noD":72.944865828349,"rmse_noD":95.885970260318},{"pool":"csi500","year":"2025","model":"CART","days":223.0,"mae":72.521120974722,"rmse":95.38839054807,"mae_noD":72.992944108047,"rmse_noD":96.11964943634},{"pool":"csi500","year":"2025","model":"MLP","days":223.0,"mae":72.697711559126,"rmse":95.182746207592,"mae_noD":73.228966041361,"rmse_noD":95.977938804307},{"pool":"csi500","year":"2025","model":"OLS","days":223.0,"mae":72.940512565433,"rmse":95.314581717575,"mae_noD":73.330966664721,"rmse_noD":95.790355291442},{"pool":"csi500","year":"2025","model":"GammaGLM","days":223.0,"mae":73.059691807257,"rmse":95.297650760057,"mae_noD":73.444781308652,"rmse_noD":95.813214820523},{"pool":"csi500","year":"2025","model":"Ridge","days":223.0,"mae":73.065660953547,"rmse":95.362070549489,"mae_noD":73.467296715503,"rmse_noD":95.844250716498},{"pool":"csi500","year":"2025","model":"ElasticNet","days":223.0,"mae":73.150928720707,"rmse":95.410317837474,"mae_noD":73.542989366677,"rmse_noD":95.881745109054},{"pool":"csi500","year":"2025","model":"LinearSVR","days":223.0,"mae":73.286457223309,"rmse":95.397553564281,"mae_noD":73.683574060042,"rmse_noD":95.876081243373},{"pool":"csi500","year":"2025","model":"RBF-Ridge","days":223.0,"mae":73.354756240903,"rmse":96.003061888747,"mae_noD":73.252685268108,"rmse_noD":95.993003897089},{"pool":"csi500","year":"2026","model":"GammaGLM","days":211.0,"mae":82.307706657072,"rmse":116.297034468675,"mae_noD":82.773527908279,"rmse_noD":116.838931584745},{"pool":"csi500","year":"2026","model":"LinearSVR","days":211.0,"mae":82.719349529593,"rmse":116.967296964309,"mae_noD":83.208861076039,"rmse_noD":117.479314669608},{"pool":"csi500","year":"2026","model":"OLS","days":211.0,"mae":82.831418915368,"rmse":117.296250351926,"mae_noD":83.296749257111,"rmse_noD":117.792821105974},{"pool":"csi500","year":"2026","model":"Ridge","days":211.0,"mae":82.853618377071,"rmse":117.264813427274,"mae_noD":83.323403362315,"rmse_noD":117.759399958198},{"pool":"csi500","year":"2026","model":"ElasticNet","days":211.0,"mae":82.855552252158,"rmse":117.214731443213,"mae_noD":83.31961894502,"rmse_noD":117.70210938365},{"pool":"csi500","year":"2026","model":"MLP","days":211.0,"mae":83.250740765187,"rmse":117.930837713811,"mae_noD":83.837400560152,"rmse_noD":118.388636844965},{"pool":"csi500","year":"2026","model":"RandomForest","days":211.0,"mae":83.289563288961,"rmse":117.604960912221,"mae_noD":83.6893455964,"rmse_noD":117.904714898505},{"pool":"csi500","year":"2026","model":"XGBoost","days":211.0,"mae":83.322057499224,"rmse":117.643112511551,"mae_noD":83.75144073476,"rmse_noD":118.022024957479},{"pool":"csi500","year":"2026","model":"LightGBM","days":211.0,"mae":83.331975408506,"rmse":117.662367963961,"mae_noD":83.772896792387,"rmse_noD":118.070213593928},{"pool":"csi500","year":"2026","model":"HistGB","days":211.0,"mae":83.338726618597,"rmse":117.658987464708,"mae_noD":83.767336465135,"rmse_noD":118.040494280899},{"pool":"csi500","year":"2026","model":"ExtraTrees","days":211.0,"mae":83.384958654848,"rmse":117.777730750086,"mae_noD":83.723803604817,"rmse_noD":118.022891210578},{"pool":"csi500","year":"2026","model":"CatBoost","days":211.0,"mae":83.433182688646,"rmse":117.848459936235,"mae_noD":83.818103648641,"rmse_noD":118.169683234806},{"pool":"csi500","year":"2026","model":"CART","days":211.0,"mae":83.626275091908,"rmse":118.061332091281,"mae_noD":83.66227427344,"rmse_noD":117.849069947537},{"pool":"csi500","year":"2026","model":"RBF-Ridge","days":211.0,"mae":85.513443698012,"rmse":121.849631257618,"mae_noD":84.726625414904,"rmse_noD":120.054258272922},{"pool":"csi500","year":"2026","model":"Huber","days":211.0,"mae":87.629433636547,"rmse":125.676462323688,"mae_noD":87.820948331304,"rmse_noD":126.00625105165}],"tests":[{"model":"CART","metric":"vs_ols","block":20.0,"gain":0.128285659716,"low":-0.18050685599,"high":0.463887828254,"p_holm":1.0},{"model":"CatBoost","metric":"vs_ols","block":20.0,"gain":0.326874069733,"low":0.00844209836,"high":0.686103439237,"p_holm":0.441911617676},{"model":"ElasticNet","metric":"vs_ols","block":20.0,"gain":-0.180274009771,"low":-0.296233117061,"high":-0.05168539685,"p_holm":0.064387122575},{"model":"ExtraTrees","metric":"vs_ols","block":20.0,"gain":0.373751416095,"low":0.075781823999,"high":0.699788582273,"p_holm":0.251949610078},{"model":"GammaGLM","metric":"vs_ols","block":20.0,"gain":-0.06480754424,"low":-0.242766952627,"high":0.119986040833,"p_holm":1.0},{"model":"HistGB","metric":"vs_ols","block":20.0,"gain":0.333524668393,"low":0.020195583825,"high":0.680448773048,"p_holm":0.441911617676},{"model":"Huber","metric":"vs_ols","block":20.0,"gain":-0.504999149546,"low":-2.157999800946,"high":1.067529061129,"p_holm":1.0},{"model":"LightGBM","metric":"vs_ols","block":20.0,"gain":0.336301792788,"low":0.023047490874,"high":0.681930652067,"p_holm":0.441911617676},{"model":"LinearSVR","metric":"vs_ols","block":20.0,"gain":-0.097202680413,"low":-0.202664562024,"high":0.01803699873,"p_holm":0.49550089982},{"model":"MLP","metric":"vs_ols","block":20.0,"gain":0.169877010274,"low":-0.138415458398,"high":0.494947769875,"p_holm":1.0},{"model":"RBF-Ridge","metric":"vs_ols","block":20.0,"gain":-0.890669835696,"low":-1.397271288503,"high":-0.440464232357,"p_holm":0.01199760048},{"model":"RandomForest","metric":"vs_ols","block":20.0,"gain":0.352086988161,"low":0.056008976929,"high":0.671748187439,"p_holm":0.301339732054},{"model":"Ridge","metric":"vs_ols","block":20.0,"gain":-0.101947666117,"low":-0.173546793381,"high":-0.021001414676,"p_holm":0.135172965407},{"model":"XGBoost","metric":"vs_ols","block":20.0,"gain":0.344757568424,"low":0.029385461281,"high":0.697133355772,"p_holm":0.441911617676},{"model":"CART","metric":"D","block":20.0,"gain":0.419189646473,"low":0.220947152846,"high":0.634259001736,"p_holm":0.006398720256},{"model":"CatBoost","metric":"D","block":20.0,"gain":0.552802675612,"low":0.357188973835,"high":0.770082660134,"p_holm":0.005798840232},{"model":"ElasticNet","metric":"D","block":20.0,"gain":0.43522817242,"low":0.284969093928,"high":0.593386157027,"p_holm":0.005798840232},{"model":"ExtraTrees","metric":"D","block":20.0,"gain":0.524987043568,"low":0.338793678768,"high":0.729834258424,"p_holm":0.005798840232},{"model":"GammaGLM","metric":"D","block":20.0,"gain":0.463519291102,"low":0.308947486351,"high":0.631042455812,"p_holm":0.005798840232},{"model":"HistGB","metric":"D","block":20.0,"gain":0.559447306154,"low":0.364956042602,"high":0.774473606009,"p_holm":0.005798840232},{"model":"Huber","metric":"D","block":20.0,"gain":0.287522676709,"low":0.18264099202,"high":0.394850421617,"p_holm":0.005798840232},{"model":"LightGBM","metric":"D","block":20.0,"gain":0.561815065959,"low":0.367533025688,"high":0.775005495812,"p_holm":0.005798840232},{"model":"LinearSVR","metric":"D","block":20.0,"gain":0.445583630527,"low":0.29180002308,"high":0.607787698659,"p_holm":0.005798840232},{"model":"MLP","metric":"D","block":20.0,"gain":0.530892881299,"low":0.354478569726,"high":0.716793616677,"p_holm":0.005798840232},{"model":"OLS","metric":"D","block":20.0,"gain":0.434097259431,"low":0.282034582984,"high":0.594684203327,"p_holm":0.005798840232},{"model":"RBF-Ridge","metric":"D","block":20.0,"gain":-0.202157645802,"low":-0.489998535012,"high":0.059418880701,"p_holm":0.722855428914},{"model":"RandomForest","metric":"D","block":20.0,"gain":0.540073009101,"low":0.350423987316,"high":0.74319744604,"p_holm":0.005798840232},{"model":"Ridge","metric":"D","block":20.0,"gain":0.442053817024,"low":0.288686207014,"high":0.603003702866,"p_holm":0.005798840232},{"model":"XGBoost","metric":"D","block":20.0,"gain":0.566252041015,"low":0.369130976481,"high":0.784506342625,"p_holm":0.005798840232},{"model":"CART","metric":"vs_ols","block":40.0,"gain":0.128285659716,"low":-0.180762677509,"high":0.452807901445,"p_holm":1.0},{"model":"CatBoost","metric":"vs_ols","block":40.0,"gain":0.326874069733,"low":0.015403530237,"high":0.658825849264,"p_holm":0.321935612877},{"model":"ElasticNet","metric":"vs_ols","block":40.0,"gain":-0.180274009771,"low":-0.303207078652,"high":-0.033553386848,"p_holm":0.148370325935},{"model":"ExtraTrees","metric":"vs_ols","block":40.0,"gain":0.373751416095,"low":0.075187421236,"high":0.687821070119,"p_holm":0.192361527694},{"model":"GammaGLM","metric":"vs_ols","block":40.0,"gain":-0.06480754424,"low":-0.252366636437,"high":0.130977230962,"p_holm":1.0},{"model":"HistGB","metric":"vs_ols","block":40.0,"gain":0.333524668393,"low":0.024942383455,"high":0.650892487193,"p_holm":0.321935612877},{"model":"Huber","metric":"vs_ols","block":40.0,"gain":-0.504999149546,"low":-2.07680390877,"high":1.074989639403,"p_holm":1.0},{"model":"LightGBM","metric":"vs_ols","block":40.0,"gain":0.336301792788,"low":0.029276509654,"high":0.649858426991,"p_holm":0.321935612877},{"model":"LinearSVR","metric":"vs_ols","block":40.0,"gain":-0.097202680413,"low":-0.202278743728,"high":0.012926449786,"p_holm":0.47150569886},{"model":"MLP","metric":"vs_ols","block":40.0,"gain":0.169877010274,"low":-0.119263422114,"high":0.457770794862,"p_holm":1.0},{"model":"RBF-Ridge","metric":"vs_ols","block":40.0,"gain":-0.890669835696,"low":-1.485578586948,"high":-0.366794053864,"p_holm":0.04799040192},{"model":"RandomForest","metric":"vs_ols","block":40.0,"gain":0.352086988161,"low":0.056029557779,"high":0.65664812726,"p_holm":0.23275344931},{"model":"Ridge","metric":"vs_ols","block":40.0,"gain":-0.101947666117,"low":-0.176886276705,"high":-0.00935386883,"p_holm":0.23275344931},{"model":"XGBoost","metric":"vs_ols","block":40.0,"gain":0.344757568424,"low":0.032335679823,"high":0.666392408115,"p_holm":0.321935612877},{"model":"CART","metric":"D","block":40.0,"gain":0.419189646473,"low":0.238455573083,"high":0.606884990177,"p_holm":0.005798840232},{"model":"CatBoost","metric":"D","block":40.0,"gain":0.552802675612,"low":0.378354121869,"high":0.741090478287,"p_holm":0.005798840232},{"model":"ElasticNet","metric":"D","block":40.0,"gain":0.43522817242,"low":0.29857766455,"high":0.589292459179,"p_holm":0.005798840232},{"model":"ExtraTrees","metric":"D","block":40.0,"gain":0.524987043568,"low":0.355360267636,"high":0.704434085047,"p_holm":0.005798840232},{"model":"GammaGLM","metric":"D","block":40.0,"gain":0.463519291102,"low":0.323428286891,"high":0.617343538923,"p_holm":0.005798840232},{"model":"HistGB","metric":"D","block":40.0,"gain":0.559447306154,"low":0.392326501372,"high":0.739542556844,"p_holm":0.005798840232},{"model":"Huber","metric":"D","block":40.0,"gain":0.287522676709,"low":0.19010643632,"high":0.389104650644,"p_holm":0.005798840232},{"model":"LightGBM","metric":"D","block":40.0,"gain":0.561815065959,"low":0.392401673206,"high":0.739923291989,"p_holm":0.005798840232},{"model":"LinearSVR","metric":"D","block":40.0,"gain":0.445583630527,"low":0.305494214666,"high":0.60304169884,"p_holm":0.005798840232},{"model":"MLP","metric":"D","block":40.0,"gain":0.530892881299,"low":0.377176688766,"high":0.691722917721,"p_holm":0.005798840232},{"model":"OLS","metric":"D","block":40.0,"gain":0.434097259431,"low":0.296201257774,"high":0.5892891657,"p_holm":0.005798840232},{"model":"RBF-Ridge","metric":"D","block":40.0,"gain":-0.202157645802,"low":-0.523780565598,"high":0.090567442479,"p_holm":0.967806438712},{"model":"RandomForest","metric":"D","block":40.0,"gain":0.540073009101,"low":0.373500580199,"high":0.714322268103,"p_holm":0.005798840232},{"model":"Ridge","metric":"D","block":40.0,"gain":0.442053817024,"low":0.302794475639,"high":0.599616273029,"p_holm":0.005798840232},{"model":"XGBoost","metric":"D","block":40.0,"gain":0.566252041015,"low":0.395523477313,"high":0.751630015872,"p_holm":0.005798840232}],"windows":[{"pool":"csi1000","year":"2024","test_rows":217562.0},{"pool":"csi1000","year":"2025","test_rows":217060.0},{"pool":"csi1000","year":"2026","test_rows":206213.0},{"pool":"csi300","year":"2024","test_rows":65253.0},{"pool":"csi300","year":"2025","test_rows":63792.0},{"pool":"csi300","year":"2026","test_rows":61260.0},{"pool":"csi500","year":"2024","test_rows":105428.0},{"pool":"csi500","year":"2025","test_rows":106571.0},{"pool":"csi500","year":"2026","test_rows":102794.0}]}</script>
+<script>"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("study").textContent);
+const params = new URLSearchParams(location.hash.slice(1));
+const state = { zh: params.get("lang")==="zh", ols: params.get("vs")==="ols",
+  selected: params.get("model") || "ExtraTrees" };
+const tx = (en, zh) => state.zh ? zh : en;
+const num = v => v.toFixed(3);
+const signed = v => (v>0?"+":"")+num(v);
+const text = (id,s) => { byId(id).textContent=s; };
+const group = ["year","pool","metric"];
+const translatable = [...document.querySelectorAll("[data-zh]")].map(el=>[el,el.textContent]);
+const canonical = "https://camus512.github.io/volatility-benchmark/";
+const passed = rows => rows.length===2 && rows.every(d=>d.gain>0 && d.p_holm<.05);
+const pooled = data.summary.filter(d=>d.pool==="all" && d.year==="all");
+const wins = pooled.filter(d=>passed(data.tests.filter(t=>t.metric==="vs_ols" && t.model===d.model))).length;
+const improvements = pooled.filter(d=>d.mae<d.mae_noD).length;
+let currentRows = [];
+
+for (const [id,count,total] of [["strip1",improvements,15],["strip2",wins,14]]) {
+  byId(id).innerHTML=Array.from({length:total},(_,i)=>`<i class="${i<count?"yes":""}"></i>`).join("");
+}
+text("improved",improvements);
+text("better",wins);
+
+function forest(pair) {
+  const maximum=Math.max(...pair.flatMap(d=>[Math.abs(d.low),Math.abs(d.high),Math.abs(d.gain)]),.01);
+  const bound=Math.ceil(maximum*10)/10;
+  const x=v=>164+110*v/bound;
+  const axis=[-bound,0,bound].map(n=>`<text x="${x(n)}" y="96" text-anchor="middle">${n===0?"0":n.toFixed(1)}</text>`).join("");
+  const dots=pair.map((d,i)=>{
+    const y=22+37*i, color=d.gain>0?"#245add":"#b3442a";
+    return `<text x="0" y="${y+4}">${d.block}${tx("d","日")}</text>
+      <g stroke="${color}" stroke-width="2" fill="${color}">
+      <path d="M${x(d.low)} ${y}H${x(d.high)} M${x(d.low)} ${y-5}v10 M${x(d.high)} ${y-5}v10"/>
+      <circle cx="${x(d.gain)}" cy="${y}" r="4"/></g>`;
+  }).join("");
+  return `<svg viewBox="0 0 300 102" aria-hidden="true" font-size="11" fill="#4e6074" font-family="monospace">
+    <rect x="41" y="3" width="246" height="74" fill="#f6f8fc" rx="5"/>
+    <path d="M164 2v77" stroke="#8a9aba" stroke-dasharray="3 3"/>${axis}${dots}</svg>`;
+}
+
+function showDetail(d, overall) {
+  const meter=byId("metric").value.toUpperCase();
+  const pair=data.tests.filter(t=>t.model===d.model && t.metric===(state.ols?"vs_ols":"D"));
+  const isRef=state.ols && d.model==="OLS";
+  let result="";
+  if (isRef) {
+    result=tx("OLS is the reference in this comparison. Choose another row for its difference from OLS.",
+       "OLS 是当前基准。选择其他模型，即可查看它与 OLS 的误差差距。");
+  } else if (overall && meter==="MAE") {
+    const ranges=pair.map(t=>`<div class="range"><span>${t.block}${tx("d","日")}</span><span>[${signed(t.low)}, ${signed(t.high)}]</span><span>p ${num(t.p_holm)}</span></div>`).join("");
+    const worse=pair.every(t=>t.gain<0 && t.p_holm<.05);
+    const conclusion=passed(pair)?tx("Lower MAE after Holm correction at both block lengths.","两种分块长度下，校正后 MAE 均显著下降。"):
+      worse?tx("Higher MAE after correction at both block lengths.","两种分块长度下，校正后 MAE 均显著上升。"):
+      tx("No clear difference at the adjusted 5% level across both checks.","综合两种分块检验，在校正后的 5% 水平下，差异尚不明确。");
+    result=`<h4>${tx("MAE reduction · daily bp","MAE 降幅 · 日基点")}</h4>${forest(pair)}${ranges}
+      <p class="meta">${tx("Pointwise 95% intervals. Holm-adjusted p for 29 tests. Each row uses 5,000 resamples of 20 or 40 trading days per block.",
+      "图中为逐项 95% 区间。p 值按 29 项检验做 Holm 校正。每次按 20 或 40 个交易日分块，共重采样 5,000 次。")}</p>
+      <div class="verdict ${passed(pair)?"pass":""}">${conclusion}</div>`;
+  } else {
+    result=tx("Descriptive result. Paired tests are available for MAE across all pools and years only.",
+      "这里只展示观测结果。配对检验仅适用于全部股票池、全部年份汇总后的 MAE。");
+  }
+  const reference=state.ols?tx("OLS with spread","OLS 含分歧"):tx("Without spread","不含分歧");
+  const candidate=state.ols?d.model:tx("With spread","包含分歧");
+  byId("detail").innerHTML=`<div class="tag">${tx("SELECTED MODEL","所选模型")}　/　${meter} · ${tx("bp","基点")}</div>
+    <h3>${d.model}</h3><div class="pair">
+    <div><small>${reference}</small><div class="stat">${num(d.base)}</div></div>
+    <div class="arrow">→</div><div class="right"><small>${candidate}</small><div class="stat">${num(d.value)}</div></div></div>
+    <div class="gain"><b class="${d.gain<0?"neg":"pos"}">${signed(d.gain)} bp　/　${signed(d.percent)}%</b></div>
+    ${result.startsWith("<")?result:`<div class="verdict">${result}</div>`}`;
+}
+
+function updateLink() {
+  const p=new URLSearchParams();
+  if (state.zh) p.set("lang","zh");
+  if (state.ols) p.set("vs","ols");
+  for (const k of group) if(byId(k).selectedIndex!==0) p.set(k,byId(k).value);
+  if(state.selected!=="ExtraTrees") p.set("model",state.selected);
+  const hash=p.size?"#"+p:"";
+  if(hash!==location.hash) {
+    try {history.replaceState(null,"",location.pathname+location.search+hash);}
+    catch { /* Some offline browsers restrict history for local files. */ }
+  }
+  return canonical+hash;
+}
+
+function render() {
+  const pool=byId("pool").value,year=byId("year").value,metric=byId("metric").value;
+  const overall=pool==="all" && year==="all";
+  const raw=data.summary.filter(r=>r.pool===pool && r.year===year);
+  const ols=raw.find(r=>r.model==="OLS")[metric];
+  currentRows=raw.map(r=>{
+    const base=state.ols?ols:r[metric+"_noD"], value=r[metric];
+    const gain=base-value;
+    return {model:r.model,value,base,gain,percent:100*gain/base};
+  }).sort((a,b)=>a.value-b.value);
+  const active=currentRows.find(r=>r.model===state.selected) || currentRows[0];
+  state.selected=active.model;
+  const count=currentRows.filter(r=>r.gain>0).length;
+  const days=raw[0].days;
+  const total=data.windows.filter(r=>(pool==="all"||r.pool===pool)&&(year==="all"||r.year===year))
+    .reduce((n,r)=>n+r.test_rows,0).toLocaleString("en-US");
+  const when=year==="2026"||year==="all"?tx(" · Last signal 18 Nov 2026"," · 最后信号日 2026 年 11 月 18 日"):"";
+  text("sample",tx(`${total} stock-days · ${days} signal dates`,`${total} 条股票日观测 · ${days} 个预测日`)+when);
+  byId("feature").setAttribute("aria-pressed",String(!state.ols));
+  byId("ols").setAttribute("aria-pressed",String(state.ols));
+  text("loss",metric.toUpperCase());
+  const code=metric.toUpperCase();
+  text("chartTitle", state.ols?
+    tx(`${count} of 14 had lower ${code} than OLS`,`14 种模型中有 ${count} 种的 ${code} 低于 OLS`):
+    tx(`${count} of 15 improved with disagreement`,`加入分歧后，15 种模型中有 ${count} 种误差下降`));
+  text("context",state.ols?
+    tx("All models include disagreement. Bars show error reduction relative to linear regression.","所有模型都使用分歧特征。条形表示相较于普通线性回归，误差降低的百分比。"):
+    tx("Each model is refit twice. Bars show error reduction relative to the same model without disagreement.","每个模型各拟合两次。条形表示相较于同一模型去掉分歧时，误差降低的百分比。"));
+  const max=Math.max(...currentRows.map(r=>Math.abs(r.percent)),.001);
+  byId("chart").innerHTML=currentRows.map((r,i)=>{
+    const width=48*Math.abs(r.percent)/max,left=r.percent<0?50-width:50;
+    const color=r.percent<0?"neg":"pos";
+    return `<button class="row" data-index="${i}" aria-pressed="${r===active}" aria-controls="detail">
+      <span class="n">${String(i+1).padStart(2,"0")}</span><span>${r.model}</span>
+      <span class="num right">${num(r.value)}</span>
+      <span class="track"><i class="${color}" style="left:${left}%;width:${width}%"></i></span>
+      <span class="pct right ${color}">${signed(r.percent)}%</span></button>`;
+  }).join("");
+  text("foot",tx("Full-model error in daily bp, lowest first. Select any row for details. Bar scales adjust to each view. Values use unrounded inputs.",
+    "按含分歧模型的误差从低到高排序，单位为日基点。点击模型查看详情。每个视图独立缩放，降幅按未舍入数据计算。"));
+  showDetail(active,overall);
+  byId("leaders").innerHTML=["2024","2025","2026"].map(y=>{
+    const first=data.summary.filter(r=>r.year===y && r.pool===pool).sort((a,b)=>a[metric]-b[metric])[0];
+    return `<button class="leader" data-year="${y}" data-model="${first.model}"><span>${y}${y==="2026"?"*":""}</span>
+      <span>${first.model}</span><b>${num(first[metric])} ↗</b></button>`;
+  }).join("");
+  text("annual",tx(`Lowest full-model ${code} in this universe, daily bp. *Partial year. Select a year to explore it.`,
+    `所选股票池中，含分歧模型的最低 ${code}，单位为日基点。*仅含部分年份数据。点击年份即可查看。`));
+  updateLink();
+}
+
+function language() {
+  document.documentElement.lang=state.zh?"zh-CN":"en";
+  text("language",tx("中文","EN"));
+  for (const [el,en] of translatable) el.textContent=tx(en,el.dataset.zh);
+  render();
+}
+
+for (const k of group) {
+  const select=byId(k);
+  if ([...select.options].some(o=>o.value===params.get(k))) select.value=params.get(k);
+  select.onchange=render;
+}
+byId("language").onclick=()=>{state.zh=!state.zh;language();};
+byId("feature").onclick=()=>{state.ols=false;render();};
+byId("ols").onclick=()=>{state.ols=true;render();};
+byId("chart").onclick=e=>{
+  const row=e.target.closest("button");
+  if(!row) return;
+  state.selected=currentRows[Number(row.dataset.index)].model;
+  render();
+  const el=document.querySelector('.row[aria-pressed="true"]');
+  el.focus({preventScroll:true});
+  const detail=byId("detail");
+  if(matchMedia("(max-width:810px)").matches || detail.getBoundingClientRect().top < 0)
+    detail.scrollIntoView({block:"start"});
+};
+byId("leaders").onclick=e=>{
+  const row=e.target.closest("button");
+  if(row) {
+    byId("year").value=row.dataset.year;
+    state.selected=row.dataset.model;
+    render();
+    document.querySelector(".controls").scrollIntoView({block:"start"});
+  }
+};
+byId("share").onclick=async()=>{
+  const link=updateLink();
+  try {
+    await navigator.clipboard.writeText(link);
+    text("share",tx("Copied ✓","已复制 ✓"));
+    setTimeout(()=>text("share",tx("Copy link","复制链接")),1700);
+  } catch {window.prompt(tx("Copy this link","复制以下链接"),link);}
+};
+byId("csv").onclick=()=>{
+  const lines=["pool,year,loss,reference,model,error_bp,reference_bp,reduction_bp,reduction_pct"];
+  for (const r of currentRows) lines.push([byId("pool").value,byId("year").value,
+    byId("metric").value,state.ols?"OLS":"no_D",r.model,r.value,r.base,r.gain,r.percent].join(","));
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"text/csv;charset=utf-8"}));
+  a.download="volatility-"+group.map(k=>byId(k).value).join("-")+(state.ols?"-ols":"-feature")+".csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+language();
+</script>
+</body></html>

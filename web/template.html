@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volatility Benchmark · 15 models, one extra signal</title>
+<meta name="description" content="Does model disagreement help predict volatility? Compare 15 models across three CSI universes, inspect paired tests and export the results.">
+<meta property="og:title" content="Does model disagreement help predict volatility?">
+<meta property="og:description" content="15 models, 270 fits and a controlled feature test. See where a simple linear model holds up.">
+<meta property="og:image" content="https://camus512.github.io/volatility-benchmark/preview.png">
+<meta property="og:url" content="https://camus512.github.io/volatility-benchmark/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121e33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23121e33'/%3E%3Cpath d='M7 10l8 13 10-17' fill='none' stroke='%23bdff8b' stroke-width='4'/%3E%3C/svg%3E">
+<style><!--CSS--></style>
+</head>
+<body>
+<header>
+<nav class="wrap">
+  <a class="brand" href="https://github.com/Camus512/volatility-benchmark"><svg viewBox="0 0 38 31" width="36" height="32" aria-hidden="true"><path d="M2 6l11 21L26 3M14 6l11 21L36 6" fill="none" stroke="currentColor" stroke-width="4"/></svg>Volatility Benchmark</a>
+  <div class="links">
+    <a data-zh="研究方法" class="method" href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md">Method</a>
+    <a href="https://github.com/Camus512/volatility-benchmark">GitHub ↗</a>
+    <button id="language" aria-label="Switch language · 切换语言">中文</button>
+  </div>
+</nav>
+<div class="hero wrap">
+  <div>
+    <div class="kicker" data-zh="实证研究　 /　未来 20 个交易日的波动率">RESEARCH NOTE　/　20-SESSION VOLATILITY</div>
+    <h1 data-zh="模型意见不一，能让波动率预测更准吗？">Does disagreement improve volatility forecasts?</h1>
+    <p class="deck" data-zh="让五个 LightGBM 模型给同一只股票打分。把评分的分歧程度作为一项新特征，看看 15 种算法的预测误差如何变化。">Five LightGBM models score the same stock. We use the spread of their scores as one extra input and refit 15 forecasting models.</p>
+  </div>
+  <div class="results">
+    <div class="kicker resultLabel" data-zh="总样本　 /　平均绝对误差">POOLED RESULTS　/　MEAN ABSOLUTE ERROR</div>
+    <div class="fact">
+      <div class="big"><b id="improved">14</b><span>/15</span></div>
+      <div><p data-zh="加入分歧后，平均绝对误差下降">had lower error with disagreement</p><div class="strip" id="strip1" aria-hidden="true"></div></div>
+    </div>
+    <div class="fact">
+      <div class="big"><b id="better">0</b><span>/14</span></div>
+      <div><p data-zh="经多重比较校正后显著优于线性回归">beat linear regression after correction</p><div class="strip" id="strip2" aria-hidden="true"></div></div>
+    </div>
+    <small data-zh="2024 至 2026 部分时段 · Holm 校正 · 两种分块长度均低于 5%">2024–partial 2026 · Holm 5% at both block lengths</small>
+  </div>
+</div>
+</header>
+<main class="wrap">
+  <div class="head"><h2 data-zh="对照实验">Explore the results</h2><div class="tools"><button id="share" data-zh="复制链接">Copy link</button><button id="csv" data-zh="导出 CSV ↓">Export CSV ↓</button></div></div>
+  <div class="controls">
+    <div class="segments" role="group" aria-label="Comparison">
+      <button id="feature" data-zh="加入分歧">Add disagreement</button>
+      <button id="ols" data-zh="与线性回归比较">Compare with OLS</button>
+    </div>
+    <div class="selects">
+      <label><span data-zh="股票池">Universe</span><select id="pool"><option value="all" data-zh="全部股票池">All pools</option><option value="csi300">CSI 300</option><option value="csi500">CSI 500</option><option value="csi1000">CSI 1000</option></select></label>
+      <label><span data-zh="年份">Year</span><select id="year"><option value="all" data-zh="全部年份">All years</option><option>2024</option><option>2025</option><option value="2026" data-zh="2026 部分">2026 part</option></select></label>
+      <label><span data-zh="指标">Loss</span><select id="metric"><option value="mae">MAE</option><option value="rmse">RMSE</option></select></label>
+    </div>
+  </div>
+  <p class="help" id="sample" aria-live="polite"></p>
+  <div class="layout">
+    <section class="panel ranking">
+      <h3 id="chartTitle"></h3>
+      <p id="context"></p>
+      <div class="row labels"><span>#</span><span data-zh="模型">Model</span><span class="right" id="loss"></span><span class="center" data-zh="← 变差　改善 →">← Worse　Better →</span><span class="right" data-zh="降幅">Gain</span></div>
+      <div id="chart"></div>
+      <p class="foot" id="foot"></p>
+    </section>
+    <aside>
+      <div class="panel detail" id="detail" aria-live="polite"></div>
+      <div class="panel years"><h3 data-zh="分年看，谁的误差最小？">Who led each year?</h3><div id="leaders"></div><p id="annual"></p></div>
+    </aside>
+  </div>
+  <section class="notes">
+    <div><h3 data-zh="分歧怎么算？">What is disagreement?</h3><p data-zh="五个底层模型只改变训练样本抽样种子。算出它们对同一只股票打分的标准差，再看它在当天股票池中的百分位。数值越高，分歧越大。">Five base models differ in their training-row sampling seed. We take the standard deviation of their scores for a stock and rank it within its pool that day. A high percentile means greater disagreement.</p></div>
+    <div><h3 data-zh="误差的单位是什么？">What is a daily basis point?</h3><p data-zh="1 个基点等于 0.01 个百分点。预测目标是未来 20 个交易日日收益率的标准差，未年化。MAE 衡量平均偏差的绝对大小，RMSE 对大误差更敏感。">One basis point is 0.01 percentage points. We forecast the unannualized standard deviation of the next 20 daily returns. MAE averages absolute errors. RMSE gives larger misses more weight.</p></div>
+    <div><h3 data-zh="为什么要校正？">Why adjust the tests?</h3><p data-zh="同时比较很多模型时，偶然领先的机会也会增加。我们对 29 项检验做 Holm 校正。样本曾用于探索，结果仅衡量历史预测误差，无法推断交易收益。">More comparisons give chance more opportunities to produce a winner. We apply Holm correction across 29 tests. These years were explored previously. Historical errors cannot establish trading profitability.</p></div>
+  </section>
+</main>
+<footer class="wrap"><span>Volatility Benchmark　/　v0.1.0</span><a href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md" data-zh="方法与局限 ↗">Method &amp; limits ↗</a><a href="https://github.com/Camus512/volatility-benchmark#bring-your-own-forecasts" data-zh="用自己的预测做对比 ↗">Bring your own forecasts ↗</a></footer>
+<noscript>Enable JavaScript for the interactive tables or read the CSV files on GitHub.</noscript>
+<script id="study" type="application/json"><!--DATA--></script>
+<script><!--JS--></script>
+</body></html>
