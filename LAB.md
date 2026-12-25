@@ -91,4 +91,4 @@ python3 -m unittest discover -s tests
 node --test tests/lab.cjs
 ```
 
-Node 18+ is needed only for the browser scoring unit tests. The build uses Python's standard library and produces two standalone pages. Code uses the [MIT License](LICENSE).
+Node 18+ is needed only for the browser scoring unit tests. The build uses Python's standard library and produces standalone pages. Code uses the [MIT License](LICENSE).

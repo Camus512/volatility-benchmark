@@ -1,0 +1,2210 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com https://data-api.ecb.europa.eu; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Forecast Arena · Volatility Benchmark</title>
+<meta name="description" content="Call three FX volatility events. Compare your probabilities with a public crowd forecast, practice on historical data and check the results against ECB reference rates.">
+<meta name="theme-color" content="#121e33"><link rel="icon" href="data:,">
+<style>:root {
+  --ink: #121e33;
+  --green: #b8fa84;
+  --blue: #2256cf;
+  --muted: #50617b;
+  --edge: #dce3ed;
+  --paper: #f5f7fa;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: light
+}
+
+* {
+  box-sizing: border-box
+}
+
+[hidden] {
+  display: none !important
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0
+}
+
+button,
+select {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  background: white;
+  color: var(--blue);
+  border: 1px solid #ccd9ee;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 560;
+  padding: 8px 12px
+}
+
+button:hover {
+  background: #eff5ff;
+  border-color: #8cb1f4
+}
+
+button:disabled {
+  opacity: .48;
+  cursor: default
+}
+
+:focus-visible {
+  outline: 3px solid #fdab35;
+  outline-offset: 3px
+}
+
+a {
+  color: inherit;
+  text-decoration: none
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px
+}
+
+.wrap {
+  width: min(1170px, 92%);
+  margin: auto
+}
+
+header {
+  background: var(--ink);
+  color: #fff
+}
+
+nav,
+.intro,
+.links,
+#brand,
+.line,
+.actions,
+.local,
+footer {
+  display: flex;
+  gap: 16px;
+  align-items: center
+}
+
+nav,
+.intro,
+.line,
+footer {
+  justify-content: space-between
+}
+
+nav {
+  height: 68px;
+  border-bottom: 1px solid #344258
+}
+
+#brand {
+  font-weight: 660;
+  font-size: 18px;
+  letter-spacing: -.45px;
+  gap: 9px
+}
+
+.links {
+  font-size: 14px;
+  gap: 24px;
+  color: #dce6f6
+}
+
+#language {
+  background: transparent;
+  border: 1px solid #566784;
+  color: white;
+  min-width: 55px;
+  padding: 4px 8px
+}
+
+.intro {
+  padding: 31px 0 35px
+}
+
+.eyebrow {
+  font: 600 11px/1.45 var(--mono);
+  letter-spacing: 1.15px;
+  color: #3863bc;
+  text-transform: uppercase
+}
+
+.intro .eyebrow {
+  color: var(--green)
+}
+
+h1 {
+  font-size: clamp(37px, 4.3vw, 55px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 8px 0
+}
+
+p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6
+}
+
+.intro p {
+  color: #c7d4e8;
+  font-size: 16px
+}
+
+.local {
+  font-size: 13px;
+  white-space: nowrap;
+  gap: 9px;
+  color: #dbe8fb;
+  border: 1px solid #42516a;
+  border-radius: 24px;
+  padding: 8px 15px
+}
+
+.local:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green)
+}
+
+#tabs {
+  display: flex;
+  gap: clamp(15px, 3vw, 50px);
+  margin-bottom: 23px;
+  border-bottom: 1px solid #d1dbe7
+}
+
+#tabs button {
+  border: none;
+  background: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  padding: 21px 3px 15px;
+  font-size: 15px
+}
+
+#tabs button[aria-pressed=true] {
+  color: var(--blue);
+  border-color: var(--blue)
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(340px, 37%) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start
+}
+
+.panel {
+  padding: 25px;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  box-shadow: 0 3px 7px #10336204;
+  background: #fff;
+  min-width: 0
+}
+
+#setup,
+#scoreboard {
+  min-width: 0
+}
+
+h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  letter-spacing: -.65px;
+  margin: 9px 0 8px
+}
+
+h3 {
+  font-size: 17px;
+  line-height: 1.36;
+  letter-spacing: -.35px;
+  margin-bottom: 6px
+}
+
+.actions {
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+#setup .actions:not(:empty) {
+  margin: 14px 0 10px
+}
+
+#setup .actions:has(#clear[hidden]) {
+  margin: 0
+}
+
+.sliders {
+  margin: 22px 0 16px;
+  display: grid;
+  gap: 14px
+}
+
+.sliders label {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 45px;
+  align-items: center;
+  gap: 13px;
+  font-size: 14px;
+  font-weight: 570
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: #255de1;
+  cursor: pointer;
+  margin: 0;
+  min-width: 0;
+  height: 24px
+}
+
+#w20 {
+  accent-color: #008372
+}
+
+#w60 {
+  accent-color: #8754ca
+}
+
+.bar {
+  display: flex;
+  gap: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  height: 8px;
+  background: var(--paper)
+}
+
+.bar i {
+  background: #255de1
+}
+
+.bar i+i {
+  background: #008372
+}
+
+.bar i+i+i {
+  background: #8754ca
+}
+
+output {
+  font: 600 15px var(--mono);
+  text-align: right
+}
+
+.small,
+#fileHelp,
+footer {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.58
+}
+
+.anchor,
+footer a {
+  color: var(--blue)
+}
+
+.anchor {
+  font-size: 14px;
+  display: inline-block;
+  margin: 14px 0 2px
+}
+
+hr {
+  margin: 22px 0;
+  height: 1px;
+  background: var(--edge);
+  border: 0
+}
+
+code {
+  display: block;
+  padding: 9px 11px;
+  font: 13px/1.6 var(--mono);
+  background: var(--paper);
+  border-radius: 7px;
+  margin: 13px 0;
+  overflow-wrap: anywhere
+}
+
+#drop {
+  background: #f6f9ff;
+  text-align: center;
+  border: 1px dashed #b9cbe6;
+  padding: 16px 10px;
+  border-radius: 10px;
+  margin: 17px 0 10px
+}
+
+#drop.over {
+  background: #dfecff;
+  border-color: #1e51cc
+}
+
+#fileHelp {
+  display: block;
+  margin-top: 6px
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  padding: 9px 18px
+}
+
+.primary:hover {
+  background: #154dc3
+}
+
+#error {
+  color: #a32e13;
+  background: #fff3ef;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px
+}
+
+#outcome {
+  font-size: clamp(21px, 2vw, 27px);
+  letter-spacing: -.85px;
+  margin-top: 13px;
+  overflow-wrap: anywhere
+}
+
+#cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 19px 0 23px
+}
+
+.card {
+  border-radius: 10px;
+  padding: 15px;
+  background: #f2f5fa;
+  min-width: 0;
+  overflow-wrap: anywhere
+}
+
+.card small {
+  font-size: 12px;
+  color: #516079;
+  display: block
+}
+
+.card strong {
+  font: 650 clamp(17px, 1.75vw, 25px)/1.4 var(--mono);
+  letter-spacing: -.6px;
+  display: block;
+  margin: 3px 0
+}
+
+.card:last-child {
+  background: #e6f5ed
+}
+
+.card.lastBad {
+  background: #fff0e9
+}
+
+.line {
+  flex-wrap: wrap;
+  gap: 7px
+}
+
+.filters {
+  border-top: 1px solid var(--edge);
+  padding: 18px 0 10px
+}
+
+.filters h3 {
+  margin: 0
+}
+
+.filters label {
+  font-size: 12px;
+  color: var(--muted)
+}
+
+select {
+  appearance: auto;
+  padding: 6px 8px;
+  font-size: 12px;
+  margin-left: 3px;
+  color: var(--ink)
+}
+
+.scoreline {
+  display: grid;
+  grid-template-columns: 20px minmax(84px, 1.22fr) minmax(56px, 1fr) 76px 76px 85px;
+  padding: 11px 9px;
+  gap: 9px;
+  align-items: center;
+  text-align: right;
+  border-bottom: 1px solid #e7ebf3;
+  font: 500 14px/1.3 var(--mono);
+  font-variant-numeric: tabular-nums
+}
+
+.scoreline span:nth-child(-n+2) {
+  text-align: left
+}
+
+.scoreline span:nth-child(2) {
+  font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+  font-weight: 570;
+  overflow-wrap: anywhere
+}
+
+.scoreline span:first-child,
+.scoreline.headings {
+  font-size: 12px;
+  color: var(--muted)
+}
+
+.headings {
+  font-weight: 600
+}
+
+.scoreline.active {
+  background: #edf4ff;
+  color: #174ac4;
+  border-radius: 5px;
+  box-shadow: inset 3px 0 #285be1
+}
+
+.rail {
+  height: 9px;
+  background: #edf1f7;
+  border-radius: 3px;
+  overflow: hidden
+}
+
+.rail i {
+  display: block;
+  height: 100%;
+  background: #8ba7dc;
+  border-radius: 3px
+}
+
+.active i {
+  background: #285be1
+}
+
+.positive {
+  color: #067458
+}
+
+.negative {
+  color: #b43e21
+}
+
+#caption {
+  margin-top: 11px
+}
+
+#details {
+  background: #f5f8fc;
+  border-radius: 10px;
+  padding: 15px 16px;
+  margin-top: 17px;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere
+}
+
+#details strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 5px
+}
+
+.lesson {
+  margin-top: 17px;
+  background: #1c2c46;
+  color: white;
+  border: none
+}
+
+.lesson .eyebrow {
+  color: var(--green)
+}
+
+.lesson h3 {
+  margin: 10px 0 7px;
+  font-size: 20px
+}
+
+.lesson p {
+  color: #d4e0f1
+}
+
+footer {
+  margin-top: 32px;
+  padding: 18px 0 26px;
+  border-top: 1px solid var(--edge);
+  flex-wrap: wrap
+}
+
+footer span {
+  margin-right: auto
+}
+
+html[lang=zh-CN] h1,
+html[lang=zh-CN] h2 {
+  letter-spacing: 0
+}
+
+@media(max-width:1070px) {
+  .panel {
+    padding: 20px
+  }
+
+  .workspace {
+    gap: 15px;
+    grid-template-columns: minmax(312px, 37%) minmax(0, 1fr)
+  }
+
+  .scoreline {
+    grid-template-columns: 16px minmax(85px, 1fr) minmax(36px, .7fr) 63px 63px 72px;
+    gap: 6px;
+    font-size: 13px
+  }
+
+  .sliders label {
+    gap: 8px;
+    grid-template-columns: 85px 1fr 43px
+  }
+
+  .card {
+    padding: 12px
+  }
+
+  .intro p {
+    font-size: 15px
+  }
+
+  .local {
+    font-size: 12px
+  }
+}
+
+@media(max-width:880px) {
+  .wrap {
+    width: 92%
+  }
+
+  .workspace {
+    grid-template-columns: 1fr
+  }
+
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    padding: 23px 0;
+    gap: 14px
+  }
+
+  .local {
+    padding: 0;
+    background: none;
+    border: none
+  }
+
+  #tabs {
+    gap: 6px;
+    justify-content: space-between
+  }
+
+  #tabs button {
+    font-size: 14px
+  }
+
+  .intro p {
+    font-size: 14px
+  }
+
+  .card strong {
+    font-size: 22px
+  }
+
+  .panel {
+    padding: 22px
+  }
+
+  #scoreboard {
+    scroll-margin-top: 12px
+  }
+
+  .scoreline {
+    grid-template-columns: 20px minmax(84px, 1.22fr) minmax(56px, 1fr) 76px 76px 85px
+  }
+}
+
+@media(max-width:580px) {
+  .wrap {
+    width: 93%
+  }
+
+  nav {
+    gap: 5px;
+    height: 56px
+  }
+
+  .links {
+    gap: 10px;
+    font-size: 12px
+  }
+
+  #study {
+    display: none
+  }
+
+  #brand {
+    font-size: 15px;
+    gap: 6px
+  }
+
+  #brand svg {
+    width: 23px
+  }
+
+  #language {
+    min-width: 37px;
+    padding: 4px 6px;
+    font-size: 12px
+  }
+
+  .local {
+    font-size: 11px
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: .6px
+  }
+
+  h2 {
+    font-size: 20px
+  }
+
+  .panel {
+    padding: 16px
+  }
+
+  #tabs {
+    margin-bottom: 14px
+  }
+
+  #tabs button {
+    font-size: 12px;
+    flex: 1;
+    padding: 14px 0 11px
+  }
+
+  p {
+    font-size: 13px
+  }
+
+  .sliders {
+    margin: 14px 0;
+    gap: 9px
+  }
+
+  button {
+    font-size: 12px;
+    padding: 7px 9px
+  }
+
+  .card {
+    padding: 9px 7px
+  }
+
+  #cards {
+    gap: 5px
+  }
+
+  .card strong {
+    font-size: clamp(14px, 4.35vw, 20px)
+  }
+
+  .card small {
+    font-size: 10px
+  }
+
+  .scoreline {
+    grid-template-columns: 14px 1fr 54px 54px 65px;
+    gap: 4px;
+    font-size: 12px;
+    padding: 11px 4px
+  }
+
+  .rail,
+  .scoreline span:nth-child(3) {
+    display: none
+  }
+
+  .scoreline span:first-child,
+  .scoreline.headings {
+    font-size: 10px
+  }
+
+  .filters label {
+    font-size: 11px
+  }
+
+  select {
+    padding: 5px 3px;
+    margin: 0
+  }
+
+  .filters h3 {
+    font-size: 15px
+  }
+
+  .lesson h3 {
+    font-size: 18px
+  }
+
+  footer {
+    gap: 9px
+  }
+
+  footer span {
+    width: 100%
+  }
+}
+
+@media(max-width:365px) {
+  #brand {
+    font-size: 14px
+  }
+
+  .links a {
+    display: none
+  }
+
+  .scoreline {
+    font-size: 11px;
+    grid-template-columns: 12px 1fr 48px 48px 56px
+  }
+
+  .scoreline span:nth-child(2) {
+    font-size: 10px
+  }
+
+  .panel {
+    padding: 12px
+  }
+
+  .sliders label {
+    font-size: 13px
+  }
+}
+
+button.scoreline {
+  border: 0;
+  border-bottom: 1px solid #e7ebf3;
+  width: 100%;
+  border-radius: 0;
+  color: var(--ink);
+  font-family: var(--mono)
+}
+
+button.scoreline.active {
+  color: #174ac4;
+  border-radius: 5px
+}
+
+.scoreline span {
+  min-width: 0;
+  overflow-wrap: anywhere
+}
+
+.mobileOnly {
+  display: none
+}
+
+@media(max-width:880px) {
+  #quick {
+    display: block;
+    width: 100%;
+    margin: 14px 0 0;
+    background: #eef4ff;
+    font-variant-numeric: tabular-nums
+  }
+}
+
+@media(max-width:550px){.links a[href*="github.com"]{display:none}.links #arena{display:inline}}
+
+.markets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 28px 0;
+}
+
+.market {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(18, 30, 51, .06), 0 8px 24px -12px rgba(18, 30, 51, .18);
+  color: #121e33;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.pair {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: #0b1f44;
+}
+
+.count {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: #5b6b85;
+}
+
+.market h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #121e33;
+  text-wrap: balance;
+}
+
+.market svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 320 / 84;
+  border-radius: 8px;
+  background: #f6f8fb;
+  color: #1f5fd1;
+}
+
+.legend {
+  margin: -6px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #5b6b85;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #e6ebf2;
+  border-bottom: 1px solid #e6ebf2;
+}
+
+.stats>div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stats>div:last-child {
+  text-align: right;
+}
+
+.stats small {
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #5b6b85;
+}
+
+.stats b {
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #0b1f44;
+}
+
+.prediction {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #eef4ff;
+  border-radius: 10px;
+}
+
+.prediction label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #1b2a4a;
+}
+
+.prediction output {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #1f5fd1;
+}
+
+.prediction input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: #1f5fd1;
+  cursor: pointer;
+}
+
+.prediction input[type="range"]:focus-visible {
+  outline: 2px solid #1f5fd1;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.outcome {
+  margin: 0;
+  padding-top: 2px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3c4d6b;
+}
+
+.outcome b,
+.outcome strong {
+  color: #121e33;
+}
+
+@media (max-width: 800px) {
+  .markets {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .market {
+    padding: 18px;
+    border-radius: 12px;
+    gap: 12px;
+  }
+
+  .market h3 {
+    font-size: 16px;
+  }
+
+  .market svg {
+    max-width: none;
+  }
+
+  .stats b {
+    font-size: 18px;
+  }
+
+  .prediction {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .market {
+    padding: 15px;
+  }
+
+  .stats {
+    gap: 10px;
+  }
+
+  .stats b {
+    font-size: 16px;
+  }
+}
+
+.intro h1 {
+  font-size: clamp(35px, 4vw, 51px)
+}
+
+.intro .clock {
+  padding: 14px 22px;
+  background: #1c2b46;
+  border-radius: 13px;
+  border: 1px solid #435470;
+  min-width: 243px
+}
+
+.clock b,
+.clock small {
+  display: block;
+  color: #d0dcf0;
+  font-size: 13px
+}
+
+.clock strong {
+  display: block;
+  color: #b8fa84;
+  font-size: 24px;
+  letter-spacing: -.2px;
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums
+}
+
+#switch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #dfe7f2;
+  padding: 4px;
+  border-radius: 10px
+}
+
+#switch button {
+  background: none;
+  border: none;
+  color: #475979;
+  font-size: 14px
+}
+
+#switch button[aria-pressed=true] {
+  background: white;
+  color: #174ac4;
+  box-shadow: 0 2px 5px #22335b16
+}
+
+#controls {
+  margin: 22px 0 13px
+}
+
+#schedule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #536482
+}
+
+#schedule select {
+  font-size: 15px
+}
+
+.markets {
+  margin: 15px 0 19px;
+  gap: 17px
+}
+
+.market {
+  border: 1px solid #dee6f1;
+  font-family: inherit;
+  gap: 12px;
+  padding: 19px;
+  box-shadow: 0 2px 6px #14234c08
+}
+
+.market h3 {
+  min-height: 2.7em
+}
+
+.market svg {
+  max-width: 100%
+}
+
+.pair {
+  font-size: 21px;
+  font-weight: 680
+}
+
+.badge {
+  background: #eef2ff;
+  color: #2854c5;
+  font: 600 12px var(--mono);
+  padding: 5px 7px;
+  border-radius: 6px
+}
+
+.stats small {
+  font-size: 11px;
+  letter-spacing: .15px
+}
+
+.prediction label {
+  margin: 0
+}
+
+.prediction output {
+  font: 650 21px var(--mono)
+}
+
+.prediction .ends {
+  display: flex;
+  justify-content: space-between;
+  font: 500 12px var(--mono);
+  color: #475b7c
+}
+
+.prediction input {
+  height: 20px
+}
+
+.prediction {
+  gap: 4px
+}
+
+#action {
+  padding: 20px 23px;
+  background: #172840;
+  color: #fff;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px
+}
+
+#action p {
+  color: #d8e4ef;
+  max-width: 710px;
+  font-size: 13px
+}
+
+#action button,
+#confirm {
+  display: inline-block;
+  padding: 11px 16px;
+  background: #bdff87;
+  color: #162439;
+  border-radius: 9px;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 650;
+  border: none
+}
+
+#confirm {
+  white-space: normal
+}
+
+#detailsArena {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: 18px;
+  margin: 20px 0
+}
+
+#detailsArena .panel {
+  min-width: 0;
+  padding: 19px
+}
+
+#detailsArena h2 {
+  font-size: 19px;
+  letter-spacing: -.3px
+}
+
+#detailsArena p {
+  font-size: 13px;
+  margin: 5px 0
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(95px, 1fr) 52px 52px 52px;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f3;
+  align-items: center;
+  font: 500 13px var(--mono);
+  text-align: right
+}
+
+.entry a,
+.entry span:first-child {
+  text-align: left;
+  overflow-wrap: anywhere
+}
+
+.entry a,
+.panel a,
+footer a,
+.source a {
+  color: #1e52c7
+}
+
+.ranks {
+  grid-template-columns: minmax(82px, 1fr) 69px 65px
+}
+
+.entry.head {
+  font-size: 11px;
+  color: var(--muted)
+}
+
+.source {
+  font-size: 12px
+}
+
+#info {
+  font-size: 13px
+}
+
+.legend {
+  font-size: 12px
+}
+
+#sync {
+  font-size: 12px;
+  padding: 6px 9px
+}
+
+#rules {
+  padding: 18px 22px
+}
+
+#rules summary {
+  cursor: pointer;
+  font-weight: 650
+}
+
+#rules p {
+  margin: 10px 0
+}
+
+dialog {
+  max-width: min(460px, 93vw);
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 30px 90px #0005;
+  padding: 24px;
+  color: var(--ink)
+}
+
+dialog::backdrop {
+  background: #0a193cb3
+}
+
+dialog h2 {
+  font-size: 23px
+}
+
+dialog p {
+  margin: 12px 0
+}
+
+.caption {
+  font-size: 12px;
+  color: #526984
+}
+
+.delta {
+  padding: 12px;
+  background: #edf3fc;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #173457
+}
+
+#board .line {
+  gap: 5px
+}
+
+@media(max-width:970px) {
+  .market {
+    padding: 15px
+  }
+
+  .stats small {
+    font-size: 10px
+  }
+
+  .market h3 {
+    font-size: 16px
+  }
+
+  .pair {
+    font-size: 18px
+  }
+}
+
+@media(max-width:880px) {
+  .intro .clock {
+    width: 100%;
+    padding: 11px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px
+  }
+
+  .clock strong {
+    font-size: 17px
+  }
+
+  .clock small {
+    font-size: 12px
+  }
+
+  #detailsArena {
+    grid-template-columns: 1fr
+  }
+
+  .market svg {
+    max-height: 110px
+  }
+
+  .intro {
+    gap: 14px
+  }
+}
+
+@media(max-width:800px) {
+  #action {
+    align-items: start;
+    flex-direction: column;
+    padding: 18px
+  }
+
+  .market h3 {
+    min-height: 0
+  }
+
+  .markets {
+    gap: 14px
+  }
+
+  .stats small {
+    font-size: 12px
+  }
+
+  .market {
+    padding: 18px
+  }
+
+  .market svg {
+    max-height: 105px
+  }
+
+  .intro .clock {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1px
+  }
+
+  .clock small {
+    grid-column: 1/-1
+  }
+}
+
+@media(max-width:530px) {
+  #switch {
+    width: 100%;
+    margin-bottom: 5px
+  }
+
+  #switch button {
+    flex: 1;
+    font-size: 13px;
+    padding: 8px 6px
+  }
+
+  #schedule {
+    gap: 5px;
+    font-size: 12px
+  }
+
+  #schedule select {
+    font-size: 13px
+  }
+
+  .links a#gotoStudy {
+    display: none
+  }
+
+  .intro {
+    padding: 18px 0
+  }
+
+  .entry {
+    font-size: 12px;
+    gap: 4px
+  }
+
+  #controls {
+    margin-top: 14px
+  }
+
+  .intro h1 {
+    font-size: 34px
+  }
+
+  .market svg {
+    aspect-ratio: 320/74
+  }
+
+  .pair {
+    font-size: 20px
+  }
+
+  #detailsArena .panel {
+    padding: 14px
+  }
+
+  #action button {
+    font-size: 14px
+  }
+
+  .clock b {
+    font-size: 12px
+  }
+}
+
+html[lang=zh-CN] .market h3 {
+  text-wrap: wrap
+}
+
+.market .pair {
+  font-size: 20px
+}
+</style></head><body>
+<header><nav class="wrap">
+<a id="brand" href="./"><svg viewBox="0 0 38 31" width="32" height="29" aria-hidden="true"><path d="M2 6l11 21L26 3M14 6l11 21L36 6" fill="none" stroke="#b8fa84" stroke-width="4"/></svg>Volatility Benchmark</a>
+<div class="links"><a id="gotoStudy" href="./" data-zh="原研究">Study</a><a id="gotoLab" href="lab.html" data-zh="实验室">Lab</a><button id="language">中文</button></div></nav>
+<section class="intro wrap"><div><div class="eyebrow" data-zh="外汇波动率　/　首季公开测试　/　免费参加">FX VOLATILITY　 /　 SEASON 01　 /　 FREE BETA</div>
+<h1 data-zh="波动率预测赛">Forecast Arena</h1>
+<p data-zh="未来 20 个观测日，哪组汇率的波动会超过门槛？给出你的概率，和大家比一比。">Which currencies will cross their volatility thresholds? Forecast the odds and compare with the crowd.</p></div>
+<div class="clock" id="clock"></div></section></header>
+<main class="wrap">
+<div class="line" id="controls"><div id="switch"><button id="live" data-zh="公开赛">Public rounds</button><button id="practice" data-zh="历史练习">Historical replay</button></div><div id="schedule"></div></div>
+<p class="line" id="info"></p>
+<section class="markets" id="markets"></section>
+<section id="action"></section>
+<div id="detailsArena">
+<section class="panel" id="crowd"></section>
+<section class="panel" id="board"></section>
+</div>
+<details class="panel" id="rules"><summary data-zh="如何计分？哪些记录有效？">How do scoring and public entries work?</summary>
+<p data-zh="三组汇率都以 1 欧元兑换的外币数量计算。每轮从截止日开始，取 21 个预定工作日的欧洲央行参考汇率，计算 20 个简单日收益率的总体标准差，乘以 10,000，保留六位小数。结果严格高于门槛才算“是”。1 基点等于 0.01 个百分点。">We use foreign currency units per euro. The population standard deviation of 20 simple daily returns from 21 scheduled weekday ECB rates is multiplied by 10,000 and rounded to six decimals. Only values strictly above the threshold count as Yes. One bp equals 0.01 percentage points.</p>
+<p data-zh="以 GitHub 创建时间为准，每个账号每轮取第一条合规记录。修改标题不改变原始预测。关闭的记录仍可计入，转移的记录不计入。删除、隐藏、数据修订及接口延迟都可能影响暂定成绩。公众平均为有效概率的算术平均，未加权。">Each GitHub account's first valid issue per round counts by creation time. The original title determines the forecast. Closed issues are included and transferred issues excluded. Deletions, moderation, revisions or API delays can affect provisional results. Each valid entry gets equal weight in the crowd average.</p>
+<p data-zh="采用 Brier 评分，每题误差为（预测概率 − 实际结果）的平方，发生记 1，未发生记 0。已结束的题目未答按 50% 计，排名按平均误差从低到高排列。比如报 80%，事件发生得 0.04，未发生得 0.64。">Brier loss equals (probability − outcome)². Yes is 1 and No is 0. A forecast of 80% scores 0.04 if Yes and 0.64 if No. Lower mean loss is better. Missing resolved forecasts receive 50%, a loss of 0.25 each.</p>
+<p data-zh="本页仅用于概率练习，无资金、交易、奖金或代币。历史图为本项目根据欧洲央行参考汇率计算的波动率。图中窗口相互重叠，历史频率不能当作未来概率。">Free forecasting exercise with no money, trading, prizes or tokens. The charts are our calculations from European Central Bank reference rates. Historical windows overlap. Historical frequencies do not imply future probabilities.</p>
+<a href="https://github.com/Camus512/volatility-benchmark/blob/main/ARENA.md" data-zh="完整规则与复算方法 ↗">Full rules and verification ↗</a></details>
+<footer><span>Volatility Benchmark　 /　 FX1</span>
+<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" data-zh="来源 · 欧洲央行 ↗">Source · European Central Bank ↗</a><a href="https://github.com/Camus512/volatility-benchmark" >GitHub ↗</a></footer>
+</main>
+<dialog id="review"><h2 data-zh="核对公开预测">Check your public forecast</h2><p id="confirmCopy"></p><code id="titlePreview"></code>
+<p data-zh="点击后会打开 GitHub 草稿。只有你在 GitHub 确认创建 Issue 才会公开，账号、概率和时间会对所有人可见。每轮仅第一条有效，后续修改不计。">The link opens a GitHub draft. You must submit it on GitHub to enter. Your account, probabilities and timestamp will be public. Only your first valid entry counts. Later edits do not change it.</p>
+<div class="actions"><button id="cancel" data-zh="返回">Back</button><a id="confirm" target="_blank" rel="noopener noreferrer" data-zh="打开 GitHub 草稿 ↗">Open GitHub draft ↗</a></div></dialog>
+<noscript>Enable JavaScript to load the competition.</noscript>
+<script id="historyData" type="application/json">{"dates": ["2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"], "USD": [24.19823, 23.83795, 22.931344, 23.717696, 23.628251, 23.43235, 23.262537, 24.136469, 25.190029, 25.029879, 25.726284, 25.635956, 24.899396, 21.393671, 20.753172, 21.681364, 21.909912, 23.032093, 23.723491, 25.499797, 24.720093, 24.80707, 24.906424, 24.470176, 26.377735, 26.07665, 30.885412, 32.080944, 32.583344, 33.541254, 33.300865, 33.642317, 33.848767, 33.402441, 35.227965, 34.423623, 34.318186, 33.870715, 33.401834, 32.196372, 32.077022, 32.468604, 32.426073, 31.093448, 29.651539, 30.729829, 28.548988, 28.124064, 29.562253, 31.558659, 31.70716, 31.935253, 36.213728, 36.977743, 35.674604, 35.945894, 36.061557, 35.561953, 36.14413, 36.18149, 37.057962, 37.341137, 37.50278, 38.782604, 37.436244, 37.045151, 37.216621, 31.490074, 31.230598, 30.252453, 33.359095, 32.45875, 30.872333, 30.227729, 30.416006, 31.971827, 31.925649, 32.063336, 31.417617, 31.35127, 30.56401, 29.644303, 29.494613, 28.109995], "JPY": [20.168635, 19.92453, 22.078356, 48.998085, 48.869642, 51.957125, 51.733549, 51.893289, 52.541896, 52.422778, 51.229622, 51.356529, 51.49617, 49.647855, 58.14743, 58.106867, 58.044219, 58.113455, 58.548868, 58.578483, 59.433926, 58.801582, 58.538858, 42.745371, 45.302482, 41.447485, 42.607743, 44.820263, 44.354961, 44.244525, 44.248097, 44.15169, 44.703774, 44.812302, 36.012496, 36.00028, 35.734624, 35.727663, 38.211806, 37.487104, 36.648959, 36.655626, 36.655031, 36.473891, 32.010939, 36.758147, 34.97883, 35.243725, 35.768509, 38.12299, 38.126944, 38.489611, 38.114173, 37.991065, 36.695011, 38.702943, 39.449148, 39.423942, 38.170608, 42.089384, 41.208701, 41.635623, 41.650278, 42.414726, 42.353896, 39.04229, 39.800783, 37.066441, 40.894907, 39.840011, 40.288834, 39.230223, 42.374338, 42.525344, 42.915652, 41.331959, 40.483372, 40.834846, 39.238055, 35.403639, 35.357421, 34.951353, 34.933247, 34.688265], "GBP": [10.409311, 10.409683, 11.602778, 12.420562, 13.116144, 11.906213, 12.436711, 12.3791, 12.0536, 12.352265, 13.677526, 13.516383, 14.113819, 13.985424, 13.931793, 13.811535, 13.811535, 14.339223, 14.046592, 14.065958, 15.586415, 15.699261, 15.930371, 15.032107, 16.700307, 18.027667, 18.671733, 18.479907, 18.610842, 18.850474, 19.354487, 19.354167, 18.467335, 19.577305, 19.77803, 19.960559, 19.999643, 18.958678, 18.627666, 18.167773, 18.502415, 18.555817, 19.002158, 19.275177, 18.350606, 18.656593, 18.156309, 18.189638, 17.932339, 17.74847, 16.847318, 17.389063, 17.636448, 16.134823, 15.429679, 15.09059, 14.910828, 14.201995, 16.416883, 16.92553, 16.805818, 16.277441, 15.938779, 14.930767, 15.50302, 14.560483, 13.333324, 13.756089, 13.651392, 13.64319, 15.209962, 15.715588, 15.767242, 15.796339, 15.969848, 15.719867, 15.57424, 16.230282, 14.61333, 15.077854, 15.202747, 15.598299, 15.668089, 15.708759]}</script>
+<script>(function() {
+  "use strict";
+  const DAY = 86400000;
+
+  function round(r) {
+    if (!Number.isInteger(r) || r < 1 || r > 8) throw RangeError("unknown round");
+    const close = Date.UTC(2027, 0, 4) + (r - 1) * 7 * DAY;
+    const open = r === 1 ? Date.UTC(2026, 11, 25) : close - 7 * DAY;
+    const dates = [];
+    for (let ms = close; dates.length < 21; ms += DAY) {
+      const d = new Date(ms),
+        weekday = d.getUTCDay();
+      if (weekday !== 0 && weekday !== 6) dates.push(d.toISOString().slice(0, 10));
+    }
+    return {
+      open,
+      close,
+      dates,
+      end: Date.parse(dates[20] + "T00:00:00Z") + DAY
+    };
+  }
+  const isNum = v => typeof v === 'number' && Number.isFinite(v);
+
+  function brier(p, y) {
+    if (!isNum(p) || p < 0 || p > 1) throw new RangeError('invalid p');
+    if (y !== 0 && y !== 1) throw new RangeError('invalid y');
+    return (p - y) ** 2;
+  }
+
+  function vol(prices) {
+    if (!Array.isArray(prices) || prices.length !== 21) throw new RangeError('need 21 prices');
+    const r = [];
+    for (let i = 0; i < 21; i++)
+      if (!isNum(prices[i]) || prices[i] <= 0) throw new RangeError('invalid price');
+    for (let i = 1; i < 21; i++) r.push(prices[i] / prices[i - 1] - 1);
+    const m = r.reduce((a, b) => a + b, 0) / 20;
+    const v = r.reduce((a, b) => a + (b - m) ** 2, 0) / 20;
+    return 10000 * Math.sqrt(v);
+  }
+
+  function consensus(pcts) {
+    if (!Array.isArray(pcts) || pcts.length === 0) return null;
+    let s = 0;
+    for (const p of pcts) {
+      if (!Number.isInteger(p) || p < 0 || p > 100) throw new RangeError('invalid pct');
+      s += p;
+    }
+    return s / pcts.length;
+  }
+
+  function board(entries, results) {
+    if (!Array.isArray(entries)) throw new TypeError('entries must be array');
+    if (!results || typeof results !== 'object' || Array.isArray(results)) throw new TypeError(
+      'bad results');
+    const seen = new Set(),
+      users = new Map(),
+      markets = Object.keys(results);
+    for (const [m, y] of Object.entries(results))
+      if (y !== 0 && y !== 1) throw new RangeError('invalid outcome ' + m);
+    for (const e of entries) {
+      if (!e || typeof e.login !== 'string' || typeof e.market !== 'string') throw new TypeError(
+        'bad entry');
+      if (!Number.isInteger(e.pct) || e.pct < 0 || e.pct > 100) throw new RangeError('invalid pct');
+      const k = e.login + '\u0000' + e.market;
+      if (seen.has(k)) throw new RangeError('duplicate ' + k);
+      seen.add(k);
+      if (!users.has(e.login)) users.set(e.login, new Map());
+      users.get(e.login).set(e.market, e.pct / 100);
+    }
+    const total = markets.length,
+      out = [];
+    for (const [login, m] of users) {
+      let n = 0,
+        loss = 0;
+      for (const mk of markets) {
+        if (m.has(mk)) {
+          n++;
+          loss += brier(m.get(mk), results[mk]);
+        } else loss += brier(0.5, results[mk]);
+      }
+      if (n === 0) continue;
+      out.push({
+        login,
+        n,
+        total,
+        mean_brier: loss / total,
+        coverage: n / total
+      });
+    }
+    out.sort((a, b) => a.mean_brier - b.mean_brier || b.coverage - a.coverage || (a.login < b.login ? -1 : a
+      .login > b.login ? 1 : 0));
+    return out;
+  }
+  const CURRENCIES = ["USD", "JPY", "GBP"];
+  const THRESHOLD = [30, 40, 16];
+
+  function settle(r, quotes, now) {
+    const {
+      open,
+      dates
+    } = round(r);
+    const lastDay = Date.parse(dates[dates.length - 1] + "T00:00:00Z");
+    if (!Number.isFinite(now) || now < lastDay + DAY) return null;
+    const series = CURRENCIES.map(c => {
+      const prices = dates.map(d => {
+        const v = quotes.get(`${c}:${d}`);
+        return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : undefined;
+      });
+      return prices.every(p => p !== undefined) ? prices : null;
+    });
+    if (series.some(s => s === null)) return null;
+    const values = series.map(s => {
+      const v = vol(s);
+      return typeof v === "number" && Number.isFinite(v) ? Number(v.toFixed(6)) : NaN;
+    });
+    if (values.some(Number.isNaN)) return null;
+    return {
+      values,
+      outcomes: values.map((v, i) => (v > THRESHOLD[i] ? 1 : 0))
+    };
+  }
+  const TITLE = /^VBFX1 R0([1-8]) (100|[1-9]?\d) (100|[1-9]?\d) (100|[1-9]?\d)$/;
+
+  function parseTitle(s) {
+    if (typeof s !== "string" || s.length > 64) return null;
+    const m = TITLE.exec(s);
+    if (!m || m[0] !== s) return null;
+    return {
+      r: +m[1],
+      pcts: [+m[2], +m[3], +m[4]]
+    };
+  }
+
+  function tickets(issues) {
+    const out = [],
+      seen = new Map();
+    if (!Array.isArray(issues)) return out;
+    const rows = [];
+    for (const it of issues) {
+      if (!it || typeof it !== "object" || it.pull_request !== undefined) continue;
+      const u = it.user,
+        t = parseTitle(it.title),
+        n = it.number,
+        ts = it.created_at;
+      if (!t || !u || typeof u !== "object" || u.type !== "User" || !Number.isSafeInteger(u.id) || u.id <=
+        0 ||
+        typeof u.login !== "string" || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(u.login) || u.login
+        .includes("--") ||
+        !Number.isSafeInteger(n) || n <= 0 || typeof ts !== "string" || ts.length > 60) continue;
+      const time = Date.parse(ts);
+      if (!Number.isFinite(time) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/
+        .test(ts)) continue;
+      if (new Date(time).toISOString().slice(0, 10) !== ts.slice(0, 10)) continue;
+      const w = round(t.r);
+      if (time < w.open || time >= w.close) continue;
+      rows.push({
+        r: t.r,
+        pcts: t.pcts,
+        id: u.id,
+        login: u.login,
+        number: n,
+        time
+      });
+    }
+    rows.sort((a, b) => a.time - b.time || a.number - b.number);
+    for (const x of rows) {
+      if (!seen.has(x.id)) seen.set(x.id, new Set());
+      const s = seen.get(x.id);
+      if (s.has(x.r)) continue;
+      s.add(x.r);
+      out.push(x);
+    }
+    return out;
+  }
+
+  function getOriginal(issues, events) {
+    const renamed = new Map(),
+      transfers = new Set();
+    for (const e of events) {
+      if (!["renamed", "transferred"].includes(e.event)) continue;
+      const n = e.issue?.number;
+      if (!Number.isSafeInteger(n)) throw Error("Incomplete event");
+      if (e.event === "transferred") transfers.add(n);
+      else {
+        if (!Number.isSafeInteger(e.id) || typeof e.rename?.from !== "string" || typeof e.rename?.to !==
+          "string")
+          throw Error("Incomplete title history");
+        if (!renamed.has(n)) renamed.set(n, []);
+        renamed.get(n).push(e);
+      }
+    }
+    const out = [];
+    for (const i of issues) {
+      if (transfers.has(i.number) || i.pull_request) continue;
+      let title = i.title;
+      for (const e of (renamed.get(i.number) || []).sort((a, b) => b.id - a.id)) {
+        if (title !== e.rename.to) throw Error("Title history changed while loading");
+        title = e.rename.from;
+      }
+      out.push({
+        ...i,
+        title
+      });
+    }
+    return out;
+  }
+
+  function parseRates(csv) {
+    // Required fields precede the descriptive, potentially quoted CSV fields.
+    const [header, ...lines] = csv.trim().split(/\r?\n/);
+    const fields = header.replace(/^\ufeff/, "").split(",").slice(0, 9).join(",");
+    if (fields !== "KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIOD,OBS_VALUE,OBS_STATUS")
+      throw Error("Unexpected ECB schema");
+    const quotes = new Map();
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const [ticker, f, c, denom, ty, suffix, d, value, status] = line.split(",", 10);
+      if (!CURRENCIES.includes(c) || ticker !== ["EXR", "D", c, "EUR", "SP00", "A"].join(".") ||
+        f !== "D" || denom !== "EUR" || ty !== "SP00" || suffix !== "A" || !/^\d{4}-\d{2}-\d{2}$/.test(d))
+        throw Error("Unexpected series");
+      if (status !== "A" || !/^\d+(\.\d+)?$/.test(value) || !(+value > 0) || !Number.isFinite(+value))
+        continue;
+      if (quotes.has(c + ":" + d)) throw Error("Duplicate ECB row");
+      quotes.set(c + ":" + d, +value);
+    }
+    return quotes;
+  }
+
+  function leaderboard(data, settled) {
+    const ids = new Map(),
+      answers = {},
+      entries = [];
+    for (const [r, result] of settled) {
+      result.outcomes.forEach((y, i) => {
+        answers[r + "-" + i] = y;
+      });
+    }
+    for (const ticket of data) {
+      ids.set(String(ticket.id), ticket.login);
+      ticket.pcts.forEach((pct, i) => entries.push({
+        login: String(ticket.id),
+        market: ticket.r + "-" + i,
+        pct
+      }));
+    }
+    return board(entries, answers).map(item => ({
+        ...item,
+        id: item.login,
+        login: ids.get(item.login)
+      }))
+      .sort((a, b) => a.mean_brier - b.mean_brier || b.n - a.n || a.login.localeCompare(b.login, "en"));
+  }
+  const fx = {
+    round,
+    settle,
+    tickets,
+    getOriginal,
+    parseTitle,
+    parseRates,
+    board,
+    leaderboard,
+    brier,
+    vol,
+    consensus,
+    CURRENCIES,
+    THRESHOLD
+  };
+  if (typeof module === "object" && module.exports) module.exports = fx;
+  else window.FX = fx;
+})();
+
+async function githubPages(path) {
+  const allowed = ['issues?state=all&sort=created&direction=asc', 'issues/events'];
+  if (!allowed.includes(path)) throw new Error('Bad path');
+  const base = 'https://api.github.com/repos/Camus512/volatility-benchmark/' + path;
+  const seen = new Set(),
+    out = [];
+  for (let page = 1; page <= 6; page++) {
+    const url = base + (path.includes("?") ? "&" : "?") + "per_page=100&page=" + page;
+    const res = await fetch(url, {
+      cache: "no-store",
+      credentials: "omit",
+      signal: AbortSignal.timeout(17000)
+    });
+    if (!res.ok) throw Error("GitHub " + res.status);
+    const rows = await res.json();
+    if (!Array.isArray(rows) || rows.length > 100) throw Error("Invalid list");
+    for (const row of rows) {
+      if (!Number.isSafeInteger(row.id) || seen.has(row.id)) throw Error("Inconsistent page");
+      seen.add(row.id);
+      out.push(row);
+    }
+    if (!/rel="next"/.test(res.headers.get("link") || "") && rows.length < 100) return out;
+  }
+  throw Error("Snapshot required");
+}
+
+function spark(xs, threshold) {
+  const W = 320,
+    H = 84,
+    P = {
+      t: 10,
+      r: 6,
+      b: 10,
+      l: 6
+    };
+  const n = xs.length,
+    iw = W - P.l - P.r,
+    ih = H - P.t - P.b;
+  const lo = Math.min(threshold, ...xs),
+    hi = Math.max(threshold, ...xs);
+  const span = hi - lo || 1;
+  const X = i => P.l + (n > 1 ? iw * i / (n - 1) : iw / 2);
+  const Y = v => P.t + ih * (1 - (v - lo) / span);
+  const pts = xs.map((v, i) => `${X(i).toFixed(2)},${Y(v).toFixed(2)}`).join(' ');
+  const base = (H - P.b).toFixed(2);
+  const area = `${P.l},${base} ${pts} ${X(n - 1).toFixed(2)},${base}`;
+  const g1 = Y(lo + span / 3).toFixed(2),
+    g2 = Y(lo + 2 * span / 3).toFixed(2);
+  const ty = Y(threshold).toFixed(2),
+    lx = X(n - 1),
+    ly = Y(xs[n - 1]);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">` +
+    `<line x1="${P.l}" x2="${W - P.r}" y1="${g1}" y2="${g1}" stroke="#e6eaf2" stroke-width="1"/>` +
+    `<line x1="${P.l}" x2="${W - P.r}" y1="${g2}" y2="${g2}" stroke="#e6eaf2" stroke-width="1"/>` +
+    `<polygon points="${area}" fill="#235be8" fill-opacity="0.10"/>` +
+    `<polyline points="${pts}" fill="none" stroke="#235be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `<line x1="${P.l}" x2="${W - P.r}" y1="${ty}" y2="${ty}" stroke="#ff8a1f" stroke-width="1.5" stroke-dasharray="4 3"/>` +
+    `<circle cx="${lx.toFixed(2)}" cy="${ly.toFixed(2)}" r="3.2" fill="#235be8" stroke="#ffffff" stroke-width="1.5"/>` +
+    `</svg>`;
+}
+
+"use strict";
+const $ = id => document.getElementById(id);
+const historyData = JSON.parse($("historyData").textContent);
+const repo = "https://github.com/Camus512/volatility-benchmark";
+const {
+  CURRENCIES: cc,
+  THRESHOLD: limits,
+  round,
+  brier,
+  consensus
+} = FX;
+const query = new URLSearchParams(location.hash.slice(1));
+const rounds = Array.from({
+  length: 8
+}, (_, i) => i + 1);
+const current = () => rounds.find(r => Date.now() < round(r).close) || 8;
+const replayEnds = [43, 63, 83];
+const locales = [...document.querySelectorAll("[data-zh]")].map(el => [el, el.textContent]);
+let zh = query.get("lang") === "zh",
+  replay = query.get("mode") === "practice",
+  r = rounds.includes(+query.get("r")) ? +query.get("r") : current();
+let game = 0,
+  revealed = false,
+  ps = [50, 50, 50],
+  entries = null,
+  settled = new Map(),
+  working = false,
+  updated = 0,
+  rateFailure = false;
+let outstanding = 0;
+const tr = (a, b) => zh ? b : a;
+const issueTitle = () => `VBFX1 R0${r} ${ps.join(" ")}`;
+const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+const fmt = x => x === null ? "—" : x.toFixed(1) + "%";
+const shortDate = x => new Date(x).toISOString().slice(0, 10);
+const inTime = () => !replay && round(r).open <= Date.now() && Date.now() < round(r).close;
+const theme = () => replay ? "practice" : inTime() ? "open" : Date.now() < round(r).open ? "next" : settled
+  .has(r) ? "result" : "pending";
+const caption = () => tr(["Historical replay", "Open", "Upcoming", "Resolved", "Awaiting observations"][
+  ["practice", "open", "next", "result", "pending"].indexOf(theme())
+], {
+  practice: "历史练习",
+  open: "可提交",
+  next: "未开放",
+  result: "已揭晓",
+  pending: "等待数据"
+} [theme()]);
+const titleFor = rr => "R0" + rr;
+const deadline = ms => shortDate(ms) + (zh ? " 08:00 北京时间" : " 00:00 UTC");
+
+function eventDates() {
+  const end = replayEnds[game];
+  return replay ? [historyData.dates[end - 20], historyData.dates[end]] : [round(r).dates[0], round(r).dates[
+    20]];
+}
+
+function clock() {
+  const {
+    close,
+    open,
+    end
+  } = round(r);
+  const when = theme() === "next" ? open : theme() === "open" ? close : end;
+  const remaining = Math.max(0, Math.ceil((when - Date.now()) / 60000));
+  const count =
+    `${Math.floor(remaining/1440)}${tr("d","天")} ${Math.floor(remaining%1440/60)}${tr("h","时")} ${remaining%60}${tr("m","分")}`;
+  const prefix = theme() === "open" ? tr("Deadline", "截止") : theme() === "next" ? tr("Opens", "开放") : tr(
+    "Earliest result", "最早揭晓");
+  $("clock").innerHTML = replay ?
+    `<b>${tr("REPLAY","练习")} 0${game+1} / 03</b><strong>${eventDates()[0]}</strong><small>${tr("Local only · no public score","仅在本地练习，不参与排名")}</small>` :
+    `<b>${titleFor(r)} / 08　·　${caption()}</b><strong>${remaining?count:tr("20 returns","20 个日收益率")}</strong><small>${prefix}　${deadline(when)}</small>`;
+}
+
+function historySlice(c) {
+  return historyData[c].slice(0, replay ? replayEnds[game] - 19 : undefined);
+}
+
+function market(i, participants, result) {
+  const c = cc[i],
+    threshold = limits[i],
+    xs = historySlice(c);
+  const pct = 100 * xs.filter(v => v > threshold).length / xs.length;
+  const available = participants !== null;
+  const crowd = available ? consensus(participants.map(e => e.pcts[i])) : null;
+  const yes = result?.outcomes[i];
+  const score = result && replay ? brier(ps[i] / 100, yes) : null;
+  const text = replay ? tr("Your forecast", "你的预测") : tr("Crowd average", "群体平均");
+  const last = xs.at(-1).toFixed(2);
+  const share = replay ? ps[i] + "%" : fmt(crowd);
+  const action = result ?
+    `<div class="delta"><b>${yes?tr("YES","是"):tr("NO","否")} · ${result.values[i].toFixed(4)} bp</b>
+     <br>${replay?tr("Your loss ","你的误差 ")+score.toFixed(4):tr("Observed daily volatility","实际日波动率")}</div>` :
+    (replay || inTime()) ?
+    `<div class="prediction"><label for="p${i}">${tr("Your chance of Yes","你认为超过的概率")}<output id="o${i}" for="p${i}">${ps[i]}%</output></label>
+    <input type="range" id="p${i}" min="0" max="100" value="${ps[i]}" aria-label="${c} · ${tr("Your probability","你的概率")}">
+    <div class="ends"><span>0% · ${tr("No","否")}</span><span>100% · ${tr("Yes","是")}</span></div></div>` :
+    `<p class="delta">${theme()==="next"?tr("Opens ","开放时间 ")+deadline(round(r).open):tr("Entries closed · pending ECB observations","已截止，等待完整的欧洲央行数据")}</p>`;
+  return `<article class="market"><div class="pair">EUR / ${c}<span class="badge">&gt; ${threshold} bp</span></div>
+    <h3>${tr("Will 20-day volatility exceed "+threshold+" daily bp?","未来 20 个观测日的日波动率会超过 "+threshold+" 个基点吗？")}</h3>
+    ${spark(xs,threshold)}
+    <div class="legend">${tr("Last historical reading","图末波动率")} ${last} bp · ${tr("Dashed line = threshold","虚线为门槛")}</div>
+    <div class="stats"><div><small>${tr("Past frequency","历史超过比例")}</small><b>${fmt(pct)}</b></div>
+    <div><small>${text}</small><b id="s${i}">${share}</b></div></div>${action}</article>`;
+}
+
+function practiceOutcome() {
+  const values = cc.map(c => historyData[c][replayEnds[game]]);
+  return {
+    values,
+    outcomes: values.map((x, i) => Number(x > limits[i]))
+  };
+}
+
+function changeMode(next) {
+  replay = next;
+  revealed = false;
+  ps = [50, 50, 50];
+  if (!replay) r = current();
+  render();
+  if (!replay && (!updated || Date.now() - updated > 60000)) synchronize();
+}
+
+function resultsPanel(people, result) {
+  if (replay) {
+    $("crowd").innerHTML = `<h2>${tr("How to play","怎么练习")}</h2><p>${tr("Estimate the probability for each pair, then reveal the three outcomes. The charts stop at the first observation in the replay window. Replaying the challenge never affects the public contest.",
+      "给三组汇率各填一个概率，再揭晓结果。图表只显示到练习区间起点。你可以重复尝试，分数不会进入公开赛。")}</p>`;
+    $("board").innerHTML =
+      `<h2>${tr("Why probabilities?","为什么要报概率？")}</h2><p>${tr("If you give 80% and the event happens, your loss is 0.04. If it does not happen, you lose 0.64. Always choosing 50% gives 0.25. Lower is better.","如果你报 80%，猜中时误差是 0.04，猜错时则是 0.64。每次都报 50%，误差固定为 0.25。越低越好。")}</p>`;
+    return;
+  }
+  const t = tr("Public forecasts", "公开预测");
+  const empty = working ? tr("Checking GitHub…", "正在读取 GitHub…") : tr(
+    "Public entries unavailable. Retry to check them.", "暂时无法读取公开记录，请稍后重试。");
+  const sync = updated ? tr("Last checked ", "上次检查 ") + new Date(updated).toISOString().slice(11, 16) +
+    " UTC" : "";
+  const retry = `<button id="sync" ${working?"disabled":""}>${tr("Refresh","刷新")}</button>`;
+  const list = people?.length ?
+    `<div class="entry head"><span>${tr("Account","账号")}</span><span>USD</span><span>JPY</span><span>GBP</span></div>` +
+    people.map(e =>
+      `<div class="entry"><a href="${repo}/issues/${e.number}" title="#${e.number}">${e.login} ↗</a>${e.pcts.map(v=>"<span>"+v+"%</span>").join("")}</div>`
+    ).join("") :
+    `<p>${people?tr("No valid entries for this round yet. The crowd average stays blank until someone enters.","本轮还没有有效预测。第一条记录出现后才会显示群体平均值。"):empty}</p>`;
+  $("crowd").innerHTML =
+    `<div class="line"><h2>${t}　${people?people.length:"—"}</h2>${retry}</div>${list}
+    <p>${sync} · ${tr("Original issue titles · one forecast per account per round.","按 Issue 原始标题计分，每个账号每轮一条。")}</p>`;
+  $("sync").onclick = synchronize;
+  const rankings = entries ? FX.leaderboard(entries, settled) : [];
+  let content =
+    `<h2>${tr("Provisional standings","暂定排名")}</h2><p>${tr("Resolved rounds","已揭晓轮次")} · ${settled.size} / 8</p>`;
+  if (rateFailure) content += `<p>${tr("ECB feed unavailable. Scores withheld.","欧洲央行数据暂不可用，暂停显示得分。")}</p>`;
+  else if (!entries) content += `<p>${empty}</p>`;
+  else if (!rankings.length) content +=
+    `<p>${tr("Standings appear once a round with entries resolves. First possible scores on 2 February 2027.","有参与者的轮次揭晓后才会显示成绩。最早于 2027 年 2 月 2 日出分。")}</p>`;
+  else {
+    content +=
+      `<div class="entry head ranks"><span>${tr("Account","账号")}</span><span>${tr("Calls","题数")}</span><span>Brier ↓</span></div>` +
+      rankings.map(e =>
+        `<div class="entry ranks"><span>${e.login}</span><span>${e.n}/${e.total}</span><span>${e.mean_brier.toFixed(4)}</span></div>`
+      ).join("");
+  }
+  if (result && people?.length) {
+    const loss = avg(result.outcomes.map((y, i) => brier(consensus(people.map(e => e.pcts[i])) / 100, y)));
+    content += `<p>${tr("Round crowd Brier","本轮群体 Brier 误差")} · ${loss.toFixed(4)}</p>`;
+  }
+  $("board").innerHTML = content +
+    `<p>${tr("Mean Brier loss · lower is better. Unanswered items score 0.25.","按平均 Brier 误差排名，越低越好。缺答记 0.25。")}</p>`;
+}
+
+function render() {
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  for (const [node, en] of locales) node.textContent = tr(en, node.dataset.zh);
+  $("language").textContent = zh ? "EN" : "中文";
+  const base = location.protocol === "file:" ? "https://camus512.github.io/volatility-benchmark/" : "./";
+  for (const id of ["brand", "gotoStudy", "gotoLab"]) $(id).href = base + (id === "gotoLab" ? "lab.html" :
+    "") + (zh ? "#lang=zh" : "");
+  $("live").setAttribute("aria-pressed", String(!replay));
+  $("practice").setAttribute("aria-pressed", String(replay));
+  const link = "#lang=" + (zh ? "zh" : "en") + (replay ? "&mode=practice" : "&r=" + r);
+  try {
+    history.replaceState(null, "", link);
+  } catch {}
+  clock();
+  const [from, to] = eventDates();
+  const options = (replay ? [1, 2, 3] : rounds).map(n =>
+    `<option value="${n}" ${n===(replay?game+1:r)?"selected":""}>${replay?tr("Replay ","练习 ")+n:titleFor(n)}</option>`
+  ).join("");
+  $("schedule").innerHTML =
+    `<select id="period" aria-label="${tr("Round","轮次")}">${options}</select><b>${from} → ${to}</b>`;
+  $("period").onchange = e => {
+    if (replay) game = +e.target.value - 1;
+    else r = +e.target.value;
+    ps = [50, 50, 50];
+    revealed = false;
+    render();
+  };
+  const historyEnd = historyData.dates[historySlice(cc[0]).length - 1];
+  $("info").textContent = tr("Pre-event history · ", "历史参照 · ") + historyData.dates[0] + " → " + historyEnd +
+    " · " + historySlice(cc[0]).length + tr(" overlapping windows · 1 bp = 0.01 percentage points",
+      " 个重叠窗口 · 1 基点 = 0.01 个百分点");
+  const people = entries ? entries.filter(e => e.r === r) : null;
+  const result = replay ? (revealed ? practiceOutcome() : null) : settled.get(r);
+  $("markets").innerHTML = cc.map((c, i) => market(i, people, result)).join("");
+  for (let i = 0; i < 3; i++) {
+    const slider = $("p" + i);
+    if (slider) slider.oninput = () => {
+      ps[i] = Number(slider.value);
+      $("o" + i).textContent = ps[i] + "%";
+      if (replay) $("s" + i).textContent = ps[i] + "%";
+    };
+  }
+  let heading, desc, label, handler;
+  if (replay) {
+    heading = tr("Three calls. One historical test.", "三道题，检验你的判断。");
+    desc = tr("No account needed. The answers stay hidden until you score the replay.",
+      "无需账号，点击揭晓后才会显示历史答案。");
+    label = tr("Reveal results", "揭晓结果");
+    handler = () => {
+      revealed = true;
+      render();
+    };
+    if (revealed) {
+      const loss = avg(result.outcomes.map((y, i) => brier(ps[i] / 100, y)));
+      heading = tr("Your Brier loss", "你的 Brier 误差") + " · " + loss.toFixed(4);
+      desc = tr(
+        "Always forecasting 50% scores 0.2500. Lower is better. This replay is excluded from the public standings.",
+        "每次报 50% 的误差为 0.2500。越低越好。练习不参与公开排名。");
+      label = tr("Next replay", "下一组练习");
+      handler = () => {
+        game = (game + 1) % 3;
+        ps = [50, 50, 50];
+        revealed = false;
+        render();
+        $("controls").scrollIntoView();
+      };
+    }
+  } else if (inTime()) {
+    heading = tr("Submit all three probabilities together", "一次提交三项概率");
+    desc = tr(
+      "Review first. Enter with a public GitHub issue. No money or prizes. Your first valid entry counts.",
+      "先核对，再自行通过公开的 GitHub Issue 参赛。每轮仅第一条有效。无资金和奖金。");
+    label = tr("Review forecast →", "核对预测 →");
+    handler = () => {
+      if (!inTime()) {
+        render();
+        return;
+      }
+      $("confirmCopy").textContent = cc.map((c, i) => "EUR/" + c + " " + ps[i] + "%").join(" · ");
+      $("titlePreview").textContent = issueTitle();
+      const params = new URLSearchParams({
+        title: issueTitle(),
+        body: "Forecast Arena · FX1 · " + titleFor(r) +
+          "\n\nMy Yes probabilities in EUR/USD, EUR/JPY, EUR/GBP order. The original issue title is my entry."
+      });
+      $("confirm").href = repo + "/issues/new?" + params;
+      $("review").showModal();
+    };
+  } else {
+    heading = caption();
+    desc = tr(
+      "First 21 scheduled weekdays from the cutoff. If any rate is missing, the round remains pending.",
+      "从截止日开始取 21 个指定工作日的汇率，任何一天缺失则暂缓评分。");
+    label = tr("Try a replay", "试试历史练习");
+    handler = () => changeMode(true);
+  }
+  $("action").innerHTML = `<div><h3>${heading}</h3><p>${desc}</p></div><button id="next">${label}</button>`;
+  $("next").onclick = handler;
+  resultsPanel(people, result);
+}
+
+async function synchronize() {
+  if (working) return;
+  working = true;
+  render();
+  const token = ++outstanding;
+  const results = new Map(),
+    now = Date.now();
+  let fresh = null,
+    rateError = false;
+  const publicRows = async () => {
+    try {
+      const issues = await githubPages("issues?state=all&sort=created&direction=asc");
+      const events = issues.length ? await githubPages("issues/events") : [];
+      fresh = FX.tickets(FX.getOriginal(issues, events));
+    } catch {
+      fresh = null;
+    }
+  };
+  const outcomes = async () => {
+    if (now < round(1).end) return;
+    try {
+      const response = await fetch(
+        "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP.EUR.SP00.A?startPeriod=2027-01-04&endPeriod=2027-03-22&format=csvdata", {
+          credentials: "omit",
+          signal: AbortSignal.timeout(30000)
+        });
+      if (!response.ok) throw Error("ECB unavailable");
+      const quotes = FX.parseRates(await response.text());
+      for (const n of rounds) {
+        const answer = FX.settle(n, quotes, now);
+        if (answer) results.set(n, answer);
+      }
+    } catch {
+      rateError = true;
+      results.clear();
+    }
+  };
+  await Promise.all([publicRows(), outcomes()]);
+  if (token !== outstanding) return;
+  settled = results;
+  rateFailure = rateError;
+  entries = fresh;
+  updated = Date.now();
+  working = false;
+  if (!replay) render();
+}
+$("language").onclick = () => {
+  zh = !zh;
+  render();
+};
+$("practice").onclick = () => changeMode(true);
+$("live").onclick = () => changeMode(false);
+$("cancel").onclick = () => $("review").close();
+$("confirm").onclick = e => {
+  if (!inTime()) {
+    e.preventDefault();
+    $("review").close();
+    render();
+  }
+};
+let lastTheme = theme();
+setInterval(() => {
+  if (lastTheme !== theme()) {
+    lastTheme = theme();
+    if (!inTime()) $("review").close();
+    render();
+  } else clock();
+}, 15000);
+render();
+if (!replay) synchronize();
+</script></body></html>

@@ -863,13 +863,15 @@ button.scoreline.active {
     font-variant-numeric: tabular-nums
   }
 }
+
+@media(max-width:550px){.links a[href*="github.com"]{display:none}.links #arena{display:inline}}
 </style>
 </head>
 <body>
 <header>
 <nav class="wrap">
 <a href="./" id="brand"><svg viewBox="0 0 38 31" width="32" height="29" aria-hidden="true"><path d="M2 6l11 21L26 3M14 6l11 21L36 6" fill="none" stroke="#b8fa84" stroke-width="4"/></svg> Volatility Benchmark</a>
-<div class="links"><a href="./" id="study" data-zh="原研究">Study</a><a href="https://github.com/Camus512/volatility-benchmark">GitHub ↗</a><button id="language">中文</button></div>
+<div class="links"><a id="arena" data-zh="预测赛" href="arena.html">Arena</a><a href="./" id="study" data-zh="原研究">Study</a><a href="https://github.com/Camus512/volatility-benchmark">GitHub ↗</a><button id="language">中文</button></div>
 </nav>
 <section class="wrap intro"><div><div class="eyebrow" data-zh="模型对照实验　 /　 预测评估">EXPERIMENTS　 /　 FORECAST EVALUATION</div>
 <h1 data-zh="波动率预测实验室">Forecast Lab</h1>
@@ -1392,6 +1394,7 @@ function move(i) {
 }
 
 function updateHeader() {
+  el("arena").href=(location.protocol==="file:"?"https://camus512.github.io/volatility-benchmark/":"")+"arena.html"+(zh()?"#lang=zh":"");
   document.documentElement.lang = zh() ? "zh-CN" : "en";
   for (const [node, en] of labels) node.textContent = t(en, node.dataset.zh);
   txt("language", t("中文", "EN"));

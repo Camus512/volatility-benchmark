@@ -64,6 +64,7 @@ function move(i) {
 }
 
 function updateHeader() {
+  el("arena").href=(location.protocol==="file:"?"https://camus512.github.io/volatility-benchmark/":"")+"arena.html"+(zh()?"#lang=zh":"");
   document.documentElement.lang = zh() ? "zh-CN" : "en";
   for (const [node, en] of labels) node.textContent = t(en, node.dataset.zh);
   txt("language", t("中文", "EN"));

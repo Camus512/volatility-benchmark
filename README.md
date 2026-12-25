@@ -1,8 +1,10 @@
 # Volatility Benchmark
 
-**[Open Forecast Lab](https://camus512.github.io/volatility-benchmark/lab.html)** · **[Explore the study](https://camus512.github.io/volatility-benchmark/)** · [中文说明](README.zh-CN.md) · [Method and limits](METHOD.md) · [Study v0.1.0](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
+**[Forecast Arena](https://camus512.github.io/volatility-benchmark/arena.html)** · **[Open Forecast Lab](https://camus512.github.io/volatility-benchmark/lab.html)** · **[Explore the study](https://camus512.github.io/volatility-benchmark/)** · [中文说明](README.zh-CN.md) · [Method and limits](METHOD.md) · [Study v0.1.0](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
 
-**How does your volatility forecast compare?** Build a forecast in your browser, bring your own CSV, or evaluate a new model on the original research splits. Files stay on your device.
+**Can you beat a 50% forecast?** Try three currency volatility questions in [historical replay](https://camus512.github.io/volatility-benchmark/arena.html#mode=practice), then join the free eight-round pilot. Your first public GitHub entry counts. Compare probabilities with the crowd and score against ECB observations. [Rules, dates and limitations](ARENA.md)
+
+**How does your volatility forecast compare?** Build a forecast in your browser, bring your own CSV, or evaluate a new model on the original research splits. Forecast Lab files stay on your device. Arena entries are public only if you submit an issue.
 
 | Start here | What you can do |
 |---|---|

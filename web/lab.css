@@ -852,3 +852,5 @@ button.scoreline.active {
     font-variant-numeric: tabular-nums
   }
 }
+
+@media(max-width:550px){.links a[href*="github.com"]{display:none}.links #arena{display:inline}}

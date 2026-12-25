@@ -1,8 +1,10 @@
 # Volatility Benchmark · 波动率预测对照实验
 
-**[进入波动率预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#lang=zh)** · [查看原研究](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md) · [研究方法与复现细节](METHOD.md) · [下载原研究离线版](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
+**[参加波动率预测赛](https://camus512.github.io/volatility-benchmark/arena.html#lang=zh)** · **[进入波动率预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#lang=zh)** · [查看原研究](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md) · [研究方法与复现细节](METHOD.md) · [下载原研究离线版](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
 
-网页支持三种对比方式。计算在浏览器里完成，文件不会上传。关闭页面后不会保留你的数据。
+**你的判断能赢过始终报 50% 的人吗？** 先用[历史练习](https://camus512.github.io/volatility-benchmark/arena.html#lang=zh&mode=practice)试三组汇率，再参加八轮免费公开赛。通过 GitHub Issue 确认后，账号和预测将公开。到期后用欧洲央行参考汇率计算暂定成绩。[规则与赛程](ARENA.md#中文说明)
+
+预测实验室支持三种对比方式。计算在浏览器里完成，文件不会上传。关闭页面后不会保留你的数据。
 
 | 入口 | 可以做什么 |
 |---|---|

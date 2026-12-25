@@ -115,11 +115,36 @@ def build_lab():
     return html
 
 
+def build_arena():
+    web = ROOT / "web"
+    html = (web / "arena.html").read_text(encoding="utf-8")
+    payload = json.loads((ROOT / "data/fx-history.json").read_text(encoding="utf-8"))
+    if set(payload) != {"dates", "USD", "JPY", "GBP"} or any(
+        len(x) != 84 for x in payload.values()
+    ):
+        raise ValueError("Invalid pre-season snapshot")
+    for marker, names in [
+        ("CSS", ["lab.css", "arena.css"]),
+        ("JS", ["fx-core.js", "arena-util.js", "arena.js"]),
+    ]:
+        html = html.replace(
+            "<!--" + marker + "-->",
+            "\n".join((web / name).read_text(encoding="utf-8") for name in names),
+        )
+    return html.replace(
+        "<!--DATA-->", json.dumps(payload, allow_nan=False).replace("<", r"\u003c")
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true")
     check = p.parse_args().check
-    for file, render in [("index.html", build), ("lab.html", build_lab)]:
+    for file, render in [
+        ("index.html", build),
+        ("lab.html", build_lab),
+        ("arena.html", build_arena),
+    ]:
         target = ROOT / "docs" / file
         html = render()
         if check:
