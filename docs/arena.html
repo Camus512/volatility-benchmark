@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Volatility Benchmark · Volatility forecast errors across 15 models">
+<meta property="og:image:alt" content="Two simulated stocks finish at the same price but take different paths. Which swings more?">
 <meta property="og:title" content="Forecast Arena · Volatility Benchmark">
 <meta property="og:description" content="Call three FX volatility events. Compare your probabilities with a public crowd forecast, practice on historical data and check the results against ECB reference rates.">
 <meta property="og:url" content="https://camus512.github.io/volatility-benchmark/arena.html">
@@ -2938,7 +2938,25 @@ main .eyebrow {
     font-size: 11px
   }
 }
+
+#howTo:not(:empty) {
+  background: #e7f0ff;
+  border-left: 3px solid #3672e9;
+  border-radius: 0 9px 9px 0;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #183c76;
+  margin: 0 0 12px;
+}
+#howTo:empty { display: none }
+@media (max-width:580px) {
+  #howTo:not(:empty) {font-size:13px;padding:10px 12px}
+}
 </style></head><body class="arena">
+<script>// Explicit share links override the browser language without storing a preference.
+const browserChinese = /^zh(?:-|$)/i.test(navigator.language || "");
+const preferChinese = query => query.has("lang") ? query.get("lang") === "zh" : browserChinese;
+const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</script>
 <header><a href="#content" class="skip" data-zh="跳到主内容">Skip to content</a>
 <div class="navLine"><nav class="siteNav wrap" aria-label="Main · 导航">
   <a class="siteLogo" href="./" data-route="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36" width="36" height="32" aria-hidden="true">
@@ -2947,9 +2965,9 @@ main .eyebrow {
   <path fill="#8ba7ff" d="M13 5h8l-4 8.5z"/>
 </svg>Volatility Benchmark</a>
   <div class="navTabs">
-    <a href="./" data-route="./" data-zh="模型榜单">Benchmark</a>
-    <a href="lab.html" data-route="lab.html" data-zh="实验室">Forecast Lab</a>
-    <a href="arena.html" data-route="arena.html" aria-current="page" data-zh="预测赛">Arena</a>
+    <a href="./" data-route="./" data-zh="预测排名">Rankings</a>
+    <a href="lab.html" data-route="lab.html" data-zh="自己试算">Forecast Lab</a>
+    <a href="arena.html" data-route="arena.html" aria-current="page" data-zh="外汇挑战">FX Arena</a>
     <button type="button" data-guide aria-haspopup="dialog" data-zh="方法说明">Methods</button>
   </div>
   <div class="utilities">
@@ -2960,12 +2978,13 @@ main .eyebrow {
   </div>
 </nav></div>
 <div class="gridArt" aria-hidden="true"></div>
-<section class="intro wrap"><div><div class="eyebrow" data-zh="外汇波动率 · 首季公开测试">FX volatility · Season 01 beta</div>
+<section class="intro wrap"><div><div class="eyebrow" data-zh="外汇波动率 · 免费练习与公开赛">FX volatility · Free practice and public rounds</div>
 <h1 data-zh="外汇预测赛">Forecast Arena</h1>
-<p data-zh="预测未来 20 个观测日内汇率波动超过门槛的概率。免费参加，无需资金。">Estimate the chance that 20-day volatility exceeds each threshold. Free to play, with no money at stake.</p></div>
+<p data-zh="看三组汇率过去的起伏，猜未来 20 个观测日的波动率有多大可能超过橙色虚线。">Look at three exchange rates. How likely is each one’s volatility to exceed the orange line over the next 20 observations?</p></div>
 <div class="clock" id="clock"></div></section></header>
 <main class="wrap" id="content" tabindex="-1">
 <div class="line" id="controls"><div id="switch"><button id="live" data-zh="公开赛">Public rounds</button><button id="practice" data-zh="历史练习">Historical replay</button></div><div id="schedule"></div></div>
+<p id="howTo"></p>
 <p class="line" id="info"></p>
 <h2 class="visuallyHidden" data-zh="三组汇率波动预测">Three currency volatility forecasts</h2>
 <section class="markets" id="markets"></section>
@@ -3023,7 +3042,7 @@ main .eyebrow {
     <h3 data-zh="模型榜单衡量什么？">What does the benchmark measure?</h3>
     <p data-zh="预测未来 20 个交易日日收益率的标准差，不年化。1 个基点（bp）等于 0.01 个百分点。MAE 是平均绝对误差，RMSE 对大误差更敏感，两者都是越低越好。">Models forecast the standard deviation of the next 20 daily returns, without annualizing. One basis point (bp) is 0.01 percentage points. MAE averages absolute errors. RMSE gives larger errors more weight. Lower is better for both.</p>
     <p data-zh="加入分歧后，把预测误差与去掉分歧特征的同一模型比较。切换到 OLS 后，基准变为包含分歧的普通线性回归。正的降幅表示预测更准。">The first comparison adds a disagreement signal to each model. The second uses ordinary least squares (OLS) with the signal as the reference. Positive gains mean lower error.</p>
-    <p data-zh="首页曲面将 656 个预测日按日期排序，每 5 个一组，末组只有 1 个预测日。曲线按对数高度平滑绘制。滑动或用方向键查看当组的平均 MAE，股票池、日期和模型分别等权。2026 年仅含部分日期。">The smoothed surface uses log height and groups up to five forecast dates at a time. The last group has one date. Slide or use the arrow keys to read the mean MAE, weighting pools, dates and models equally. Only part of 2026 is covered.</p>
+    <p data-zh="详细榜单下方的曲面将 656 个预测日按日期排序，每 5 个一组，末组只有 1 个预测日。曲线按对数高度平滑绘制。滑动或用方向键查看当组的平均 MAE，股票池、日期和模型分别等权。2026 年仅含部分日期。">The smoothed surface below the detailed table uses log height and groups up to five forecast dates at a time. The last group has one date. Slide or use the arrow keys to read the mean MAE, weighting pools, dates and models equally. Only part of 2026 is covered.</p>
     <a href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md" data-zh="研究设计与局限 ↗">Study design and limits ↗</a>
     <h3 data-zh="实验室能测试什么？">What can I test in the lab?</h3>
     <p data-zh="先在模拟数据上调节权重，再导入自己的 CSV 比较模型。自有数据和原研究分开计分。文件只在浏览器中读取。">Try a weighted forecast on synthetic data or bring a CSV. Your own data is scored separately from the research benchmark. Files stay in your browser.</p>
@@ -3389,7 +3408,7 @@ const rounds = Array.from({
 const current = () => rounds.find(r => Date.now() < round(r).close) || 8;
 const replayEnds = [43, 63, 83];
 const locales = [...document.querySelectorAll("[data-zh]")].map(el => [el, el.textContent]);
-let zh = query.get("lang") === "zh",
+let zh = preferChinese(query),
   replay = query.get("mode") === "practice",
   r = rounds.includes(+query.get("r")) ? +query.get("r") : current();
 let game = 0,
@@ -3448,6 +3467,8 @@ function historySlice(c) {
   return historyData[c].slice(0, replay ? replayEnds[game] - 19 : undefined);
 }
 
+const fxVolatility = bp => (bp / 100).toFixed(4) + "%";
+
 function market(i, participants, result) {
   const c = cc[i],
     threshold = limits[i],
@@ -3460,23 +3481,25 @@ function market(i, participants, result) {
   const text = replay ? tr("Your forecast", "你的预测") : tr("Crowd average", "群体平均");
 
   const share = replay ? ps[i] + "%" : fmt(crowd);
+  const pair = tr(["Euro / dollar", "Euro / yen", "Euro / pound"][i],
+    ["欧元兑美元", "欧元兑日元", "欧元兑英镑"][i]);
   const action = result ?
-    `<div class="delta"><b>${yes?tr("YES","是"):tr("NO","否")} · ${result.values[i].toFixed(4)} bp</b>
+    `<div class="delta"><b>${yes?tr("YES","是"):tr("NO","否")} · ${fxVolatility(result.values[i])}</b>
      <br>${replay?tr("Your loss ","你的误差 ")+score.toFixed(4):tr("Observed daily volatility","实际日波动率")}</div>` :
     (replay || inTime()) ?
-    `<div class="prediction"><label for="p${i}">${tr("Your chance of Yes","你认为超过的概率")}<output id="o${i}" for="p${i}">${ps[i]}%</output></label>
+    `<div class="prediction"><label for="p${i}">${tr("Chance it exceeds the line","你认为超过的概率")}<output id="o${i}" for="p${i}">${ps[i]}%</output></label>
     <input type="range" id="p${i}" min="0" max="100" value="${ps[i]}" aria-label="${c} · ${tr("Your probability","你的概率")}">
     <div class="ends"><span>0% · ${tr("No","否")}</span><span>100% · ${tr("Yes","是")}</span></div></div>` :
     `<p class="delta">${theme()==="next"?tr("Opens ","开放时间 ")+deadline(round(r).open):tr("Entries closed · pending ECB observations","已截止，等待完整的欧洲央行数据")}</p>`;
-  return `<article class="market" data-code="${c}"><div class="pair">EUR / ${c}<span class="badge">&gt; ${threshold} bp</span></div>
-    <h3>${tr("Will 20-day volatility exceed "+threshold+" daily bp?","20 日波动率会超过 "+threshold+" 个基点吗？")}</h3>
+  return `<article class="market" data-code="${c}"><div class="pair">EUR / ${c}<span class="badge">${pair}</span></div>
+    <h3>${tr("Will 20-day volatility exceed "+(threshold/100).toFixed(2)+"%?","20 日波动率会超过 "+(threshold/100).toFixed(2)+"% 吗？")}</h3>
     <div class="historyPlot" id="plot${i}" tabindex="0" role="slider"
       aria-label="EUR / ${c} · ${tr("Historical volatility","历史波动率")}"
       aria-valuemin="0" aria-valuemax="${xs.length-1}" aria-orientation="horizontal">
       ${spark(xs,threshold)}
     </div>
     <div class="legend"><span id="reading${i}"></span><span>${tr("Threshold","门槛")}</span></div>
-    <div class="stats"><div><small>${tr("Past frequency","历史超过比例")}</small><b>${fmt(pct)}</b></div>
+    <div class="stats"><div><small>${tr("Past share above the line","历史上超过的比例")}</small><b>${fmt(pct)}</b></div>
     <div><small>${text}</small><b id="s${i}">${share}</b></div></div>${action}</article>`;
 }
 
@@ -3492,7 +3515,7 @@ function inspectHistory(i) {
     if (current === n) return;
     current = n;
     const {x, y} = points.getItem(n);
-    const value = historyData.dates[n] + " · " + xs[n].toFixed(2) + " bp";
+    const value = historyData.dates[n] + " · " + fxVolatility(xs[n]);
     line.setAttribute("x1", x);
     line.setAttribute("x2", x);
     dot.setAttribute("cx", x);
@@ -3616,10 +3639,17 @@ function render() {
     revealed = false;
     render();
   };
+  $("howTo").textContent = replay && revealed ?
+    tr("Compare each forecast with what happened. A smaller score is better.",
+       "对照你的判断与实际结果。误差越小，预测越准。") :
+    (replay || inTime()) ? tr("Set one probability per chart. 80% means you expect it to cross in about 8 out of 10 similar cases. ",
+      "每张图下方填一个概率。选 80% 表示你认为，类似情况出现 10 次，大约有 8 次会超过门槛。") +
+    (replay ? tr("Reveal the answers below. Practice stays on this device.", "填完点「揭晓结果」。练习仅在本机进行。") :
+      tr("Use Historical replay to practice privately. Public entries require GitHub confirmation.", "想先试试就点「历史练习」。公开参赛需在 GitHub 确认。")) : "";
   const historyEnd = historyData.dates[historySlice(cc[0]).length - 1];
   $("info").textContent = tr("Pre-event history · ", "历史参照 · ") + historyData.dates[0] + " → " + historyEnd +
-    " · " + historySlice(cc[0]).length + tr(" overlapping windows · 1 bp = 0.01 percentage points",
-      " 个重叠窗口 · 1 基点 = 0.01 个百分点");
+    " · " + historySlice(cc[0]).length + tr(" overlapping 20-day periods. Past frequency is not a forecast.",
+      " 段有重叠的 20 日记录。历史比例仅供参考。");
   const people = entries ? entries.filter(e => e.r === r) : null;
   const result = replay ? (revealed ? practiceOutcome() : null) : settled.get(r);
   $("markets").innerHTML = cc.map((c, i) => market(i, people, result)).join("");
@@ -3642,7 +3672,7 @@ function render() {
   }
   let heading, desc, label, handler;
   if (replay) {
-    heading = tr("Three calls. One historical test.", "三道题，检验你的判断。");
+    heading = tr("Ready to check your forecasts?", "三道题都选好了吗？");
     desc = tr("No account needed. The answers stay hidden until you score the replay.",
       "无需账号，点击揭晓后才会显示历史答案。");
     label = tr("Reveal results", "揭晓结果");
@@ -3654,7 +3684,7 @@ function render() {
       const loss = avg(result.outcomes.map((y, i) => brier(ps[i] / 100, y)));
       heading = tr("Your Brier loss", "你的 Brier 误差") + " · " + loss.toFixed(4);
       desc = tr(
-        "Always forecasting 50% scores 0.2500. Lower is better. This replay is excluded from the public standings.",
+        "Choosing 50% every time scores 0.2500. Lower is better. Practice stays off the public leaderboard.",
         "每次报 50% 的误差为 0.2500。越低越好。练习不参与公开排名。");
       label = tr("Next replay", "下一组练习");
       handler = () => {
@@ -3776,7 +3806,7 @@ if (!replay) synchronize();
   const guide = document.getElementById("manual");
   const base = location.protocol === "file:" ? "https://camus512.github.io/volatility-benchmark/" : "";
   const updateLinks = () => {
-    const suffix = root.lang === "zh-CN" ? "#lang=zh" : "";
+    const suffix = languageHash(root.lang === "zh-CN");
     for (const link of document.querySelectorAll("[data-route]")) {
       link.href = base + link.dataset.route + suffix;
     }

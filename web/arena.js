@@ -16,7 +16,7 @@ const rounds = Array.from({
 const current = () => rounds.find(r => Date.now() < round(r).close) || 8;
 const replayEnds = [43, 63, 83];
 const locales = [...document.querySelectorAll("[data-zh]")].map(el => [el, el.textContent]);
-let zh = query.get("lang") === "zh",
+let zh = preferChinese(query),
   replay = query.get("mode") === "practice",
   r = rounds.includes(+query.get("r")) ? +query.get("r") : current();
 let game = 0,
@@ -75,6 +75,8 @@ function historySlice(c) {
   return historyData[c].slice(0, replay ? replayEnds[game] - 19 : undefined);
 }
 
+const fxVolatility = bp => (bp / 100).toFixed(4) + "%";
+
 function market(i, participants, result) {
   const c = cc[i],
     threshold = limits[i],
@@ -87,23 +89,25 @@ function market(i, participants, result) {
   const text = replay ? tr("Your forecast", "你的预测") : tr("Crowd average", "群体平均");
 
   const share = replay ? ps[i] + "%" : fmt(crowd);
+  const pair = tr(["Euro / dollar", "Euro / yen", "Euro / pound"][i],
+    ["欧元兑美元", "欧元兑日元", "欧元兑英镑"][i]);
   const action = result ?
-    `<div class="delta"><b>${yes?tr("YES","是"):tr("NO","否")} · ${result.values[i].toFixed(4)} bp</b>
+    `<div class="delta"><b>${yes?tr("YES","是"):tr("NO","否")} · ${fxVolatility(result.values[i])}</b>
      <br>${replay?tr("Your loss ","你的误差 ")+score.toFixed(4):tr("Observed daily volatility","实际日波动率")}</div>` :
     (replay || inTime()) ?
-    `<div class="prediction"><label for="p${i}">${tr("Your chance of Yes","你认为超过的概率")}<output id="o${i}" for="p${i}">${ps[i]}%</output></label>
+    `<div class="prediction"><label for="p${i}">${tr("Chance it exceeds the line","你认为超过的概率")}<output id="o${i}" for="p${i}">${ps[i]}%</output></label>
     <input type="range" id="p${i}" min="0" max="100" value="${ps[i]}" aria-label="${c} · ${tr("Your probability","你的概率")}">
     <div class="ends"><span>0% · ${tr("No","否")}</span><span>100% · ${tr("Yes","是")}</span></div></div>` :
     `<p class="delta">${theme()==="next"?tr("Opens ","开放时间 ")+deadline(round(r).open):tr("Entries closed · pending ECB observations","已截止，等待完整的欧洲央行数据")}</p>`;
-  return `<article class="market" data-code="${c}"><div class="pair">EUR / ${c}<span class="badge">&gt; ${threshold} bp</span></div>
-    <h3>${tr("Will 20-day volatility exceed "+threshold+" daily bp?","20 日波动率会超过 "+threshold+" 个基点吗？")}</h3>
+  return `<article class="market" data-code="${c}"><div class="pair">EUR / ${c}<span class="badge">${pair}</span></div>
+    <h3>${tr("Will 20-day volatility exceed "+(threshold/100).toFixed(2)+"%?","20 日波动率会超过 "+(threshold/100).toFixed(2)+"% 吗？")}</h3>
     <div class="historyPlot" id="plot${i}" tabindex="0" role="slider"
       aria-label="EUR / ${c} · ${tr("Historical volatility","历史波动率")}"
       aria-valuemin="0" aria-valuemax="${xs.length-1}" aria-orientation="horizontal">
       ${spark(xs,threshold)}
     </div>
     <div class="legend"><span id="reading${i}"></span><span>${tr("Threshold","门槛")}</span></div>
-    <div class="stats"><div><small>${tr("Past frequency","历史超过比例")}</small><b>${fmt(pct)}</b></div>
+    <div class="stats"><div><small>${tr("Past share above the line","历史上超过的比例")}</small><b>${fmt(pct)}</b></div>
     <div><small>${text}</small><b id="s${i}">${share}</b></div></div>${action}</article>`;
 }
 
@@ -119,7 +123,7 @@ function inspectHistory(i) {
     if (current === n) return;
     current = n;
     const {x, y} = points.getItem(n);
-    const value = historyData.dates[n] + " · " + xs[n].toFixed(2) + " bp";
+    const value = historyData.dates[n] + " · " + fxVolatility(xs[n]);
     line.setAttribute("x1", x);
     line.setAttribute("x2", x);
     dot.setAttribute("cx", x);
@@ -243,10 +247,17 @@ function render() {
     revealed = false;
     render();
   };
+  $("howTo").textContent = replay && revealed ?
+    tr("Compare each forecast with what happened. A smaller score is better.",
+       "对照你的判断与实际结果。误差越小，预测越准。") :
+    (replay || inTime()) ? tr("Set one probability per chart. 80% means you expect it to cross in about 8 out of 10 similar cases. ",
+      "每张图下方填一个概率。选 80% 表示你认为，类似情况出现 10 次，大约有 8 次会超过门槛。") +
+    (replay ? tr("Reveal the answers below. Practice stays on this device.", "填完点「揭晓结果」。练习仅在本机进行。") :
+      tr("Use Historical replay to practice privately. Public entries require GitHub confirmation.", "想先试试就点「历史练习」。公开参赛需在 GitHub 确认。")) : "";
   const historyEnd = historyData.dates[historySlice(cc[0]).length - 1];
   $("info").textContent = tr("Pre-event history · ", "历史参照 · ") + historyData.dates[0] + " → " + historyEnd +
-    " · " + historySlice(cc[0]).length + tr(" overlapping windows · 1 bp = 0.01 percentage points",
-      " 个重叠窗口 · 1 基点 = 0.01 个百分点");
+    " · " + historySlice(cc[0]).length + tr(" overlapping 20-day periods. Past frequency is not a forecast.",
+      " 段有重叠的 20 日记录。历史比例仅供参考。");
   const people = entries ? entries.filter(e => e.r === r) : null;
   const result = replay ? (revealed ? practiceOutcome() : null) : settled.get(r);
   $("markets").innerHTML = cc.map((c, i) => market(i, people, result)).join("");
@@ -269,7 +280,7 @@ function render() {
   }
   let heading, desc, label, handler;
   if (replay) {
-    heading = tr("Three calls. One historical test.", "三道题，检验你的判断。");
+    heading = tr("Ready to check your forecasts?", "三道题都选好了吗？");
     desc = tr("No account needed. The answers stay hidden until you score the replay.",
       "无需账号，点击揭晓后才会显示历史答案。");
     label = tr("Reveal results", "揭晓结果");
@@ -281,7 +292,7 @@ function render() {
       const loss = avg(result.outcomes.map((y, i) => brier(ps[i] / 100, y)));
       heading = tr("Your Brier loss", "你的 Brier 误差") + " · " + loss.toFixed(4);
       desc = tr(
-        "Always forecasting 50% scores 0.2500. Lower is better. This replay is excluded from the public standings.",
+        "Choosing 50% every time scores 0.2500. Lower is better. Practice stays off the public leaderboard.",
         "每次报 50% 的误差为 0.2500。越低越好。练习不参与公开排名。");
       label = tr("Next replay", "下一组练习");
       handler = () => {

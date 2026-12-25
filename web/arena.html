@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Volatility Benchmark · Volatility forecast errors across 15 models">
+<meta property="og:image:alt" content="Two simulated stocks finish at the same price but take different paths. Which swings more?">
 <meta property="og:title" content="Forecast Arena · Volatility Benchmark">
 <meta property="og:description" content="Call three FX volatility events. Compare your probabilities with a public crowd forecast, practice on historical data and check the results against ECB reference rates.">
 <meta property="og:url" content="https://camus512.github.io/volatility-benchmark/arena.html">
@@ -20,12 +20,13 @@
 <style><!--CSS--></style></head><body class="arena">
 <header><!--NAV-->
 <div class="gridArt" aria-hidden="true"></div>
-<section class="intro wrap"><div><div class="eyebrow" data-zh="外汇波动率 · 首季公开测试">FX volatility · Season 01 beta</div>
+<section class="intro wrap"><div><div class="eyebrow" data-zh="外汇波动率 · 免费练习与公开赛">FX volatility · Free practice and public rounds</div>
 <h1 data-zh="外汇预测赛">Forecast Arena</h1>
-<p data-zh="预测未来 20 个观测日内汇率波动超过门槛的概率。免费参加，无需资金。">Estimate the chance that 20-day volatility exceeds each threshold. Free to play, with no money at stake.</p></div>
+<p data-zh="看三组汇率过去的起伏，猜未来 20 个观测日的波动率有多大可能超过橙色虚线。">Look at three exchange rates. How likely is each one’s volatility to exceed the orange line over the next 20 observations?</p></div>
 <div class="clock" id="clock"></div></section></header>
 <main class="wrap" id="content" tabindex="-1">
 <div class="line" id="controls"><div id="switch"><button id="live" data-zh="公开赛">Public rounds</button><button id="practice" data-zh="历史练习">Historical replay</button></div><div id="schedule"></div></div>
+<p id="howTo"></p>
 <p class="line" id="info"></p>
 <h2 class="visuallyHidden" data-zh="三组汇率波动预测">Three currency volatility forecasts</h2>
 <section class="markets" id="markets"></section>

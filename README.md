@@ -1,5 +1,7 @@
 # Volatility Benchmark
 
+**Two stocks start at 100 and finish at 100. Which swung more along the way?** [Try two quick questions](https://camus512.github.io/volatility-benchmark/#lang=en) and see how a forecast is scored. The example uses fictional prices. The ranking just below it compares 15 forecasting methods on historical stock data.
+
 **[Forecast Arena](https://camus512.github.io/volatility-benchmark/arena.html)** · **[Open Forecast Lab](https://camus512.github.io/volatility-benchmark/lab.html)** · **[Explore the study](https://camus512.github.io/volatility-benchmark/)** · [中文说明](README.zh-CN.md) · [Method and limits](METHOD.md) · [Study v0.1.0](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
 
 **Can you beat a 50% forecast?** Try three currency volatility questions in [historical replay](https://camus512.github.io/volatility-benchmark/arena.html#mode=practice), then join the free eight-round pilot. Your first public GitHub entry counts. Compare probabilities with the crowd and score against ECB observations. [Rules, dates and limitations](ARENA.md)
@@ -16,7 +18,7 @@
 
 ## Does model disagreement help?
 
-[![Volatility Benchmark. Explore historical forecast errors across 15 models, 656 forecast dates and three equity universes.](docs/preview.png)](https://camus512.github.io/volatility-benchmark/)
+[![Two stocks return to 100. Compare their swings and see how 15 volatility forecasts perform on historical prices.](docs/preview.png)](https://camus512.github.io/volatility-benchmark/)
 
 Five LightGBM models give the same stock different scores. Can the **spread of those scores** help predict how volatile the stock will be over the next 20 trading days?
 
@@ -78,7 +80,7 @@ For one universe, `gain_ci95` uses 2,000 paired circular block resamples over so
 - [Verify the bootstrap or retrain](METHOD.md#reproduction) with the optional scientific stack. Full training requires locally obtained price data and model scores.
 - [Contribute](CONTRIBUTING.md) a test or propose a controlled extension. Report how results change across dates and pools.
 
-Open `docs/index.html` offline to explore the results in English or Chinese. Choose a comparison, universe, year and metric. **Save chart** exports a standalone SVG with those selections. **Export CSV** gives the unrounded table. The interactive surface groups consecutive forecast dates in fives, with a final single date. Its log height is smoothed for display. The readout averages full-model MAE equally across dates, pools and models within the selected group. Filters apply to the table and its exports, while the surface shows the full study.
+Open `docs/index.html` offline to explore the results in English or Chinese. Open **Explore all 15 methods** and choose a comparison, universe, year and metric. **Save chart** exports a standalone SVG with those selections. **Export CSV** gives the unrounded table. The interactive surface below the table groups consecutive forecast dates in fives, with a final single date. Its log height is smoothed for display. The readout averages full-model MAE equally across dates, pools and models within the selected group. Filters apply to the table and its exports, while the surface shows the full study.
 
 In Forecast Lab, the short, baseline and long presets use 5/20/60-day weights of 60/30/10, 0/100/0 and 10/30/60 percent. In Arena, drag over a chart or use the arrow keys to inspect pre-event volatility. This does not change your probabilities.
 

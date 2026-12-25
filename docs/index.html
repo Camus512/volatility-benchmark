@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volatility Benchmark · Compare and test volatility forecasts</title>
-<meta name="description" content="Volatility Benchmark · Compare and test volatility forecasts Compare 15 models across three CSI universes, inspect paired tests and export the results.">
-<meta property="og:title" content="Volatility Benchmark · Compare and test volatility forecasts">
+<title>Volatility Benchmark · How much will a stock price swing?</title>
+<meta name="description" content="Learn how stock volatility works in two quick questions. Compare 15 forecasting methods on real historical data and try a forecast of your own.">
+<meta property="og:title" content="Volatility Benchmark · How much will a stock price swing?">
 <meta property="og:description" content="Compare 15 models, score private forecasts in your browser or join the FX prediction challenge.">
 <meta property="og:image" content="https://camus512.github.io/volatility-benchmark/preview.png">
 <meta property="og:url" content="https://camus512.github.io/volatility-benchmark/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Volatility Benchmark · Volatility forecast errors across 15 models">
+<meta property="og:image:alt" content="Two simulated stocks finish at the same price but take different paths. Which swings more?">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2036%22%20width%3D%2236%22%20height%3D%2232%22%20aria-hidden%3D%22true%22%3E%0A%20%20%3Cpath%20fill%3D%22%233678ff%22%20d%3D%22M0%205h9l13%2027H13z%22/%3E%0A%20%20%3Cpath%20fill%3D%22%2360deff%22%20d%3D%22M13%2032%2027%202h10L22%2032z%22/%3E%0A%20%20%3Cpath%20fill%3D%22%238ba7ff%22%20d%3D%22M13%205h8l-4%208.5z%22/%3E%0A%3C/svg%3E">
 <style>:root {
   --red: #b3442a;
@@ -127,7 +127,7 @@ p {
   gap: 12px
 }
 
-.heroActions a {
+.heroActions :is(a,button) {
   height: 46px;
   display: inline-flex;
   align-items: center;
@@ -142,7 +142,7 @@ p {
   box-shadow: inset 0 1px 0 #ffffff20, 0 3px 12px #0d30883d
 }
 
-.heroActions a:hover {
+.heroActions :is(a,button):hover {
   background: #367aff;
   text-decoration: none
 }
@@ -157,13 +157,13 @@ p {
   fill: none
 }
 
-.heroActions #arena {
+.heroActions #lab {
   background: #dcebff08;
   border: 1px solid #a8ccff54;
   box-shadow: none
 }
 
-.heroActions #arena:hover {
+.heroActions #lab:hover {
   background: #dcebff1c;
   border-color: #a8ccff98
 }
@@ -980,7 +980,7 @@ button.row {
     padding: 0 6px
   }
 
-  .heroActions a {
+  .heroActions :is(a,button) {
     font-size: 13px;
     padding: 0 12px;
     gap: 6px
@@ -997,7 +997,7 @@ button.row {
     gap: 7px
   }
 
-  .heroActions a {
+  .heroActions :is(a,button) {
     font-size: 12px;
     padding: 0 11px
   }
@@ -1124,7 +1124,7 @@ button.row {
     gap: 10px
   }
 
-  .heroActions a {
+  .heroActions :is(a,button) {
     padding: 0 15px;
     min-height: 44px;
     font-size: 13px;
@@ -1287,7 +1287,7 @@ button.row {
 }
 
 @media(max-width:374px) {
-  .heroActions a {
+  .heroActions :is(a,button) {
     font-size: 12px;
     padding: 0 10px
   }
@@ -1342,6 +1342,853 @@ button.row {
 
   .track i {
     background: Highlight
+  }
+}
+
+/* Introductory comparison and historical overview */
+[hidden] {
+  display: none !important
+}
+
+.hero {
+  grid-template-columns: 47% 49%;
+  gap: 4%;
+  padding: 44px 0 46px
+}
+
+.hero .pitch {
+  max-width: 540px
+}
+
+.hero h1 {
+  font-size: clamp(37px, 4.45vw, 60px)
+}
+
+:lang(zh-CN) .hero h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.2
+}
+
+.pitch .deck {
+  width: 100%;
+  max-width: 495px;
+  text-wrap: pretty
+}
+
+.pitch .purpose {
+  margin-top: 10px;
+  color: #eef6ff
+}
+
+.heroActions button {
+  font-family: var(--sans)
+}
+
+.tryDemo {
+  --muted: #c1d2e8;
+  --line: #3f5879;
+  --orange: #ffbd71;
+  --aqua: #65e6ff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: center;
+  width: 100%;
+  padding: 24px 27px;
+  background: linear-gradient(132deg, #132d52e6, #0a1d39ee);
+  border: 1px solid #45638a;
+  border-radius: 18px;
+  color: #f8fbff;
+  box-shadow: 0 15px 46px #010c2533;
+  scroll-margin-top: 12px
+}
+
+.demoMeta,
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9ebee5;
+  font-weight: 540;
+  font-size: 12px
+}
+
+.demoMeta {
+  justify-content: space-between;
+  letter-spacing: .4px;
+  color: #90defe
+}
+
+.steps i {
+  width: 21px;
+  height: 4px;
+  border-radius: 3px;
+  background: #486689
+}
+
+.steps span {
+  margin-left: 5px;
+  color: #cee5ff
+}
+
+.steps i:first-child,
+.tryDemo:not([data-step="0"]) .steps i {
+  background: var(--aqua)
+}
+
+.tryDemo h2 {
+  margin: 13px 0 5px;
+  line-height: 1.28;
+  letter-spacing: -.6px;
+  font-size: clamp(20px, 1.88vw, 26px);
+  font-weight: 625
+}
+
+.tryDemo h2:focus {
+  outline: none
+}
+
+#demoFeedback {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty
+}
+
+.demoGraph {
+  margin: 15px 0 17px;
+  flex: 1;
+  display: grid;
+  align-items: center
+}
+
+.demoGraph svg {
+  width: 100%;
+  display: block;
+  overflow: visible
+}
+
+.tryDemo .demoChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0
+}
+
+.tryDemo .demoChoices .pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #f5fbff;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 600 15px/1.3 var(--sans);
+  transition: background .15s, border-color .15s;
+}
+
+.tryDemo .demoChoices .pick:hover {
+  background: rgba(95, 227, 230, .10);
+  border-color: rgba(95, 227, 230, .45)
+}
+
+.tryDemo .pick {
+  font-size: 15px;
+  font-weight: 600
+}
+
+.tryDemo .pick i {
+  width: 26px;
+  height: 0;
+  border-top: 3px dashed var(--orange);
+  margin-right: 3px
+}
+
+.tryDemo .pick:last-child i {
+  border-top: 3px solid var(--aqua)
+}
+
+.tryDemo .pick:focus-visible {
+  outline: 3px solid var(--aqua)
+}
+
+.tryDemo[data-step="0"] .pick:first-child {
+  border-color: #edb47290;
+  background: #ffb66c0c
+}
+
+.tryDemo[data-step="0"] .pick:last-child {
+  border-color: #5ce6ff90;
+  background: #48c9fa0d
+}
+
+.tryDemo[data-step="0"] .pick:hover {
+  background: #ffffff17;
+  border-color: #c8edff
+}
+
+.estimates {
+  display: grid;
+  gap: 14px
+}
+
+.actual {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  color: #cde2ff
+}
+
+.actual b {
+  font-size: 20px;
+  color: var(--aqua)
+}
+
+.estimate>div:first-child {
+  display: flex;
+  align-items: baseline;
+  font-size: 14px;
+  gap: 10px
+}
+
+.estimate small {
+  margin-left: auto;
+  font-size: 12px;
+  color: #cedeef
+}
+
+.guessTrack {
+  margin: 6px 0 3px;
+  position: relative;
+  background: #2c4567;
+  height: 9px;
+  border-radius: 5px
+}
+
+.guessTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: #83aefe
+}
+
+.guessTrack:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  height: 17px;
+  top: -4px;
+  width: 2px;
+  background: var(--aqua)
+}
+
+#demoDone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between
+}
+
+#demoDone button {
+  font-size: 14px;
+  font-weight: 580;
+  min-height: 44px;
+  padding: 0 10px
+}
+
+#demoDone [data-rank] {
+  background: var(--aqua);
+  color: #0c2644;
+  border-radius: 9px;
+  padding: 0 15px
+}
+
+.brief {
+  display: grid;
+  grid-template-columns: 47% 49%;
+  gap: 4%;
+  align-items: center;
+  padding: 39px 0 22px
+}
+
+.sectionLabel {
+  font-size: 12px;
+  letter-spacing: .5px;
+  color: #2456bf;
+  font-weight: 610
+}
+
+.introCopy h2 {
+  font-size: clamp(22px, 2.34vw, 30px);
+  line-height: 1.25;
+  margin: 10px 0 15px;
+  letter-spacing: -1px;
+  text-wrap: pretty
+}
+
+.introCopy p {
+  max-width: 510px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #475e79
+}
+
+.introCopy #briefFinding {
+  margin-top: 11px;
+  color: #192f50
+}
+
+.podium {
+  padding: 21px 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: var(--shadow)
+}
+
+.podiumHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+.podiumHead h3 {
+  font-size: 17px;
+  margin: 0
+}
+
+.podiumHead span {
+  font-size: 12px;
+  color: #425b77
+}
+
+#briefBest {
+  list-style: none;
+  padding: 0;
+  margin: 9px 0
+}
+
+#briefBest li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 43px;
+  border-bottom: 1px solid #e9eff6;
+  font-size: 15px
+}
+
+#briefBest li span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  background: #eef2f8;
+  color: #405575;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 620
+}
+
+#briefBest li:first-child span {
+  background: #215bed;
+  color: #fff
+}
+
+#briefBest li b,
+#briefBest strong {
+  font-weight: 610
+}
+
+#briefBest strong {
+  margin-left: auto
+}
+
+#briefBest li:first-child {
+  color: #194eca
+}
+
+#briefBest small {
+  font-size: 12px;
+  font-weight: 430;
+  color: #465e78
+}
+
+.finePrint {
+  font-size: 12px;
+  color: #566982;
+  line-height: 1.5
+}
+
+#researchTools {
+  scroll-margin-top: 12px
+}
+
+#openResearch {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 605;
+  background: #fff;
+  color: #164ebd;
+  padding: 17px 24px;
+  border: 1px solid #ccdcf3;
+  border-radius: 12px
+}
+
+#openResearch small {
+  font-size: 13px;
+  font-weight: 445;
+  color: var(--muted)
+}
+
+#openResearch::-webkit-details-marker {
+  display: none
+}
+
+#openResearch:after {
+  content: "";
+  height: 8px;
+  width: 8px;
+  margin: 0 3px 4px auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg)
+}
+
+#researchTools[open] #openResearch:after {
+  transform: rotate(-135deg);
+  margin-bottom: -4px
+}
+
+#openResearch:hover {
+  background: #f1f6ff;
+  border-color: #9dbcf2
+}
+
+.readingHint {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: -5px 0 16px;
+  max-width: 92ch
+}
+
+.paths {
+  margin-top: 35px
+}
+
+.paths h2 {
+  font-size: 23px;
+  line-height: 1.35;
+  margin-bottom: 17px
+}
+
+.pathGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px
+}
+
+.pathGrid a {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  border-radius: 14px;
+  padding: 22px 28px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow)
+}
+
+.pathGrid a:hover {
+  text-decoration: none;
+  border-color: #8eb4f9;
+  box-shadow: 0 6px 24px #1c4a9110
+}
+
+.pathGrid svg {
+  fill: none;
+  stroke: currentColor;
+  color: #215bed;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 31px;
+  height: 31px;
+  margin-bottom: 15px
+}
+
+.pathGrid h3 {
+  font-weight: 630;
+  font-size: 18px
+}
+
+.pathGrid p {
+  font-size: 14px;
+  color: #526783;
+  line-height: 1.65;
+  margin-bottom: 13px
+}
+
+.pathGrid span {
+  margin-top: auto;
+  font-weight: 590;
+  font-size: 14px;
+  color: #184fc9
+}
+
+.archive {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(104deg, #07162c, #0d2b56);
+  border-radius: 14px
+}
+
+.archiveIntro {
+  padding: 24px 28px
+}
+
+.archiveIntro .eyebrow {
+  color: #95d2ff;
+  font-size: 12px;
+  letter-spacing: 1px
+}
+
+.archive h2 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 11px 0
+}
+
+.archive p {
+  color: #c1d3eb;
+  font-size: 14px
+}
+
+.archive .landscape {
+  margin: 18px auto;
+  width: 100%;
+  max-width: 620px
+}
+
+.archive .metrics {
+  grid-column: 1/-1
+}
+
+@media(max-width:1060px) {
+  .hero {
+    gap: 3%;
+    grid-template-columns: 46% 51%
+  }
+
+  .pitch .deck {
+    font-size: 15px
+  }
+
+  .tryDemo {
+    padding: 21px
+  }
+
+  .brief {
+    grid-template-columns: 45% 52%;
+    gap: 3%
+  }
+
+  .podium {
+    padding: 18px
+  }
+
+  .heroActions {
+    gap: 8px;
+    margin-top: 20px
+  }
+
+  .heroActions :is(a, button) {
+    padding: 0 12px;
+    font-size: 13px
+  }
+
+  .archive .metrics dl div {
+    flex-direction: column-reverse;
+    gap: 4px
+  }
+}
+
+@media(max-width:840px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 28px 0;
+    gap: 22px
+  }
+
+  .hero .pitch {
+    max-width: 680px
+  }
+
+  .hero h1,
+  .hero:lang(zh-CN) h1 {
+    font-size: clamp(30px, 6.8vw, 42px);
+    margin: 10px 0 12px
+  }
+
+  .hero h1 em {
+    display: inline
+  }
+
+  .pitch .deck,
+  .pitch:lang(zh-CN) .deck {
+    max-width: 680px;
+    width: 100%;
+    line-height: 1.6
+  }
+
+  .tryDemo,
+  .brief {
+    width: 100%;
+    margin: 0
+  }
+
+  .tryDemo {
+    padding: 20px 24px
+  }
+
+  .demoGraph {
+    width: 100%;
+    max-width: 500px;
+    margin: 13px auto
+  }
+
+  .brief {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 29px 0 15px
+  }
+
+  .brief p {
+    max-width: 100%
+  }
+
+  .introCopy h2 {
+    margin: 7px 0 10px
+  }
+
+  .archive {
+    grid-template-columns: 1fr
+  }
+
+  .archiveIntro {
+    padding-bottom: 0
+  }
+
+  .archive .landscape {
+    width: 95%;
+    margin: 8px auto 20px
+  }
+
+  .pathGrid {
+    gap: 13px
+  }
+
+  .pathGrid a {
+    padding: 17px
+  }
+}
+
+@media(max-width:600px) {
+  .hero {
+    padding: 23px 0;
+    gap: 17px
+  }
+
+  .hero h1,
+  .hero:lang(zh-CN) h1 {
+    font-size: clamp(28px, 8.4vw, 37px)
+  }
+
+  .hero h1 em {
+    display: block
+  }
+
+  .pitch .deck,
+  .pitch:lang(zh-CN) .deck {
+    font-size: 14px;
+    line-height: 1.55;
+    text-wrap: pretty
+  }
+
+  .pitch .purpose {
+    margin-top: 6px
+  }
+
+  .pitch .eyebrow {
+    font-size: 10px
+  }
+
+  .heroActions {
+    display: none
+  }
+
+  .tryDemo {
+    padding: 15px 16px;
+    border-radius: 14px
+  }
+
+  .tryDemo h2 {
+    font-size: 20px;
+    margin-top: 9px
+  }
+
+  #demoFeedback {
+    font-size: 13px
+  }
+
+  .demoGraph svg text {
+    font-size: 16px
+  }
+
+  .demoMeta,
+  .steps {
+    font-size: 11px
+  }
+
+  .steps i {
+    width: 14px
+  }
+
+  .demoChoices .pick {
+    font-size: 14px
+  }
+
+  .estimate>div:first-child,
+  .estimate small {
+    font-size: 12px
+  }
+
+  .estimate>div:first-child {
+    gap: 6px
+  }
+
+  #demoDone button {
+    font-size: 13px
+  }
+
+  .introCopy p {
+    font-size: 14px
+  }
+
+  .sectionLabel {
+    font-size: 11px
+  }
+
+  .podiumHead h3 {
+    font-size: 15px
+  }
+
+  .podiumHead span {
+    font-size: 11px
+  }
+
+  .podium {
+    padding: 14px
+  }
+
+  #briefBest li {
+    font-size: 14px;
+    gap: 7px
+  }
+
+  #briefBest li span {
+    width: 20px;
+    height: 20px
+  }
+
+  #briefBest small {
+    font-size: 11px
+  }
+
+  .finePrint {
+    font-size: 11px
+  }
+
+  #openResearch {
+    font-size: 14px;
+    padding: 14px 17px
+  }
+
+  #openResearch small {
+    display: none
+  }
+
+  .pathGrid {
+    grid-template-columns: 1fr
+  }
+
+  .paths h2 {
+    font-size: 20px
+  }
+
+  .paths {
+    margin-top: 24px
+  }
+
+  .archive h2 {
+    font-size: 20px
+  }
+
+  .archiveIntro {
+    padding: 17px
+  }
+
+  .archive .metrics dl {
+    width: 100%
+  }
+}
+
+@media(max-width:374px) {
+  .tryDemo {
+    padding: 13px 12px
+  }
+
+  #briefBest li {
+    gap: 5px;
+    font-size: 12px
+  }
+
+  #briefBest small {
+    font-size: 10px
+  }
+
+  .podium {
+    padding: 12px
+  }
+
+  .podiumHead h3 {
+    font-size: 14px
+  }
+
+  .podiumHead span {
+    font-size: 10px
+  }
+
+  .estimate small {
+    font-size: 10px
   }
 }
 
@@ -2116,6 +2963,10 @@ dialog::backdrop {
 </style>
 </head>
 <body class="study">
+<script>// Explicit share links override the browser language without storing a preference.
+const browserChinese = /^zh(?:-|$)/i.test(navigator.language || "");
+const preferChinese = query => query.has("lang") ? query.get("lang") === "zh" : browserChinese;
+const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</script>
 <header>
 <a href="#content" class="skip" data-zh="跳到主内容">Skip to content</a>
 <div class="navLine"><nav class="siteNav wrap" aria-label="Main · 导航">
@@ -2125,9 +2976,9 @@ dialog::backdrop {
   <path fill="#8ba7ff" d="M13 5h8l-4 8.5z"/>
 </svg>Volatility Benchmark</a>
   <div class="navTabs">
-    <a href="./" data-route="./" aria-current="page" data-zh="模型榜单">Benchmark</a>
-    <a href="lab.html" data-route="lab.html" data-zh="实验室">Forecast Lab</a>
-    <a href="arena.html" data-route="arena.html" data-zh="预测赛">Arena</a>
+    <a href="./" data-route="./" aria-current="page" data-zh="预测排名">Rankings</a>
+    <a href="lab.html" data-route="lab.html" data-zh="自己试算">Forecast Lab</a>
+    <a href="arena.html" data-route="arena.html" data-zh="外汇挑战">FX Arena</a>
     <button type="button" data-guide aria-haspopup="dialog" data-zh="方法说明">Methods</button>
   </div>
   <div class="utilities">
@@ -2139,50 +2990,65 @@ dialog::backdrop {
 </nav></div>
 <div class="hero wrap">
   <div class="pitch">
-    <div class="eyebrow" data-zh="开放研究平台">Open research platform</div>
-    <h1><span data-zh="你的波动率预测">Benchmark your</span> <em data-zh="有多准？">volatility forecasts.</em></h1>
-    <p class="deck" data-zh="用同一批股票和日期比较 15 种模型。测试自己的预测，或参加外汇赛，看看你和群体谁更准。">Compare 15 models on the same stocks and dates. Test your own forecast in the lab or take on the crowd in the FX arena.</p>
+    <div class="eyebrow" data-zh="股票波动率预测">Stock volatility explained</div>
+    <h1><span data-zh="未来 20 个交易日，">How much will a</span> <em data-zh="股价起伏有多大？">stock price swing?</em></h1>
+    <p class="deck" data-zh="今天涨 5%、明天跌 5%，比每天只涨跌 1% 起伏更大。我们用「波动率」衡量每天涨跌幅的变化。">A stock that jumps 5% then falls 5% swings more than one that moves up or down by 1%. Volatility measures how much daily returns vary.</p>
+    <p class="deck purpose" data-zh="我们用同一批股票的历史数据，比较 15 种预测方法的准确度。">We use real stock prices to test 15 ways of predicting volatility over the next 20 trading days.</p>
     <div class="heroActions">
-      <a id="lab" href="lab.html"><span data-zh="打开实验室">Open Forecast Lab</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      <a id="arena" href="arena.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 2v5m-4 0h8"/></svg><span data-zh="进入预测赛">Enter Arena</span></a>
+      <button type="button" data-rank><span data-zh="看历史排名">See the rankings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+      <a id="lab" href="lab.html"><span data-zh="自己试着预测">Try a forecast</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
   </div>
-  <figure class="landscape">
-    <div class="plot">
-      <canvas id="surface" aria-hidden="true"></canvas>
-      <div id="point" aria-hidden="true"><b></b><span></span></div>
-      <input type="range" id="inspect" min="0" step="1" aria-label="Mean error by date · 按日期查看误差" aria-describedby="caption">
+  <section class="tryDemo" id="tryDemo" aria-labelledby="demoQuestion">
+    <div class="demoMeta">
+      <span data-zh="动手试一试 · 模拟股价">Try it · Simulated prices</span>
+      <div class="steps"><i></i><i></i><span id="demoStep"></span></div>
     </div>
-    <figcaption id="caption">
-      <span class="swatch" aria-hidden="true"></span>
-      <span data-zh="15 种模型的平均绝对误差">MAE across 15 models</span>
-      <span class="duration">2024 – 2026*</span>
-      <button type="button" data-guide aria-haspopup="dialog" aria-label="About the chart · 图表说明">i</button>
-    </figcaption>
-  </figure>
+    <h2 id="demoQuestion" tabindex="-1" data-zh="哪只股票的波动更大？">Which stock swings more?</h2>
+    <p id="demoFeedback" role="status" data-zh="20 个交易日里，两只股票都从 100 元回到 100 元。">Both stocks start at 100 and end at 100 after 20 trading days.</p>
+    <div class="demoGraph" id="demoGraph"></div>
+    <div class="demoChoices" id="demoChoices">
+      <button type="button" class="pick" data-choice="0"></button>
+      <button type="button" class="pick" data-choice="1"></button>
+    </div>
+    <div id="demoDone" hidden>
+      <button type="button" data-reset data-zh="再试一次">Try again</button>
+      <button type="button" data-rank data-zh="看真实排名 ↓">See real results ↓</button>
+    </div>
+  </section>
 </div>
-<div class="metrics"><dl class="wrap">
-  <div><dt data-zh="预测模型">Models</dt><dd>15</dd></div>
-  <div><dt data-zh="股票日观测">Stock-days</dt><dd>1,145,933</dd></div>
-  <div><dt data-zh="预测日">Dates</dt><dd>656</dd></div>
-  <div><dt data-zh="股票池">Universes</dt><dd>3</dd></div>
-</dl></div>
 </header>
 <main class="wrap" id="content" tabindex="-1">
-  <div class="head"><h2 data-zh="模型对比">Model comparison</h2>
+  <section class="brief" id="brief" aria-labelledby="briefTitle">
+    <div class="introCopy">
+      <div class="sectionLabel" data-zh="真实股票 · 2024 年 1 月至 2026 年 11 月">Historical stock data · Jan 2024 – Nov 2026</div>
+      <h2 id="briefTitle" data-zh="15 种方法，谁预测得最准？">Which of the 15 methods came closest?</h2>
+      <p data-zh="假设预测的波动率是 2.5%，实际是 3%，这次就差了 0.5 个百分点。我们让 15 种方法预测同一批股票，比较它们平均差多少。">A forecast of 2.5% when volatility turns out to be 3% misses by 0.5 percentage points. We compare the average size of these misses on the same stocks and dates.</p>
+      <p class="briefFinding" id="briefFinding"></p>
+    </div>
+    <div class="podium">
+      <div class="podiumHead"><h3 data-zh="历史测试前三名">Top three in this test</h3><span data-zh="平均误差越小越准">Lower error is better</span></div>
+      <ol id="briefBest"></ol>
+      <p class="finePrint" data-zh="这里比的是预测误差，排名不代表投资收益。">Errors measure how far forecasts missed. The ranking says nothing about investment returns.</p>
+    </div>
+  </section>
+  <details id="researchTools">
+    <summary id="openResearch"><span data-zh="查看全部 15 种方法">Explore all 15 methods</span><small data-zh="按年份、股票分组筛选和导出结果">Filter by year or stock group and export results</small></summary>
+  <div class="head"><h2 data-zh="详细对比">Detailed comparison</h2>
     <div class="tools">
       <button id="share" data-zh="复制链接">Copy link</button>
       <button id="graphic" data-zh="保存图表">Save chart</button>
       <button id="csv" data-zh="导出 CSV">Export CSV</button>
     </div>
   </div>
+  <p class="readingHint" data-zh="详细榜单用基点表示误差，100 个基点等于 1 个百分点。例如 79 个基点就是 0.79 个百分点。默认按平均绝对误差（MAE）从小到大排序。">This table uses basis points. An error of 79 basis points equals 0.79 percentage points. The default ranking uses mean absolute error (MAE), lowest first.</p>
   <div class="controls">
     <div class="segments" role="group" aria-label="Comparison · 对比方式">
-      <button id="feature" data-zh="加入分歧特征">Add disagreement</button>
-      <button id="ols" data-zh="与 OLS 比较">Compare with OLS</button>
+      <button id="feature" data-zh="加入模型分歧">Add disagreement</button>
+      <button id="ols" data-zh="与线性回归比较">Compare with OLS</button>
     </div>
     <div class="selects">
-      <label><span data-zh="股票池">Universe</span><select id="pool"><option value="all" data-zh="全部股票池">All pools</option><option value="csi300">CSI 300</option><option value="csi500">CSI 500</option><option value="csi1000">CSI 1000</option></select></label>
+      <label><span data-zh="股票池">Stock group</span><select id="pool"><option value="all" data-zh="全部股票池">All groups</option><option value="csi300">CSI 300</option><option value="csi500">CSI 500</option><option value="csi1000">CSI 1000</option></select></label>
       <label><span data-zh="年份">Year</span><select id="year"><option value="all" data-zh="全部年份">All years</option><option>2024</option><option>2025</option><option value="2026" data-zh="2026 部分">2026 part</option></select></label>
       <label><span data-zh="指标">Metric</span><select id="metric"><option value="mae">MAE</option><option value="rmse">RMSE</option></select></label>
     </div>
@@ -2202,6 +3068,32 @@ dialog::backdrop {
       <div class="panel years"><h3 data-zh="各年最低误差">Yearly leaders</h3><div id="leaders"></div><p id="annual"></p></div>
     </aside>
   </div>
+  <section class="archive">
+    <div class="archiveIntro">
+      <div class="eyebrow" data-zh="全部股票和日期">Full historical sample</div>
+      <h2 data-zh="哪些时候最难预测？">When were forecasts least accurate?</h2>
+      <p data-zh="图中越高，预测与实际相差越大。滑动或用方向键查看各时段的误差。此图始终展示全部样本，不随表格筛选变化。">Higher peaks mean bigger misses. Drag or use the arrow keys to explore different dates. This chart always shows the full sample, regardless of the table filters.</p>
+    </div>
+  <figure class="landscape">
+    <div class="plot">
+      <canvas id="surface" aria-hidden="true"></canvas>
+      <div id="point" aria-hidden="true"><b></b><span></span></div>
+      <input type="range" id="inspect" min="0" step="1" aria-label="Mean error by date · 按日期查看误差" aria-describedby="caption">
+    </div>
+    <figcaption id="caption">
+      <span class="swatch" aria-hidden="true"></span>
+      <span data-zh="15 种模型的平均绝对误差">MAE across 15 models</span>
+      <span class="duration">2024 – 2026*</span>
+      <button type="button" data-guide aria-haspopup="dialog" aria-label="About the chart · 图表说明">i</button>
+    </figcaption>
+  </figure>
+  <div class="metrics"><dl class="wrap">
+  <div><dt data-zh="预测模型">Models</dt><dd>15</dd></div>
+  <div><dt data-zh="股票日观测">Stock-days</dt><dd>1,145,933</dd></div>
+  <div><dt data-zh="预测日">Dates</dt><dd>656</dd></div>
+  <div><dt data-zh="股票池">Universes</dt><dd>3</dd></div>
+</dl></div>
+  </section>
   <div class="results">
     <div class="kicker resultLabel" data-zh="全样本研究结论 · 平均绝对误差">Full study · Mean absolute error</div>
     <div class="fact">
@@ -2219,6 +3111,24 @@ dialog::backdrop {
     <details><summary data-zh="分歧怎么算？">What is disagreement?</summary><p data-zh="五个底层模型只改变训练样本抽样种子。算出它们对同一只股票打分的标准差，再看它在当天股票池中的百分位。数值越高，分歧越大。">Five base models differ in their training-row sampling seed. We take the standard deviation of their scores for a stock and rank it within its pool that day. A high percentile means greater disagreement.</p></details>
     <details><summary data-zh="误差的单位是什么？">What is a daily basis point?</summary><p data-zh="1 个基点等于 0.01 个百分点。预测目标是未来 20 个交易日日收益率的标准差，未年化。MAE 衡量平均偏差的绝对大小，RMSE 对大误差更敏感。">One basis point is 0.01 percentage points. We forecast the unannualized standard deviation of the next 20 daily returns. MAE averages absolute errors. RMSE gives larger misses more weight.</p></details>
     <details><summary data-zh="为什么要校正？">Why adjust the tests?</summary><p data-zh="同时比较很多模型时，偶然领先的机会也会增加。我们对 29 项检验做 Holm 校正。样本曾用于探索，结果仅衡量历史预测误差，无法推断交易收益。">More comparisons give chance more opportunities to produce a winner. We apply Holm correction across 29 tests. These years were explored previously. Historical errors cannot establish trading profitability.</p></details>
+  </section>
+  </details>
+  <section class="paths" aria-labelledby="moreTitle">
+    <h2 id="moreTitle" data-zh="动手做一次预测">Try making a forecast</h2>
+    <div class="pathGrid">
+      <a id="demoLab" href="lab.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8h8m6 0h6m-20 12h3m6 0h11"/><circle cx="15" cy="8" r="3"/><circle cx="10" cy="20" r="3"/></svg>
+        <h3 data-zh="用最近 5 天，还是最近 60 天？">Trust the last 5 days or the last 60?</h3>
+        <p data-zh="在模拟股票上切换短期和长期两种方法，看看哪种预测更接近实际。">Switch between short and long price histories and see which makes smaller errors on simulated stocks.</p>
+        <span data-zh="去实验室试算 →">Try the lab →</span>
+      </a>
+      <a id="arena" href="arena.html#mode=practice">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 4v20h22M6 18l5-6 6 3 7-9m-6 0h6v6"/></svg>
+        <h3 data-zh="汇率会有多大起伏？">How much might exchange rates move?</h3>
+        <p data-zh="看过去的汇率波动，给三道题填上你认为的概率，再揭晓真实结果。无需注册。">Look at past currency swings, give three probabilities and reveal what happened. No sign-up needed.</p>
+        <span data-zh="做一轮历史练习 →">Play a historical round →</span>
+      </a>
+    </div>
   </section>
 </main>
 <footer class="siteFoot">
@@ -2263,7 +3173,7 @@ dialog::backdrop {
     <h3 data-zh="模型榜单衡量什么？">What does the benchmark measure?</h3>
     <p data-zh="预测未来 20 个交易日日收益率的标准差，不年化。1 个基点（bp）等于 0.01 个百分点。MAE 是平均绝对误差，RMSE 对大误差更敏感，两者都是越低越好。">Models forecast the standard deviation of the next 20 daily returns, without annualizing. One basis point (bp) is 0.01 percentage points. MAE averages absolute errors. RMSE gives larger errors more weight. Lower is better for both.</p>
     <p data-zh="加入分歧后，把预测误差与去掉分歧特征的同一模型比较。切换到 OLS 后，基准变为包含分歧的普通线性回归。正的降幅表示预测更准。">The first comparison adds a disagreement signal to each model. The second uses ordinary least squares (OLS) with the signal as the reference. Positive gains mean lower error.</p>
-    <p data-zh="首页曲面将 656 个预测日按日期排序，每 5 个一组，末组只有 1 个预测日。曲线按对数高度平滑绘制。滑动或用方向键查看当组的平均 MAE，股票池、日期和模型分别等权。2026 年仅含部分日期。">The smoothed surface uses log height and groups up to five forecast dates at a time. The last group has one date. Slide or use the arrow keys to read the mean MAE, weighting pools, dates and models equally. Only part of 2026 is covered.</p>
+    <p data-zh="详细榜单下方的曲面将 656 个预测日按日期排序，每 5 个一组，末组只有 1 个预测日。曲线按对数高度平滑绘制。滑动或用方向键查看当组的平均 MAE，股票池、日期和模型分别等权。2026 年仅含部分日期。">The smoothed surface below the detailed table uses log height and groups up to five forecast dates at a time. The last group has one date. Slide or use the arrow keys to read the mean MAE, weighting pools, dates and models equally. Only part of 2026 is covered.</p>
     <a href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md" data-zh="研究设计与局限 ↗">Study design and limits ↗</a>
     <h3 data-zh="实验室能测试什么？">What can I test in the lab?</h3>
     <p data-zh="先在模拟数据上调节权重，再导入自己的 CSV 比较模型。自有数据和原研究分开计分。文件只在浏览器中读取。">Try a weighted forecast on synthetic data or bring a CSV. Your own data is scored separately from the research benchmark. Files stay in your browser.</p>
@@ -2279,13 +3189,17 @@ dialog::backdrop {
 const byId = id => document.getElementById(id);
 const data = JSON.parse(byId("study").textContent);
 const params = new URLSearchParams(location.hash.slice(1));
-const state = { zh: params.get("lang")==="zh", ols: params.get("vs")==="ols",
+const state = { zh: preferChinese(params), ols: params.get("vs")==="ols",
   selected: params.get("model") || "ExtraTrees" };
 const tx = (en, zh) => state.zh ? zh : en;
 const num = v => v.toFixed(3);
 const signed = v => (v>0?"+":"")+num(v);
 const text = (id,s) => { byId(id).textContent=s; };
 const group = ["year","pool","metric"];
+const research = byId("researchTools");
+const detailedLink = params.get("view")==="research" || ["vs","model",...group].some(k=>params.has(k));
+research.open = detailedLink;
+research.addEventListener("toggle",updateLink);
 const translatable = [...document.querySelectorAll("[data-zh]")].map(el=>[el,el.textContent]);
 const canonical = "https://camus512.github.io/volatility-benchmark/";
 const passed = rows => rows.length===2 && rows.every(d=>d.gain>0 && d.p_holm<.05);
@@ -2351,10 +3265,11 @@ function showDetail(d, overall) {
 
 function updateLink() {
   const p=new URLSearchParams();
-  if (state.zh) p.set("lang","zh");
-  if (state.ols) p.set("vs","ols");
-  for (const k of group) if(byId(k).selectedIndex!==0) p.set(k,byId(k).value);
-  if(state.selected!=="ExtraTrees") p.set("model",state.selected);
+  if (state.zh || browserChinese) p.set("lang",state.zh?"zh":"en");
+  if (research.open) p.set("view","research");
+  if (research.open && state.ols) p.set("vs","ols");
+  for (const k of group) if(research.open && byId(k).selectedIndex!==0) p.set(k,byId(k).value);
+  if(research.open && state.selected!=="ExtraTrees") p.set("model",state.selected);
   const hash=p.size?"#"+p:"";
   if(hash!==location.hash) {
     try {history.replaceState(null,"",location.pathname+location.search+hash);}
@@ -2390,7 +3305,7 @@ function render() {
     tx(`${count} of 15 improved with disagreement`,`加入分歧后，15 种模型中有 ${count} 种误差下降`));
   text("context",state.ols?
     tx("All models include disagreement. Bars show error reduction relative to linear regression.","所有模型都使用分歧特征。条形表示相较于普通线性回归，误差降低的百分比。"):
-    tx("Bars show the change in error when each model gets one extra input, the spread of five LightGBM scores.","把五个 LightGBM 评分的分歧程度加入模型。条形表示相对去掉这项特征时的误差降幅。"));
+    tx("Each method gets one more clue, how much five models disagree. Bars show the percentage drop in error.","把五个 LightGBM 评分的分歧程度加入模型。条形表示相对去掉这项特征时的误差降幅。"));
   const max=Math.max(...currentRows.map(r=>Math.abs(r.percent)),.001);
   byId("chart").innerHTML=currentRows.map((r,i)=>{
     const width=48*Math.abs(r.percent)/max,left=r.percent<0?50-width:50;
@@ -2415,8 +3330,8 @@ function render() {
 }
 
 function language() {
-  byId("arena").href=(location.protocol==="file:"?canonical:"")+"arena.html"+(state.zh?"#lang=zh":"");
-  byId("lab").href=(location.protocol==="file:"?canonical:"")+"lab.html"+(state.zh?"#lang=zh":"");
+  byId("arena").href=(location.protocol==="file:"?canonical:"")+"arena.html#mode=practice&lang="+(state.zh?"zh":"en");
+  byId("lab").href=(location.protocol==="file:"?canonical:"")+"lab.html"+languageHash(state.zh);
   document.documentElement.lang=state.zh?"zh-CN":"en";
   text("language",tx("中文","EN"));
   for (const [el,en] of translatable) el.textContent=tx(en,el.dataset.zh);
@@ -2477,6 +3392,161 @@ byId("csv").onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 language();
+
+// Shared result links open directly on the relevant table.
+if (detailedLink) {
+  requestAnimationFrame(()=>research.scrollIntoView({block:"start"}));
+}
+
+// The example never enters the study, the lab or the public competition.
+(() => {
+  const prices = [
+    [100, 100.45, 100.11, 100.8, 100.57, 100, 99.32, 99.66, 99.09, 99.89, 100.23, 100.91, 100.57, 100.23, 100.57,
+      101.02, 100.45, 99.66, 99.43, 99.77, 100
+    ],
+    [100, 102.04, 100.68, 104.17, 105.82, 102.62, 99.03, 101.45, 97.09, 94.77, 99.22, 102.52, 101.45, 105.33, 103.3,
+      99.61, 95.54, 94.18, 97.77, 97.09, 100
+    ]
+  ];
+  const forecasts = [1, 2.5];
+  const volatility = series => {
+    const changes = series.slice(1).map((v, i) => 100 * (v / series[i] - 1));
+    const mean = changes.reduce((a, b) => a + b, 0) / changes.length;
+    return Math.sqrt(changes.reduce((s, v) => s + (v - mean) ** 2, 0) / changes.length);
+  };
+  // Round before comparing so a reader can reproduce the exercise by hand.
+  const values = prices.map(series => Number(volatility(series).toFixed(1)));
+  const errors = forecasts.map(guess => Math.abs(values[1] - guess));
+  if (typeof document === "undefined") {
+    module.exports = {
+      prices,
+      values,
+      forecasts,
+      errors,
+      volatility
+    };
+    return;
+  }
+  const percent = v => v.toFixed(1) + "%";
+  const demo = byId("tryDemo");
+  const choices = [...demo.querySelectorAll("[data-choice]")];
+  const reset = demo.querySelector("[data-reset]");
+  const answers = [];
+
+  function pricePlot() {
+    const x = i => 39 + 22.5 * i,
+      y = p => 74 - (p - 100) * 10;
+    const path = series => series.map((p, i) => (i ? "L" : "M") + x(i) + "," + y(p).toFixed(1)).join(" ");
+    const grid = [106, 103, 100, 97, 94].map(p => `<path d="M39 ${y(p)}H489" stroke="${p===100?"#597196":"#2b4365"}" stroke-width="1"/>
+      <text x="29" y="${y(p)+4}" text-anchor="end">${p}</text>`).join("");
+    const dates = [0, 5, 10, 15, 20].map(i =>
+      `<text x="${x(i)}" y="162" text-anchor="${i===0?"start":i===20?"end":"middle"}">${i?tx("Day "+i,"第 "+i+" 天"):tx("Start","起点")}</text>`
+      ).join("");
+    const description = tx("Stock A stays near 100. Stock B ranges from about 94 to 106. Both end at 100.",
+      "股票 A 始终在 100 元附近。股票 B 最低约 94 元，最高约 106 元。两只都收在 100 元。");
+    return `<svg viewBox="0 0 502 174" role="img" aria-label="${description}">
+      <g fill="#b6cee8" font-size="13">${grid}${dates}</g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${path(prices[1])}" stroke="#26bbff" stroke-width="10" opacity=".09"/>
+      <path d="${path(prices[1])}" stroke="#65e6ff" stroke-width="3.3"/>
+      <path d="${path(prices[0])}" stroke="#ffbd71" stroke-dasharray="7 5" stroke-width="3.2"/>
+      </g>
+      <g fill="#fff" stroke="#244e77" stroke-width="2"><circle cx="39" cy="74" r="5"/><circle cx="489" cy="74" r="5"/></g>
+    </svg>`;
+  }
+
+  function compareGuesses(done) {
+    const unit = tx("percentage points", "个百分点");
+    const label = i => i === 0 ? tx("Forecast 1", "预测一") : tx("Forecast 2", "预测二");
+    const rows = forecasts.map((f, i) => `<div class="estimate">
+      <div><span>${label(i)}</span><b>${percent(f)}</b>
+      ${done?`<small>${tx("Off by ","差 ")}${errors[i].toFixed(1)} ${unit}</small>`:""}</div>
+      <div class="guessTrack"><i style="width:${100*f/values[1]}%"></i></div>
+    </div>`).join("");
+    return `<div class="estimates"><div class="actual">${tx("Stock B · Actual volatility","股票 B · 实际波动率")} <b>${percent(values[1])}</b></div>${rows}</div>`;
+  }
+
+  function showLesson() {
+    const step = answers.length;
+    let question, feedback;
+    demo.dataset.step = step;
+    text("demoStep", step === 2 ? tx("Done", "已完成") : (step + 1) + " / 2");
+    byId("demoChoices").hidden = step === 2;
+    byId("demoDone").hidden = step !== 2;
+    if (step === 0) {
+      question = tx("Which stock swings more?", "哪只股票的波动更大？");
+      feedback = tx("Both prices start at 100 and return to 100 after 20 trading days.",
+        "20 个交易日里，两只股票都从 100 元回到 100 元。");
+      choices.forEach((button, i) => {
+        button.innerHTML = `<i aria-hidden="true"></i>${tx("Stock ","选股票 ")}${i?"B":"A"}`;
+      });
+    } else if (step === 1) {
+      question = tx("Which forecast came closer?", "哪次预测更接近实际？");
+      const intro = answers[0] === 1 ? tx("Right! B swung more.", "答对了，B 的起伏更大。") :
+        tx("B swung more. Look at the changes from day to day.", "B 每天的涨跌幅变化更大。");
+      feedback = intro + tx(
+        ` Daily volatility was about ${percent(values[0])} for A and ${percent(values[1])} for B. Compare two forecasts for B.`,
+        `日波动率算下来，A 约为 ${percent(values[0])}，B 约为 ${percent(values[1])}。下面是两种方法对 B 的预测。`);
+      choices.forEach((button, i) => {
+        button.textContent = tx("Pick ", "选 ") + percent(forecasts[i]);
+      });
+    } else {
+      question = tx((answers[1] === 1 ? "Right! " : "") + "2.5% came closer.", (answers[1] === 1 ? "答对了，" : "") +
+        "2.5% 更接近实际。");
+      feedback = tx(
+        "The gap from 2.5% to 3.0% is 0.5 percentage points. We rank methods by the average size of their mistakes. Smaller is better.",
+        "3.0% 和 2.5% 相差 0.5 个百分点，这就是一次预测的误差。把多次误差取平均，数值越小，预测越准。");
+    }
+    text("demoQuestion", question);
+    text("demoFeedback", feedback);
+    byId("demoGraph").innerHTML = step === 0 ? pricePlot() : compareGuesses(step === 2);
+  }
+
+  function advance(choice) {
+    if (choice === null) answers.length = 0;
+    else answers.push(choice);
+    showLesson();
+    byId("demoQuestion").focus({
+      preventScroll: true
+    });
+    if (demo.getBoundingClientRect().top < 0) demo.scrollIntoView({
+      block: "start"
+    });
+  }
+  choices.forEach((button, i) => {
+    button.onclick = () => advance(i);
+  });
+  reset.onclick = () => advance(null);
+  // The beginner overview always describes the full historical MAE sample.
+  const top = [...pooled].sort((a, b) => a.mae - b.mae).slice(0, 3);
+
+  function overview() {
+    byId("briefBest").innerHTML = top.map((d, i) => `<li><span>${i+1}</span><b>${d.model}</b>
+      <strong>${(d.mae/100).toFixed(4)} <small>${tx("percentage points","个百分点")}</small></strong></li>`).join("");
+    const gap = ((top[2].mae - top[0].mae) / 100).toFixed(4);
+    text("briefFinding", tx(
+      `${top[0].model} came first, but its average error was just ${gap} percentage points lower than third place. A small lead in this test may not last.`,
+      `${top[0].model} 排第一，平均误差只比第三名小 ${gap} 个百分点。这次领先很小，换一段时间结果可能会变。`));
+    const base = location.protocol === "file:" ? canonical : "";
+    byId("demoLab").href = base + "lab.html#track=challenge&mix=0-100-0&lang=" + (state.zh ? "zh" : "en");
+    showLesson();
+  }
+  document.querySelectorAll("[data-rank]").forEach(button => {
+    button.onclick = () => {
+      byId("content").focus({
+        preventScroll: true
+      });
+      byId("content").scrollIntoView({
+        block: "start"
+      });
+    };
+  });
+  new MutationObserver(overview).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
+  overview();
+})();
 
 // The mesh is an illustration. Readouts come from the unsmoothed bins.
 (() => {
@@ -2699,7 +3769,7 @@ byId("graphic").onclick = () => {
   const guide = document.getElementById("manual");
   const base = location.protocol === "file:" ? "https://camus512.github.io/volatility-benchmark/" : "";
   const updateLinks = () => {
-    const suffix = root.lang === "zh-CN" ? "#lang=zh" : "";
+    const suffix = languageHash(root.lang === "zh-CN");
     for (const link of document.querySelectorAll("[data-route]")) {
       link.href = base + link.dataset.route + suffix;
     }

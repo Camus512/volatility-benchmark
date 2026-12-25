@@ -4,7 +4,7 @@
   const guide = document.getElementById("manual");
   const base = location.protocol === "file:" ? "https://camus512.github.io/volatility-benchmark/" : "";
   const updateLinks = () => {
-    const suffix = root.lang === "zh-CN" ? "#lang=zh" : "";
+    const suffix = languageHash(root.lang === "zh-CN");
     for (const link of document.querySelectorAll("[data-route]")) {
       link.href = base + link.dataset.route + suffix;
     }

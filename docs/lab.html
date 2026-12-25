@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Volatility Benchmark · Volatility forecast errors across 15 models">
+<meta property="og:image:alt" content="Two simulated stocks finish at the same price but take different paths. Which swings more?">
 <meta property="og:title" content="Forecast Lab · Volatility Benchmark">
 <meta property="og:description" content="Build a forecast, score a private CSV, or compare a new model with 15 published volatility estimators. Computation stays in your browser.">
 <meta property="og:url" content="https://camus512.github.io/volatility-benchmark/lab.html">
@@ -2301,9 +2301,27 @@ main .eyebrow {
     font-size: 11px
   }
 }
+
+#howTo:not(:empty) {
+  background: #e7f0ff;
+  border-left: 3px solid #3672e9;
+  border-radius: 0 9px 9px 0;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #183c76;
+  margin: 0 0 12px;
+}
+#howTo:empty { display: none }
+@media (max-width:580px) {
+  #howTo:not(:empty) {font-size:13px;padding:10px 12px}
+}
 </style>
 </head>
 <body class="lab">
+<script>// Explicit share links override the browser language without storing a preference.
+const browserChinese = /^zh(?:-|$)/i.test(navigator.language || "");
+const preferChinese = query => query.has("lang") ? query.get("lang") === "zh" : browserChinese;
+const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</script>
 <header>
 <a href="#content" class="skip" data-zh="跳到主内容">Skip to content</a>
 <div class="navLine"><nav class="siteNav wrap" aria-label="Main · 导航">
@@ -2313,9 +2331,9 @@ main .eyebrow {
   <path fill="#8ba7ff" d="M13 5h8l-4 8.5z"/>
 </svg>Volatility Benchmark</a>
   <div class="navTabs">
-    <a href="./" data-route="./" data-zh="模型榜单">Benchmark</a>
-    <a href="lab.html" data-route="lab.html" aria-current="page" data-zh="实验室">Forecast Lab</a>
-    <a href="arena.html" data-route="arena.html" data-zh="预测赛">Arena</a>
+    <a href="./" data-route="./" data-zh="预测排名">Rankings</a>
+    <a href="lab.html" data-route="lab.html" aria-current="page" data-zh="自己试算">Forecast Lab</a>
+    <a href="arena.html" data-route="arena.html" data-zh="外汇挑战">FX Arena</a>
     <button type="button" data-guide aria-haspopup="dialog" data-zh="方法说明">Methods</button>
   </div>
   <div class="utilities">
@@ -2326,9 +2344,9 @@ main .eyebrow {
   </div>
 </nav></div>
 <div class="gridArt" aria-hidden="true"></div>
-<section class="wrap intro"><div><div class="eyebrow" data-zh="模型实验">Model playground</div>
+<section class="wrap intro"><div><div class="eyebrow" data-zh="动手预测">Try a forecast</div>
 <h1 data-zh="预测实验室">Forecast Lab</h1>
-<p data-zh="调节三个预测窗口的权重，或导入 CSV，用同一批样本比较误差。">Mix three forecasts or import a CSV. Compare models on the same observations.</p></div>
+<p data-zh="用过去的股价起伏，预测接下来 20 天的波动率。切换方法，看看哪一种误差更小。">Use past price swings to predict volatility over the next 20 days. Try a different method and see how the error changes.</p></div>
 <span class="local" data-zh="本机运算 · 文件不上传">Files stay on this device</span></section>
 </header>
 <main class="wrap" id="content" tabindex="-1">
@@ -2341,12 +2359,12 @@ main .eyebrow {
 <section id="setup">
 <div class="panel">
 <div id="challenge">
-<div class="eyebrow" data-zh="模拟数据　/　SYN-1">SYNTHETIC　/　SYN-1</div>
-<h2 data-zh="你的模型能赢过基准吗？">Can you beat the baseline?</h2>
-<p data-zh="用过去不同长度窗口的日波动率，预测未来 20 天的波动。基准直接沿用过去 20 天的波动率。">Predict volatility over the next 20 days. The baseline repeats the trailing 20-day volatility.</p>
+<div class="eyebrow" data-zh="虚构股票 · 模拟练习">Practice · Simulated stocks</div>
+<h2 data-zh="看最近几天，还是看更久？">How far back should you look?</h2>
+<p data-zh="先点「只看 20 天」，用过去 20 天的波动率当预测值。再点「偏重短期」或「偏重长期」，看平均误差怎么变。">Start with “20 days only” to repeat the past 20 days’ volatility. Switch to a short or long focus and compare the average errors.</p>
 <div id="presets" role="group" aria-label="Weight presets · 权重预设">
   <button data-blend="60-30-10" data-zh="偏重短期">Short focus</button>
-  <button data-blend="0-100-0" data-zh="20 日基准">Baseline</button>
+  <button data-blend="0-100-0" data-zh="只看 20 天">20 days only</button>
   <button data-blend="10-30-60" data-zh="偏重长期">Long focus</button>
 </div>
 <div class="sliders">
@@ -2357,7 +2375,7 @@ main .eyebrow {
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
 <button id="quick" class="mobileOnly"></button>
 <div class="actions"><button id="reset" data-zh="重置权重">Reset weights</button><button id="share" data-zh="复制配方链接">Copy mix link</button><button id="recipe" data-zh="下载配方 ↓">Recipe ↓</button></div>
-<p class="small" data-zh="三项权重合计 100%。拖动任一项，另外两项按比例调整。先试 20 日基准，再看偏重短期或长期对误差的影响。">Weights sum to 100%. Moving one slider adjusts the other two proportionally.</p>
+<p class="small" data-zh="滑杆越靠右，预测越看重这段时间。三项占比合计 100%，拖动一项时另外两项自动调整。">Move a slider right to give that period more influence. The other two adjust so the weights add up to 100%.</p>
 <hr>
 <h3 data-zh="或者，导入你自己的算法结果">Or try your own algorithm</h3>
 <p data-zh="下载特征，用自己的模型生成预测。保留 640 行日期与资产，替换示例中的预测列。">Download the features and forecast all 640 date–asset pairs. Replace the example model columns with your predictions.</p>
@@ -2453,7 +2471,7 @@ main .eyebrow {
     <h3 data-zh="模型榜单衡量什么？">What does the benchmark measure?</h3>
     <p data-zh="预测未来 20 个交易日日收益率的标准差，不年化。1 个基点（bp）等于 0.01 个百分点。MAE 是平均绝对误差，RMSE 对大误差更敏感，两者都是越低越好。">Models forecast the standard deviation of the next 20 daily returns, without annualizing. One basis point (bp) is 0.01 percentage points. MAE averages absolute errors. RMSE gives larger errors more weight. Lower is better for both.</p>
     <p data-zh="加入分歧后，把预测误差与去掉分歧特征的同一模型比较。切换到 OLS 后，基准变为包含分歧的普通线性回归。正的降幅表示预测更准。">The first comparison adds a disagreement signal to each model. The second uses ordinary least squares (OLS) with the signal as the reference. Positive gains mean lower error.</p>
-    <p data-zh="首页曲面将 656 个预测日按日期排序，每 5 个一组，末组只有 1 个预测日。曲线按对数高度平滑绘制。滑动或用方向键查看当组的平均 MAE，股票池、日期和模型分别等权。2026 年仅含部分日期。">The smoothed surface uses log height and groups up to five forecast dates at a time. The last group has one date. Slide or use the arrow keys to read the mean MAE, weighting pools, dates and models equally. Only part of 2026 is covered.</p>
+    <p data-zh="详细榜单下方的曲面将 656 个预测日按日期排序，每 5 个一组，末组只有 1 个预测日。曲线按对数高度平滑绘制。滑动或用方向键查看当组的平均 MAE，股票池、日期和模型分别等权。2026 年仅含部分日期。">The smoothed surface below the detailed table uses log height and groups up to five forecast dates at a time. The last group has one date. Slide or use the arrow keys to read the mean MAE, weighting pools, dates and models equally. Only part of 2026 is covered.</p>
     <a href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md" data-zh="研究设计与局限 ↗">Study design and limits ↗</a>
     <h3 data-zh="实验室能测试什么？">What can I test in the lab?</h3>
     <p data-zh="先在模拟数据上调节权重，再导入自己的 CSV 比较模型。自有数据和原研究分开计分。文件只在浏览器中读取。">Try a weighted forecast on synthetic data or bring a CSV. Your own data is scored separately from the research benchmark. Files stay in your browser.</p>
@@ -2851,7 +2869,7 @@ const tabs = ["challenge", "private", "research"],
   sliders = ["w5", "w20", "w60"].map(el);
 const initial = [20, 50, 30],
   tracks = ["SYN-1", "LOCAL", "CSI-1"];
-let lang = hash.get("lang") === "zh" ? "zh" : "en";
+let lang = preferChinese(hash) ? "zh" : "en";
 let track = tabs.includes(hash.get("track")) ? hash.get("track") : tabs[0];
 let weights = (hash.get("mix") || "").split("-").map(Number);
 if (weights.length !== 3 || weights.some(v => !Number.isInteger(v) || v < 0) || weights.reduce((a, b) => a +
@@ -3037,7 +3055,20 @@ function render() {
     `${r.days} 个日期 · ${r.observations.toLocaleString("en-US")} 条观测 · 基准 ${baseline()}`));
   if (isMix()) {
     const own = r.models[1];
-    txt("quick", "MyMix  ·  MAE " + num(own.mae) + "   /   " + t("Gain ", "降幅 ") + pct(own.pct) + "    ↓");
+    const amount = (Math.abs(own.pct)).toFixed(2) + "%";
+    const tie = Math.abs(own.gain) < 1e-10;
+    const verdict = tie ? t("Same error as 20 days only", "和只看 20 天一样准") :
+      own.gain > 0 ? t("Average error fell " + amount, "平均误差降低了 " + amount) :
+      t("Average error rose " + amount, "平均误差增加了 " + amount);
+    txt("quick", verdict + " ↓");
+    if (focus === own && metric === "mae") {
+      txt("outcome", verdict);
+      const miss = (own.mae / 100).toFixed(3);
+      const base = (ref.mae / 100).toFixed(3);
+      txt("sample", t(
+        `Across ${r.observations} simulated cases your mix (MyMix) missed by ${miss} percentage points on average. Using only 20 days (V20) missed by ${base}. The table uses basis points, 100 per percentage point.`,
+        `在 ${r.observations} 次模拟中，你的组合（MyMix）平均相差 ${miss} 个百分点，只看 20 天（V20）平均相差 ${base} 个百分点。下表用基点显示，100 个基点等于 1 个百分点。`));
+    }
   }
   const cards = [
     [name, num(focus[metric]), loss + " · " + unit],
@@ -3252,7 +3283,7 @@ compute();
   const guide = document.getElementById("manual");
   const base = location.protocol === "file:" ? "https://camus512.github.io/volatility-benchmark/" : "";
   const updateLinks = () => {
-    const suffix = root.lang === "zh-CN" ? "#lang=zh" : "";
+    const suffix = languageHash(root.lang === "zh-CN");
     for (const link of document.querySelectorAll("[data-route]")) {
       link.href = base + link.dataset.route + suffix;
     }

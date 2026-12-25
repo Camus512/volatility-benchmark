@@ -1,5 +1,7 @@
 # Volatility Benchmark · 波动率预测对照实验
 
+**两只股票都从 100 元回到 100 元，哪只中途的起伏更大？** [做两道小题](https://camus512.github.io/volatility-benchmark/#lang=zh)，了解波动率和预测误差。入门题用的是模拟股价。下方的排名使用真实的历史数据，比较 15 种方法预测未来 20 个交易日波动率的准确度。
+
 **[参加波动率预测赛](https://camus512.github.io/volatility-benchmark/arena.html#lang=zh)** · **[进入波动率预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#lang=zh)** · [查看原研究](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md) · [研究方法与复现细节](METHOD.md) · [下载原研究离线版](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
 
 **你的判断能赢过始终报 50% 的人吗？** 先用[历史练习](https://camus512.github.io/volatility-benchmark/arena.html#lang=zh&mode=practice)试三组汇率，再参加八轮免费公开赛。通过 GitHub Issue 确认后，账号和预测将公开。到期后用欧洲央行参考汇率计算暂定成绩。[规则与赛程](ARENA.md#中文说明)
@@ -20,9 +22,9 @@
 
 五个模型给同一只股票打分，意见越不一致，是否越有助于预测它接下来 20 个交易日的波动？我们用 15 种算法做了两组对照。
 
-[![查看 15 种模型在 656 个预测日和三个股票池中的历史预测误差。](docs/preview.png)](https://camus512.github.io/volatility-benchmark/#lang=zh)
+[![两只股价都回到 100 元的模拟股票，哪只在这 20 个交易日里起伏更大？](docs/preview.png)](https://camus512.github.io/volatility-benchmark/#lang=zh)
 
-榜单可按股票池、年份和误差指标筛选。选择「保存图表」下载带筛选条件的 SVG 矢量图，选择「导出 CSV」获取未舍入的结果。首页曲面始终展示全样本，按时间顺序每 5 个预测日分一组，最后一组只有 1 天。曲面高度使用对数并做了平滑。滑动读数为该组含分歧模型的平均绝对误差，股票池、日期和模型分别等权。
+点击「查看全部 15 种方法」，可按股票池、年份和误差指标筛选。选择「保存图表」下载带筛选条件的 SVG 矢量图，选择「导出 CSV」获取未舍入的结果。详细榜单下方的曲面始终展示全样本，按时间顺序每 5 个预测日分一组，最后一组只有 1 天。曲面高度使用对数并做了平滑。滑动读数为该组含分歧模型的平均绝对误差，股票池、日期和模型分别等权。
 
 实验室提供偏重短期、20 日基准、偏重长期三种预设。对应 5、20、60 日窗口的权重依次为 60/30/10、0/100/0 和 10/30/60，单位为百分比。在预测赛的历史图上滑动或用方向键，可查看事件发生前的波动率，不影响填写的概率。
 

@@ -12,7 +12,7 @@ const tabs = ["challenge", "private", "research"],
   sliders = ["w5", "w20", "w60"].map(el);
 const initial = [20, 50, 30],
   tracks = ["SYN-1", "LOCAL", "CSI-1"];
-let lang = hash.get("lang") === "zh" ? "zh" : "en";
+let lang = preferChinese(hash) ? "zh" : "en";
 let track = tabs.includes(hash.get("track")) ? hash.get("track") : tabs[0];
 let weights = (hash.get("mix") || "").split("-").map(Number);
 if (weights.length !== 3 || weights.some(v => !Number.isInteger(v) || v < 0) || weights.reduce((a, b) => a +
@@ -198,7 +198,20 @@ function render() {
     `${r.days} 个日期 · ${r.observations.toLocaleString("en-US")} 条观测 · 基准 ${baseline()}`));
   if (isMix()) {
     const own = r.models[1];
-    txt("quick", "MyMix  ·  MAE " + num(own.mae) + "   /   " + t("Gain ", "降幅 ") + pct(own.pct) + "    ↓");
+    const amount = (Math.abs(own.pct)).toFixed(2) + "%";
+    const tie = Math.abs(own.gain) < 1e-10;
+    const verdict = tie ? t("Same error as 20 days only", "和只看 20 天一样准") :
+      own.gain > 0 ? t("Average error fell " + amount, "平均误差降低了 " + amount) :
+      t("Average error rose " + amount, "平均误差增加了 " + amount);
+    txt("quick", verdict + " ↓");
+    if (focus === own && metric === "mae") {
+      txt("outcome", verdict);
+      const miss = (own.mae / 100).toFixed(3);
+      const base = (ref.mae / 100).toFixed(3);
+      txt("sample", t(
+        `Across ${r.observations} simulated cases your mix (MyMix) missed by ${miss} percentage points on average. Using only 20 days (V20) missed by ${base}. The table uses basis points, 100 per percentage point.`,
+        `在 ${r.observations} 次模拟中，你的组合（MyMix）平均相差 ${miss} 个百分点，只看 20 天（V20）平均相差 ${base} 个百分点。下表用基点显示，100 个基点等于 1 个百分点。`));
+    }
   }
   const cards = [
     [name, num(focus[metric]), loss + " · " + unit],

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volatility Benchmark · Compare and test volatility forecasts</title>
-<meta name="description" content="Volatility Benchmark · Compare and test volatility forecasts Compare 15 models across three CSI universes, inspect paired tests and export the results.">
-<meta property="og:title" content="Volatility Benchmark · Compare and test volatility forecasts">
+<title>Volatility Benchmark · How much will a stock price swing?</title>
+<meta name="description" content="Learn how stock volatility works in two quick questions. Compare 15 forecasting methods on real historical data and try a forecast of your own.">
+<meta property="og:title" content="Volatility Benchmark · How much will a stock price swing?">
 <meta property="og:description" content="Compare 15 models, score private forecasts in your browser or join the FX prediction challenge.">
 <meta property="og:image" content="https://camus512.github.io/volatility-benchmark/preview.png">
 <meta property="og:url" content="https://camus512.github.io/volatility-benchmark/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Volatility Benchmark · Volatility forecast errors across 15 models">
+<meta property="og:image:alt" content="Two simulated stocks finish at the same price but take different paths. Which swings more?">
 <!--ICON-->
 <style><!--CSS--></style>
 </head>
@@ -24,50 +24,65 @@
 <!--NAV-->
 <div class="hero wrap">
   <div class="pitch">
-    <div class="eyebrow" data-zh="开放研究平台">Open research platform</div>
-    <h1><span data-zh="你的波动率预测">Benchmark your</span> <em data-zh="有多准？">volatility forecasts.</em></h1>
-    <p class="deck" data-zh="用同一批股票和日期比较 15 种模型。测试自己的预测，或参加外汇赛，看看你和群体谁更准。">Compare 15 models on the same stocks and dates. Test your own forecast in the lab or take on the crowd in the FX arena.</p>
+    <div class="eyebrow" data-zh="股票波动率预测">Stock volatility explained</div>
+    <h1><span data-zh="未来 20 个交易日，">How much will a</span> <em data-zh="股价起伏有多大？">stock price swing?</em></h1>
+    <p class="deck" data-zh="今天涨 5%、明天跌 5%，比每天只涨跌 1% 起伏更大。我们用「波动率」衡量每天涨跌幅的变化。">A stock that jumps 5% then falls 5% swings more than one that moves up or down by 1%. Volatility measures how much daily returns vary.</p>
+    <p class="deck purpose" data-zh="我们用同一批股票的历史数据，比较 15 种预测方法的准确度。">We use real stock prices to test 15 ways of predicting volatility over the next 20 trading days.</p>
     <div class="heroActions">
-      <a id="lab" href="lab.html"><span data-zh="打开实验室">Open Forecast Lab</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      <a id="arena" href="arena.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 2v5m-4 0h8"/></svg><span data-zh="进入预测赛">Enter Arena</span></a>
+      <button type="button" data-rank><span data-zh="看历史排名">See the rankings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+      <a id="lab" href="lab.html"><span data-zh="自己试着预测">Try a forecast</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
   </div>
-  <figure class="landscape">
-    <div class="plot">
-      <canvas id="surface" aria-hidden="true"></canvas>
-      <div id="point" aria-hidden="true"><b></b><span></span></div>
-      <input type="range" id="inspect" min="0" step="1" aria-label="Mean error by date · 按日期查看误差" aria-describedby="caption">
+  <section class="tryDemo" id="tryDemo" aria-labelledby="demoQuestion">
+    <div class="demoMeta">
+      <span data-zh="动手试一试 · 模拟股价">Try it · Simulated prices</span>
+      <div class="steps"><i></i><i></i><span id="demoStep"></span></div>
     </div>
-    <figcaption id="caption">
-      <span class="swatch" aria-hidden="true"></span>
-      <span data-zh="15 种模型的平均绝对误差">MAE across 15 models</span>
-      <span class="duration">2024 – 2026*</span>
-      <button type="button" data-guide aria-haspopup="dialog" aria-label="About the chart · 图表说明">i</button>
-    </figcaption>
-  </figure>
+    <h2 id="demoQuestion" tabindex="-1" data-zh="哪只股票的波动更大？">Which stock swings more?</h2>
+    <p id="demoFeedback" role="status" data-zh="20 个交易日里，两只股票都从 100 元回到 100 元。">Both stocks start at 100 and end at 100 after 20 trading days.</p>
+    <div class="demoGraph" id="demoGraph"></div>
+    <div class="demoChoices" id="demoChoices">
+      <button type="button" class="pick" data-choice="0"></button>
+      <button type="button" class="pick" data-choice="1"></button>
+    </div>
+    <div id="demoDone" hidden>
+      <button type="button" data-reset data-zh="再试一次">Try again</button>
+      <button type="button" data-rank data-zh="看真实排名 ↓">See real results ↓</button>
+    </div>
+  </section>
 </div>
-<div class="metrics"><dl class="wrap">
-  <div><dt data-zh="预测模型">Models</dt><dd>15</dd></div>
-  <div><dt data-zh="股票日观测">Stock-days</dt><dd>1,145,933</dd></div>
-  <div><dt data-zh="预测日">Dates</dt><dd>656</dd></div>
-  <div><dt data-zh="股票池">Universes</dt><dd>3</dd></div>
-</dl></div>
 </header>
 <main class="wrap" id="content" tabindex="-1">
-  <div class="head"><h2 data-zh="模型对比">Model comparison</h2>
+  <section class="brief" id="brief" aria-labelledby="briefTitle">
+    <div class="introCopy">
+      <div class="sectionLabel" data-zh="真实股票 · 2024 年 1 月至 2026 年 11 月">Historical stock data · Jan 2024 – Nov 2026</div>
+      <h2 id="briefTitle" data-zh="15 种方法，谁预测得最准？">Which of the 15 methods came closest?</h2>
+      <p data-zh="假设预测的波动率是 2.5%，实际是 3%，这次就差了 0.5 个百分点。我们让 15 种方法预测同一批股票，比较它们平均差多少。">A forecast of 2.5% when volatility turns out to be 3% misses by 0.5 percentage points. We compare the average size of these misses on the same stocks and dates.</p>
+      <p class="briefFinding" id="briefFinding"></p>
+    </div>
+    <div class="podium">
+      <div class="podiumHead"><h3 data-zh="历史测试前三名">Top three in this test</h3><span data-zh="平均误差越小越准">Lower error is better</span></div>
+      <ol id="briefBest"></ol>
+      <p class="finePrint" data-zh="这里比的是预测误差，排名不代表投资收益。">Errors measure how far forecasts missed. The ranking says nothing about investment returns.</p>
+    </div>
+  </section>
+  <details id="researchTools">
+    <summary id="openResearch"><span data-zh="查看全部 15 种方法">Explore all 15 methods</span><small data-zh="按年份、股票分组筛选和导出结果">Filter by year or stock group and export results</small></summary>
+  <div class="head"><h2 data-zh="详细对比">Detailed comparison</h2>
     <div class="tools">
       <button id="share" data-zh="复制链接">Copy link</button>
       <button id="graphic" data-zh="保存图表">Save chart</button>
       <button id="csv" data-zh="导出 CSV">Export CSV</button>
     </div>
   </div>
+  <p class="readingHint" data-zh="详细榜单用基点表示误差，100 个基点等于 1 个百分点。例如 79 个基点就是 0.79 个百分点。默认按平均绝对误差（MAE）从小到大排序。">This table uses basis points. An error of 79 basis points equals 0.79 percentage points. The default ranking uses mean absolute error (MAE), lowest first.</p>
   <div class="controls">
     <div class="segments" role="group" aria-label="Comparison · 对比方式">
-      <button id="feature" data-zh="加入分歧特征">Add disagreement</button>
-      <button id="ols" data-zh="与 OLS 比较">Compare with OLS</button>
+      <button id="feature" data-zh="加入模型分歧">Add disagreement</button>
+      <button id="ols" data-zh="与线性回归比较">Compare with OLS</button>
     </div>
     <div class="selects">
-      <label><span data-zh="股票池">Universe</span><select id="pool"><option value="all" data-zh="全部股票池">All pools</option><option value="csi300">CSI 300</option><option value="csi500">CSI 500</option><option value="csi1000">CSI 1000</option></select></label>
+      <label><span data-zh="股票池">Stock group</span><select id="pool"><option value="all" data-zh="全部股票池">All groups</option><option value="csi300">CSI 300</option><option value="csi500">CSI 500</option><option value="csi1000">CSI 1000</option></select></label>
       <label><span data-zh="年份">Year</span><select id="year"><option value="all" data-zh="全部年份">All years</option><option>2024</option><option>2025</option><option value="2026" data-zh="2026 部分">2026 part</option></select></label>
       <label><span data-zh="指标">Metric</span><select id="metric"><option value="mae">MAE</option><option value="rmse">RMSE</option></select></label>
     </div>
@@ -87,6 +102,32 @@
       <div class="panel years"><h3 data-zh="各年最低误差">Yearly leaders</h3><div id="leaders"></div><p id="annual"></p></div>
     </aside>
   </div>
+  <section class="archive">
+    <div class="archiveIntro">
+      <div class="eyebrow" data-zh="全部股票和日期">Full historical sample</div>
+      <h2 data-zh="哪些时候最难预测？">When were forecasts least accurate?</h2>
+      <p data-zh="图中越高，预测与实际相差越大。滑动或用方向键查看各时段的误差。此图始终展示全部样本，不随表格筛选变化。">Higher peaks mean bigger misses. Drag or use the arrow keys to explore different dates. This chart always shows the full sample, regardless of the table filters.</p>
+    </div>
+  <figure class="landscape">
+    <div class="plot">
+      <canvas id="surface" aria-hidden="true"></canvas>
+      <div id="point" aria-hidden="true"><b></b><span></span></div>
+      <input type="range" id="inspect" min="0" step="1" aria-label="Mean error by date · 按日期查看误差" aria-describedby="caption">
+    </div>
+    <figcaption id="caption">
+      <span class="swatch" aria-hidden="true"></span>
+      <span data-zh="15 种模型的平均绝对误差">MAE across 15 models</span>
+      <span class="duration">2024 – 2026*</span>
+      <button type="button" data-guide aria-haspopup="dialog" aria-label="About the chart · 图表说明">i</button>
+    </figcaption>
+  </figure>
+  <div class="metrics"><dl class="wrap">
+  <div><dt data-zh="预测模型">Models</dt><dd>15</dd></div>
+  <div><dt data-zh="股票日观测">Stock-days</dt><dd>1,145,933</dd></div>
+  <div><dt data-zh="预测日">Dates</dt><dd>656</dd></div>
+  <div><dt data-zh="股票池">Universes</dt><dd>3</dd></div>
+</dl></div>
+  </section>
   <div class="results">
     <div class="kicker resultLabel" data-zh="全样本研究结论 · 平均绝对误差">Full study · Mean absolute error</div>
     <div class="fact">
@@ -104,6 +145,24 @@
     <details><summary data-zh="分歧怎么算？">What is disagreement?</summary><p data-zh="五个底层模型只改变训练样本抽样种子。算出它们对同一只股票打分的标准差，再看它在当天股票池中的百分位。数值越高，分歧越大。">Five base models differ in their training-row sampling seed. We take the standard deviation of their scores for a stock and rank it within its pool that day. A high percentile means greater disagreement.</p></details>
     <details><summary data-zh="误差的单位是什么？">What is a daily basis point?</summary><p data-zh="1 个基点等于 0.01 个百分点。预测目标是未来 20 个交易日日收益率的标准差，未年化。MAE 衡量平均偏差的绝对大小，RMSE 对大误差更敏感。">One basis point is 0.01 percentage points. We forecast the unannualized standard deviation of the next 20 daily returns. MAE averages absolute errors. RMSE gives larger misses more weight.</p></details>
     <details><summary data-zh="为什么要校正？">Why adjust the tests?</summary><p data-zh="同时比较很多模型时，偶然领先的机会也会增加。我们对 29 项检验做 Holm 校正。样本曾用于探索，结果仅衡量历史预测误差，无法推断交易收益。">More comparisons give chance more opportunities to produce a winner. We apply Holm correction across 29 tests. These years were explored previously. Historical errors cannot establish trading profitability.</p></details>
+  </section>
+  </details>
+  <section class="paths" aria-labelledby="moreTitle">
+    <h2 id="moreTitle" data-zh="动手做一次预测">Try making a forecast</h2>
+    <div class="pathGrid">
+      <a id="demoLab" href="lab.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8h8m6 0h6m-20 12h3m6 0h11"/><circle cx="15" cy="8" r="3"/><circle cx="10" cy="20" r="3"/></svg>
+        <h3 data-zh="用最近 5 天，还是最近 60 天？">Trust the last 5 days or the last 60?</h3>
+        <p data-zh="在模拟股票上切换短期和长期两种方法，看看哪种预测更接近实际。">Switch between short and long price histories and see which makes smaller errors on simulated stocks.</p>
+        <span data-zh="去实验室试算 →">Try the lab →</span>
+      </a>
+      <a id="arena" href="arena.html#mode=practice">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 4v20h22M6 18l5-6 6 3 7-9m-6 0h6v6"/></svg>
+        <h3 data-zh="汇率会有多大起伏？">How much might exchange rates move?</h3>
+        <p data-zh="看过去的汇率波动，给三道题填上你认为的概率，再揭晓真实结果。无需注册。">Look at past currency swings, give three probabilities and reveal what happened. No sign-up needed.</p>
+        <span data-zh="做一轮历史练习 →">Play a historical round →</span>
+      </a>
+    </div>
   </section>
 </main>
 <!--FOOT-->

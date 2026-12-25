@@ -44,6 +44,7 @@ def shared(html, route):
         css += "\n" + read("product.css")
     return (
         html.replace("<!--NAV-->", nav)
+        .replace("<header>", "<script>" + read("locale.js") + "</script>\n<header>", 1)
         .replace("<!--FOOT-->", read("footer.html"))
         .replace("<!--MARK-->", mark)
         .replace(
@@ -108,12 +109,18 @@ def build():
         raise ValueError("Unexpected number of rows")
     html = (ROOT / "web/template.html").read_text(encoding="utf-8")
     for key, value in [
-        ("CSS", (ROOT / "web/style.css").read_text(encoding="utf-8")),
+        (
+            "CSS",
+            "\n".join(
+                (ROOT / "web" / f).read_text(encoding="utf-8")
+                for f in ["style.css", "lesson.css"]
+            ),
+        ),
         (
             "JS",
             "\n".join(
                 (ROOT / "web" / n).read_text(encoding="utf-8")
-                for n in ["app.js", "surface.js", "export.js"]
+                for n in ["app.js", "lesson.js", "surface.js", "export.js"]
             ),
         ),
         (

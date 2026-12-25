@@ -2,13 +2,17 @@
 const byId = id => document.getElementById(id);
 const data = JSON.parse(byId("study").textContent);
 const params = new URLSearchParams(location.hash.slice(1));
-const state = { zh: params.get("lang")==="zh", ols: params.get("vs")==="ols",
+const state = { zh: preferChinese(params), ols: params.get("vs")==="ols",
   selected: params.get("model") || "ExtraTrees" };
 const tx = (en, zh) => state.zh ? zh : en;
 const num = v => v.toFixed(3);
 const signed = v => (v>0?"+":"")+num(v);
 const text = (id,s) => { byId(id).textContent=s; };
 const group = ["year","pool","metric"];
+const research = byId("researchTools");
+const detailedLink = params.get("view")==="research" || ["vs","model",...group].some(k=>params.has(k));
+research.open = detailedLink;
+research.addEventListener("toggle",updateLink);
 const translatable = [...document.querySelectorAll("[data-zh]")].map(el=>[el,el.textContent]);
 const canonical = "https://camus512.github.io/volatility-benchmark/";
 const passed = rows => rows.length===2 && rows.every(d=>d.gain>0 && d.p_holm<.05);
@@ -74,10 +78,11 @@ function showDetail(d, overall) {
 
 function updateLink() {
   const p=new URLSearchParams();
-  if (state.zh) p.set("lang","zh");
-  if (state.ols) p.set("vs","ols");
-  for (const k of group) if(byId(k).selectedIndex!==0) p.set(k,byId(k).value);
-  if(state.selected!=="ExtraTrees") p.set("model",state.selected);
+  if (state.zh || browserChinese) p.set("lang",state.zh?"zh":"en");
+  if (research.open) p.set("view","research");
+  if (research.open && state.ols) p.set("vs","ols");
+  for (const k of group) if(research.open && byId(k).selectedIndex!==0) p.set(k,byId(k).value);
+  if(research.open && state.selected!=="ExtraTrees") p.set("model",state.selected);
   const hash=p.size?"#"+p:"";
   if(hash!==location.hash) {
     try {history.replaceState(null,"",location.pathname+location.search+hash);}
@@ -113,7 +118,7 @@ function render() {
     tx(`${count} of 15 improved with disagreement`,`加入分歧后，15 种模型中有 ${count} 种误差下降`));
   text("context",state.ols?
     tx("All models include disagreement. Bars show error reduction relative to linear regression.","所有模型都使用分歧特征。条形表示相较于普通线性回归，误差降低的百分比。"):
-    tx("Bars show the change in error when each model gets one extra input, the spread of five LightGBM scores.","把五个 LightGBM 评分的分歧程度加入模型。条形表示相对去掉这项特征时的误差降幅。"));
+    tx("Each method gets one more clue, how much five models disagree. Bars show the percentage drop in error.","把五个 LightGBM 评分的分歧程度加入模型。条形表示相对去掉这项特征时的误差降幅。"));
   const max=Math.max(...currentRows.map(r=>Math.abs(r.percent)),.001);
   byId("chart").innerHTML=currentRows.map((r,i)=>{
     const width=48*Math.abs(r.percent)/max,left=r.percent<0?50-width:50;
@@ -138,8 +143,8 @@ function render() {
 }
 
 function language() {
-  byId("arena").href=(location.protocol==="file:"?canonical:"")+"arena.html"+(state.zh?"#lang=zh":"");
-  byId("lab").href=(location.protocol==="file:"?canonical:"")+"lab.html"+(state.zh?"#lang=zh":"");
+  byId("arena").href=(location.protocol==="file:"?canonical:"")+"arena.html#mode=practice&lang="+(state.zh?"zh":"en");
+  byId("lab").href=(location.protocol==="file:"?canonical:"")+"lab.html"+languageHash(state.zh);
   document.documentElement.lang=state.zh?"zh-CN":"en";
   text("language",tx("中文","EN"));
   for (const [el,en] of translatable) el.textContent=tx(en,el.dataset.zh);
@@ -200,3 +205,8 @@ byId("csv").onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 language();
+
+// Shared result links open directly on the relevant table.
+if (detailedLink) {
+  requestAnimationFrame(()=>research.scrollIntoView({block:"start"}));
+}

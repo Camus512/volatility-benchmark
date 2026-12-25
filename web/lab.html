@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Volatility Benchmark · Volatility forecast errors across 15 models">
+<meta property="og:image:alt" content="Two simulated stocks finish at the same price but take different paths. Which swings more?">
 <meta property="og:title" content="Forecast Lab · Volatility Benchmark">
 <meta property="og:description" content="Build a forecast, score a private CSV, or compare a new model with 15 published volatility estimators. Computation stays in your browser.">
 <meta property="og:url" content="https://camus512.github.io/volatility-benchmark/lab.html">
@@ -25,9 +25,9 @@
 <header>
 <!--NAV-->
 <div class="gridArt" aria-hidden="true"></div>
-<section class="wrap intro"><div><div class="eyebrow" data-zh="模型实验">Model playground</div>
+<section class="wrap intro"><div><div class="eyebrow" data-zh="动手预测">Try a forecast</div>
 <h1 data-zh="预测实验室">Forecast Lab</h1>
-<p data-zh="调节三个预测窗口的权重，或导入 CSV，用同一批样本比较误差。">Mix three forecasts or import a CSV. Compare models on the same observations.</p></div>
+<p data-zh="用过去的股价起伏，预测接下来 20 天的波动率。切换方法，看看哪一种误差更小。">Use past price swings to predict volatility over the next 20 days. Try a different method and see how the error changes.</p></div>
 <span class="local" data-zh="本机运算 · 文件不上传">Files stay on this device</span></section>
 </header>
 <main class="wrap" id="content" tabindex="-1">
@@ -40,12 +40,12 @@
 <section id="setup">
 <div class="panel">
 <div id="challenge">
-<div class="eyebrow" data-zh="模拟数据　/　SYN-1">SYNTHETIC　/　SYN-1</div>
-<h2 data-zh="你的模型能赢过基准吗？">Can you beat the baseline?</h2>
-<p data-zh="用过去不同长度窗口的日波动率，预测未来 20 天的波动。基准直接沿用过去 20 天的波动率。">Predict volatility over the next 20 days. The baseline repeats the trailing 20-day volatility.</p>
+<div class="eyebrow" data-zh="虚构股票 · 模拟练习">Practice · Simulated stocks</div>
+<h2 data-zh="看最近几天，还是看更久？">How far back should you look?</h2>
+<p data-zh="先点「只看 20 天」，用过去 20 天的波动率当预测值。再点「偏重短期」或「偏重长期」，看平均误差怎么变。">Start with “20 days only” to repeat the past 20 days’ volatility. Switch to a short or long focus and compare the average errors.</p>
 <div id="presets" role="group" aria-label="Weight presets · 权重预设">
   <button data-blend="60-30-10" data-zh="偏重短期">Short focus</button>
-  <button data-blend="0-100-0" data-zh="20 日基准">Baseline</button>
+  <button data-blend="0-100-0" data-zh="只看 20 天">20 days only</button>
   <button data-blend="10-30-60" data-zh="偏重长期">Long focus</button>
 </div>
 <div class="sliders">
@@ -56,7 +56,7 @@
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
 <button id="quick" class="mobileOnly"></button>
 <div class="actions"><button id="reset" data-zh="重置权重">Reset weights</button><button id="share" data-zh="复制配方链接">Copy mix link</button><button id="recipe" data-zh="下载配方 ↓">Recipe ↓</button></div>
-<p class="small" data-zh="三项权重合计 100%。拖动任一项，另外两项按比例调整。先试 20 日基准，再看偏重短期或长期对误差的影响。">Weights sum to 100%. Moving one slider adjusts the other two proportionally.</p>
+<p class="small" data-zh="滑杆越靠右，预测越看重这段时间。三项占比合计 100%，拖动一项时另外两项自动调整。">Move a slider right to give that period more influence. The other two adjust so the weights add up to 100%.</p>
 <hr>
 <h3 data-zh="或者，导入你自己的算法结果">Or try your own algorithm</h3>
 <p data-zh="下载特征，用自己的模型生成预测。保留 640 行日期与资产，替换示例中的预测列。">Download the features and forecast all 640 date–asset pairs. Replace the example model columns with your predictions.</p>

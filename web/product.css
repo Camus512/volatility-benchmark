@@ -743,3 +743,17 @@ main .eyebrow {
     font-size: 11px
   }
 }
+
+#howTo:not(:empty) {
+  background: #e7f0ff;
+  border-left: 3px solid #3672e9;
+  border-radius: 0 9px 9px 0;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #183c76;
+  margin: 0 0 12px;
+}
+#howTo:empty { display: none }
+@media (max-width:580px) {
+  #howTo:not(:empty) {font-size:13px;padding:10px 12px}
+}
