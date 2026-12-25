@@ -1,0 +1,5 @@
+[
+  {"name": "Blend", "weights": [25, 35, 40]},
+  {"name": "Slow", "weights": [0, 0, 100]},
+  {"name": "Fast", "weights": [100, 0, 0]}
+]

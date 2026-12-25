@@ -138,6 +138,7 @@ function render() {
 }
 
 function language() {
+  byId("lab").href=(location.protocol==="file:"?canonical:"")+"lab.html"+(state.zh?"#lang=zh":"");
   document.documentElement.lang=state.zh?"zh-CN":"en";
   text("language",tx("中文","EN"));
   for (const [el,en] of translatable) el.textContent=tx(en,el.dataset.zh);

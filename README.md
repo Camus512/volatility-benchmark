@@ -1,6 +1,18 @@
 # Volatility Benchmark
 
-**[Open the interactive benchmark](https://camus512.github.io/volatility-benchmark/)** · [中文说明](README.zh-CN.md) · [Method and limits](METHOD.md) · [Offline demo](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
+**[Open Forecast Lab](https://camus512.github.io/volatility-benchmark/lab.html)** · **[Explore the study](https://camus512.github.io/volatility-benchmark/)** · [中文说明](README.zh-CN.md) · [Method and limits](METHOD.md) · [Study v0.1.0](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
+
+**How does your volatility forecast compare?** Build a forecast in your browser, bring your own CSV, or evaluate a new model on the original research splits. Files stay on your device.
+
+| Start here | What you can do |
+|---|---|
+| [Try a 20-day forecast](https://camus512.github.io/volatility-benchmark/lab.html#track=challenge&mix=0-100-0) | Move a slider, compare with the synthetic baseline and share the exact mix. |
+| [Compare your own forecasts](https://camus512.github.io/volatility-benchmark/lab.html#track=private) | Score up to 20 candidate models and export MAE, RMSE and paired intervals. |
+| [Test a research model](https://camus512.github.io/volatility-benchmark/lab.html#track=research) | Inspect a sixteenth model alongside the frozen study or [plug in your own](LAB.md#historical-extension). |
+
+[Input formats and worked examples](LAB.md) · [Contribute a model](CONTRIBUTING.md) · [Original study results](#two-questions-two-answers)
+
+## Does model disagreement help?
 
 [![Adding disagreement reduced mean absolute error in 14 of 15 models. XGBoost gained 0.71 percent. RBF-Ridge lost 0.25 percent. Open the interactive chart.](docs/preview.png)](https://camus512.github.io/volatility-benchmark/)
 
@@ -35,6 +47,8 @@ python3 -m unittest discover -s tests
 The first command after `cd` reads [29,520 daily pool/model summaries](data/daily.csv). It recomputes the table from those losses. *No D* is MAE after refitting without disagreement. A positive *D gain* means adding the feature reduced error.
 
 ## Bring your own forecasts
+
+For multiple candidates use the [browser lab](LAB.md#your-own-data). The following CLI compares one candidate at a time.
 
 Compare two sets of volatility predictions locally, in the same units. Try the [synthetic example](examples/pairs.csv) or supply your own CSV with one row per date and asset. Use the actual outcome for the forecast horizon and predictions made before that outcome.
 

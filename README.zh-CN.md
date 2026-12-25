@@ -1,6 +1,20 @@
 # Volatility Benchmark · 波动率预测对照实验
 
-**[在线体验中文版](https://camus512.github.io/volatility-benchmark/#lang=zh)** · [English](README.md) · [研究方法与复现细节](METHOD.md) · [下载离线版](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
+**[进入波动率预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#lang=zh)** · [查看原研究](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md) · [研究方法与复现细节](METHOD.md) · [下载原研究离线版](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
+
+网页支持三种对比方式。计算在浏览器里完成，文件不会上传。关闭页面后不会保留你的数据。
+
+| 入口 | 可以做什么 |
+|---|---|
+| [模拟挑战](https://camus512.github.io/volatility-benchmark/lab.html#track=challenge&lang=zh&mix=0-100-0) | 先把过去 20 日的权重设为 100%，应当与基准打平。再调节 5 日和 60 日权重，查看误差和区间。可分享权重链接，或下载特征，用自己的模型预测。 |
+| [自有数据](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh) | 导入含真实值、基准预测和最多 20 组候选预测的 CSV，按日期等权评分，导出汇总报告。 |
+| [研究基准](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=zh) | 用同一批历史样本比较第 16 个模型。可先载入加权平均值示例，再用 Python 接口接入自己的模型。 |
+
+**提交方式**　模拟挑战可下载模型配方，将名称和三项整数权重加入 [recipes.json](examples/recipes.json)，通过 GitHub Pull Request 提交。网页会重新计分。真实研究模型需要使用原研究的 9 组本地训练及测试样本。网页只核对汇总结果，无法证明没有使用未来信息。个人导入的结果不会自动进入公开排名。
+
+[查看输入格式和完整示例](LAB.md) · [Python 预测示例](examples/forecast.py) · [历史样本模型接口](research/extension.py)
+
+## 原研究
 
 五个模型给同一只股票打分，意见越不一致，是否越有助于预测它接下来 20 个交易日的波动？我们用 15 种算法做了两组对照。
 
