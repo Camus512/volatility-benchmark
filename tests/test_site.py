@@ -1,7 +1,7 @@
 import unittest
 from html.parser import HTMLParser
 
-ROUTES = ["./", "lab.html", "arena.html"]
+ROUTES = ["./", "lab.html", "arena.html", "risk.html"]
 
 
 class Collector(HTMLParser):
@@ -31,12 +31,13 @@ class Collector(HTMLParser):
 
 class SiteTest(unittest.TestCase):
     def pages(self):
-        from web.build import build, build_arena, build_lab
+        from web.build import build, build_arena, build_lab, build_risk
 
         return {
             "index.html": build(),
             "lab.html": build_lab(),
             "arena.html": build_arena(),
+            "risk.html": build_risk(),
         }
 
     def test_site(self):

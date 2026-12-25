@@ -1,5 +1,9 @@
 # Volatility Benchmark · 波动率预测对照实验
 
+**[查一只股票](https://camus512.github.io/volatility-benchmark/risk.html#lang=zh)** · [回到 2024 年 5 月 31 日看 NVDA](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=zh) · [测试自己的预测](#个股风险与历史回放)
+
+最近的波动在过去一年里算高吗？先看当时的预测，再揭晓后面 20 个交易日的结果。还可以检查前半段选出的最佳方法，到了后半段能否继续胜过简单基准。
+
 **两只股票都从 100 元回到 100 元，哪只中途的起伏更大？** [做两道小题](https://camus512.github.io/volatility-benchmark/#lang=zh)，了解波动率和预测误差。入门题用的是模拟股价。下方的排名使用真实的历史数据，比较 15 种方法预测未来 20 个交易日波动率的准确度。
 
 **[参加波动率预测赛](https://camus512.github.io/volatility-benchmark/arena.html#lang=zh)** · **[进入波动率预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#lang=zh)** · [查看原研究](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md) · [研究方法与复现细节](METHOD.md) · [下载原研究离线版](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
@@ -17,6 +21,16 @@
 **提交方式**　模拟挑战可下载模型配方，将名称和三项整数权重加入 [recipes.json](examples/recipes.json)，通过 GitHub Pull Request 提交。网页会重新计分。真实研究模型需要使用原研究的 9 组本地训练及测试样本。网页只核对汇总结果，无法证明没有使用未来信息。个人导入的结果不会自动进入公开排名。
 
 [查看输入格式和完整示例](LAB.md) · [Python 预测示例](examples/forecast.py) · [历史样本模型接口](research/extension.py)
+
+## 个股风险与历史回放
+
+1. 选择美股，浏览器会直接向 [Pubmarks](https://github.com/Pubmarks/datasets) 请求延迟日线。也可以导入一只股票的本地价格表，表头为 `date,close`，日期为 YYYY-MM-DD，需有 321 至 20,000 行日线，文件不超过 6 MiB。有 `adj_close` 时优先使用。文件在浏览器内处理，公开股票的回放地址保留代码和日期。
+2. 选一个过去的交易日。预测仅用截至当天收盘的数据，目标是随后 20 个交易日简单收益率的总体标准差，按日、以百分数表示。历史位置将近期 20 日波动率与此前 252 个滚动窗口比较，相等记半次。
+3. 展开「测试自己的模型」，下载 `day,vol5,vol20,vol60`。逐期预测时只用当时已知的信息，下一行的 `vol20` 就是这一期的答案。导回 `day,prediction` 两列，2% 写作 2。日期须完全匹配，网站无法核验你的训练过程和股票代码。逐期结果可以导入[预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh)复算，每行对应一个 20 交易日的检验期。
+
+[个股计算代码](web/risk-core.js)只使用收盘价，单独运行，与原 A 股榜单使用不同的方法。15 种估计包括 5、10、20、40、60 日历史波动率，3 种指数加权，3 种长短期组合，最近 3 段的均值和中位数，5 近邻和岭回归。后两者在每个预测日仅使用已知结果的至多 60 期训练样本。页面显示 15 种方法的中位数，最高到最低的跨度只反映方法分歧。
+
+从选定日期向前取最多 60 个互不重叠的检验期。至少有 12 期时，用前半段选出平均绝对误差最小的方法，并列时优先选 20 日基准。后半段保持方法不变，训练随时间更新。单次历史检验无法证明未来有优势。公开行情使用原表收盘价，未核实复权口径。数据修订、拆股、分红和缺失交易日可能影响结果。可运行 `node --test tests/risk.cjs` 核对。
 
 ## 原研究
 

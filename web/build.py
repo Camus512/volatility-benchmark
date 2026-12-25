@@ -232,6 +232,20 @@ def build_arena():
     )
 
 
+def build_risk():
+    web = ROOT / "web"
+    html = (web / "risk.html").read_text(encoding="utf-8")
+    for marker, names in [
+        ("CSS", ["lab.css", "risk.css"]),
+        ("JS", ["engine.js", "risk-core.js", "risk.js"]),
+    ]:
+        html = html.replace(
+            "<!--" + marker + "-->",
+            "\n".join((web / name).read_text(encoding="utf-8") for name in names),
+        )
+    return shared(html, "risk.html")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true")
@@ -240,6 +254,7 @@ if __name__ == "__main__":
         ("index.html", build),
         ("lab.html", build_lab),
         ("arena.html", build_arena),
+        ("risk.html", build_risk),
     ]:
         target = ROOT / "docs" / file
         html = render()

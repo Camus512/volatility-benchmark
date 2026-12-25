@@ -1,0 +1,616 @@
+.riskView {
+  color: #101d35;
+  font-variant-numeric: tabular-nums;
+  padding-block: 24px 48px
+}
+
+.riskView * {
+  box-sizing: border-box
+}
+
+.riskView .riskStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px
+}
+
+.riskView .riskStats article {
+  background: #fff;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  min-width: 0;
+  box-shadow: 0 1px 2px rgba(16, 29, 53, .04)
+}
+
+.riskView .riskStats article:first-child {
+  background: #101d35;
+  border-color: #101d35;
+  color: #fff
+}
+
+.riskView .riskStats article>span,
+.riskView .riskStats article>small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #50617b;
+  margin-bottom: 8px
+}
+
+.riskView .riskStats article:first-child>span,
+.riskView .riskStats article:first-child>small {
+  color: #9db0cc
+}
+
+.riskView .riskStats article strong {
+  display: block;
+  font-size: clamp(21px, 2.05vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-wrap: normal
+}
+
+.riskView .riskStats article p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5b6b82
+}
+
+.riskView .riskStats article:first-child p {
+  color: #b6c5da
+}
+
+.riskView .riskGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px
+}
+
+.riskView .riskPanel {
+  background: #fff;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 1px 2px rgba(16, 29, 53, .04)
+}
+
+.riskView .riskPanel h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #101d35;
+  letter-spacing: -.01em
+}
+
+.riskView .riskPanel p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #5b6b82
+}
+
+.riskView .riskPanel h2+p:last-child {
+  margin-bottom: 0
+}
+
+.riskView .riskTable {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch
+}
+
+.riskView .riskTable {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px
+}
+
+.riskView .riskTable th,
+.riskView .riskTable td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e6edf6;
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap
+}
+
+.riskView .riskTable th:first-child,
+.riskView .riskTable td:first-child {
+  text-align: left;
+  padding-left: 0;
+  white-space: normal;
+  overflow-wrap: anywhere
+}
+
+.riskView .riskTable th:last-child,
+.riskView .riskTable td:last-child {
+  padding-right: 0
+}
+
+.riskView .riskTable th {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #50617b;
+  border-bottom-color: #dce4ef
+}
+
+.riskView .riskTable tbody tr:last-child td {
+  border-bottom: 0
+}
+
+.riskView .riskTable tbody tr.mark td {
+  background: rgba(33, 91, 237, .07);
+  color: #101d35;
+  font-weight: 600;
+  border-bottom-color: rgba(33, 91, 237, .18)
+}
+
+.riskView .riskTable tbody tr.mark td:first-child {
+  box-shadow: inset 3px 0 0 #215bed;
+  padding-left: 10px
+}
+
+.riskView .riskTable tbody tr.mark td:last-child {
+  color: #215bed
+}
+
+@media(max-width:860px) {
+  .riskView .riskGrid {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .riskView .riskStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media(max-width:420px) {
+
+  .riskView .riskStats {
+    gap: 10px
+  }
+
+  .riskView .riskStats article {
+    padding: 14px 12px;
+    border-radius: 12px
+  }
+
+  .riskView .riskStats article strong {
+    font-size: clamp(15px, 4.4vw, 19px);
+    white-space: normal
+  }
+
+  .riskView .riskStats article p {
+    font-size: 12px
+  }
+
+  .riskView .riskPanel {
+    padding: 14px;
+    border-radius: 12px
+  }
+
+  .riskView .riskPanel h2 {
+    font-size: 15.5px
+  }
+
+  .riskView .riskPanel p {
+    font-size: 13px
+  }
+
+  .riskView .riskTable {
+    font-size: 13px
+  }
+
+  .riskView .riskTable th,
+  .riskView .riskTable td {
+    padding: 8px 5px
+  }
+
+  .riskView .riskTable th {
+    font-size: 10.5px;
+    letter-spacing: .04em
+  }
+
+  .riskView .riskTable tbody tr.mark td:first-child {
+    padding-left: 8px
+  }
+}
+
+.riskView .riskTable th {
+  white-space: normal
+}
+
+.riskView .riskTable td {
+  overflow-wrap: anywhere;
+  white-space: normal
+}
+
+.riskView .riskTable tbody tr:hover {
+  background: #f0f6fe
+}
+
+.riskView .riskStats article strong {
+  overflow-wrap: anywhere;
+  white-space: normal
+}
+
+.riskView .pickLine,
+.riskView .playback,
+.riskView .playControls,
+.riskView .sectionTop,
+.riskView .riskLegend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap
+}
+
+.riskView .pickLine label {
+  font-weight: 650
+}
+
+.pickLine select,
+.pickLine button {
+  height: 42px;
+  font-size: 14px;
+  padding: 0 18px
+}
+
+.riskView select {
+  appearance: auto;
+  color: #132346;
+  min-width: 180px;
+  font-weight: 650
+}
+
+.riskView .picker {
+  margin-bottom: 18px
+}
+
+.riskView .or {
+  color: #50617b;
+  font-size: 13px;
+  margin-inline: 5px
+}
+
+.riskView button {
+  color: #1f50b6
+}
+
+.riskView .riskPrimary {
+  background: #215bed;
+  color: white;
+  border-color: #215bed
+}
+
+.riskView .riskPrimary:hover {
+  background: #194ac5
+}
+
+.riskView .notes,
+.riskView #dataRange,
+.riskView .riskLegend {
+  font-size: 13px;
+  color: #50617b;
+  line-height: 1.55
+}
+
+.riskView .notes {
+  margin-top: 10px
+}
+
+.riskView a,
+.riskView summary {
+  color: #1c50bb;
+  font-weight: 550
+}
+
+.riskView summary {
+  cursor: pointer;
+  font-size: 14px
+}
+
+.riskView details {
+  margin-top: 12px
+}
+
+.riskView details.riskPanel p, .riskView details p {
+  margin: 12px 0 0
+}
+
+.riskView pre {
+  background: #f3f6fc;
+  padding: 10px 14px;
+  overflow: auto
+}
+
+.riskView .stepNo {
+  font: 600 13px var(--mono);
+  color: #215bed;
+  display: block;
+  margin-bottom: 16px
+}
+
+.riskView .playback,
+.riskView .sectionTop {
+  justify-content: space-between;
+  margin-bottom: 14px
+}
+
+.playback h2 {
+  font-size: 23px;
+  margin: 0 0 4px
+}
+
+.playControls label {
+  font-size: 13px;
+  font-weight: 560
+}
+
+.riskView input {
+  font: inherit;
+  color: #142d52;
+  background: #fff;
+  border: 1px solid #ccd9ee;
+  border-radius: 8px;
+  padding: 8px
+}
+
+.riskView .brief {
+  background: #e7f0ff;
+  border-left: 3px solid #366ada;
+  border-radius: 0 12px 12px 0;
+  color: #16376d;
+  padding: 15px 20px;
+  margin-bottom: 18px
+}
+
+.riskView .brief p {
+  margin-top: 6px;
+  font-size: 14px
+}
+
+.riskView .brief button,
+.riskView #riskStatus:not(:empty) {
+  margin-top: 12px
+}
+
+.riskView #answer {
+  color: #133f82;
+  font-weight: 600
+}
+
+.riskView #quality:not(:empty),
+.riskView #riskError:not(:empty) {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff1db;
+  color: #784009;
+  margin: 10px 0 14px
+}
+
+.riskView .leader,
+.riskView .methodology {
+  margin-top: 16px
+}
+
+.riskLegend span:before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  border-top: 3px solid #152b46;
+  vertical-align: middle;
+  margin-right: 6px
+}
+
+.riskLegend span:nth-child(2):before {
+  border-color: #215bed
+}
+
+.riskLegend span:nth-child(3):before {
+  border-color: #a95c1b;
+  border-top-style: dashed
+}
+
+.riskView #riskChart svg {
+  width: 100%;
+  display: block;
+  margin: 6px auto 0
+}
+
+@media(max-width:690px) {
+  .riskView {
+    padding-block: 15px 25px
+  }
+
+  .riskView .picker {
+    padding: 15px
+  }
+
+  .pickLine label,
+  .playControls {
+    width: 100%
+  }
+
+  .riskView .pickLine select,
+  .riskView .pickLine button {
+    min-width: 0;
+    padding: 0 10px;
+    flex: 1 1 auto
+  }
+
+  .riskView .pickLine .or {
+    display: none
+  }
+
+  .riskView .pickLine #import {
+    flex-basis: 100%
+  }
+
+  .riskView .playControls {
+    gap: 6px
+  }
+
+  .playControls label {
+    width: 100%;
+    order: -1;
+    display: flex;
+    align-items: center;
+    gap: 12px
+  }
+
+  .playControls button,
+  .playControls input {
+    flex: 1
+  }
+
+  .riskView .brief {
+    padding: 12px 14px
+  }
+
+  .riskView .sectionTop button {
+    width: 100%
+  }
+
+  .riskView .riskTable {
+    table-layout: fixed
+  }
+
+  .riskView .riskTable th:first-child {
+    width: 39%
+  }
+
+  .riskView .riskTable th {
+    letter-spacing: 0
+  }
+
+  .riskView .riskLegend {
+    font-size: 12px;
+    gap: 8px
+  }
+}
+
+@media(max-width:375px) {
+  .riskView .riskTable {
+    font-size: 12px
+  }
+
+  .riskView .riskStats small {
+    letter-spacing: 0
+  }
+
+  .riskView #spread {
+    font-size: 14px
+  }
+}
+
+.riskView #holdout {
+  margin-top: 16px
+}
+
+.riskView #checkAnswer {
+  margin: 14px 0 0;
+  color: #193c76
+}
+
+.riskView .splitCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px
+}
+
+.riskView .splitCards div {
+  border-radius: 10px;
+  background: #f3f6fc;
+  padding: 14px 18px
+}
+
+.riskView .splitCards div+div {
+  background: #e9f2ff;
+  color: #123f91
+}
+
+.riskView .splitCards p {
+  margin: 5px 0 0
+}
+
+.riskPage header .intro h1 {
+  text-wrap: balance
+}
+
+@media(max-width:680px) {
+  .riskView .splitCards {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .riskPage:lang(zh-CN) header .intro h1 {
+    font-size: clamp(25px, 7.65vw, 36px);
+    letter-spacing: -.03em
+  }
+
+  .riskPage header .intro {
+    padding: 20px 0;
+    gap: 10px
+  }
+
+  .riskPage .intro .local {
+    font-size: 11px;
+    padding: 6px 10px
+  }
+
+  .riskPage .playControls button {
+    font-size: 12px;
+    padding: 9px 6px;
+    flex: auto
+  }
+
+  .riskView .riskStats article small {
+    font-size: 11px;
+    letter-spacing: 0
+  }
+}
+
+.riskView .localTest {
+  margin-top: 16px
+}
+
+.riskView .localTest summary {
+  font-size: 16px;
+  font-weight: 650
+}
+
+.riskView .localTest .pickLine {
+  margin-top: 16px
+}
+
+.riskView #myScore:not(:empty),
+.riskView #myError:not(:empty) {
+  font-size: 14px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #133f82;
+  background: #edf4ff
+}
+
+.riskView #myError:not(:empty) {
+  color: #872414;
+  background: #fff1eb
+}

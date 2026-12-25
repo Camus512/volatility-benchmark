@@ -674,3 +674,15 @@ dialog::backdrop {
     scroll-behavior: auto !important
   }
 }
+
+@media (min-width:901px) and (max-width:1090px) {
+  .navTabs>a, .navTabs>button {padding: 0 6px; font-size: 13px}
+  .navTabs {gap: 2px}
+  .siteNav {gap: 9px}
+}
+@media(max-width:580px) {
+  .navTabs>a, .navTabs>button {font-size: 12px; padding: 0 1px}
+}
+@media(max-width:374px) {
+  .navTabs>a, .navTabs>button {font-size: 10.5px; padding: 0}
+}

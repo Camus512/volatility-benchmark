@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://pubmarks.github.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#071327">
+<title>Stock risk · Volatility Benchmark</title>
+<meta name="description" content="Check one stock's daily volatility, replay a forecast and compare 15 methods on the same historical dates.">
+<link rel="canonical" href="https://camus512.github.io/volatility-benchmark/risk.html">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Two simulated stocks finish at the same price but take different paths. Which swings more?">
+<meta property="og:title" content="Stock risk · Volatility Benchmark">
+<meta property="og:description" content="Check one stock's daily volatility, replay a forecast and compare 15 methods on the same historical dates.">
+<meta property="og:url" content="https://camus512.github.io/volatility-benchmark/risk.html">
+<!--ICON-->
+<meta property="og:image" content="https://camus512.github.io/volatility-benchmark/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style><!--CSS--></style>
+</head>
+<body class="lab riskPage">
+<header>
+<!--NAV-->
+<div class="gridArt" aria-hidden="true"></div>
+<section class="wrap intro"><div><div class="eyebrow" data-zh="个股风险 · 历史回放">Stock risk · Historical replay</div>
+<h1 data-zh="这只股票最近波动大吗？">Is this stock unusually volatile?</h1>
+<p data-zh="查看近期涨跌幅的起伏，估计未来 20 个交易日的日波动率，再用过去的预测误差判断该信几分。">Compare daily swings with the past year. Estimate volatility for the next 20 sessions and see how far past forecasts missed.</p></div>
+<span class="local" data-zh="本机计算 · 文件不上传">Files stay on this device</span></section>
+</header>
+<main class="wrap riskView" id="content" tabindex="-1">
+<section class="riskPanel picker" aria-labelledby="choose">
+<div class="pickLine">
+<label for="ticker" id="choose" data-zh="选择美股">US listing</label>
+<select id="ticker"></select>
+<button class="riskPrimary" id="load" data-zh="查看风险">Check risk</button>
+<span class="or" data-zh="或">or</span>
+<input id="prices" type="file" accept=".csv,text/csv" hidden>
+<button id="import" data-zh="导入自己的 CSV">Import price CSV</button>
+</div>
+<div class="notes"><span data-zh="19 只美股的延迟日线来自">Delayed daily prices for 19 US listings from</span> <a href="https://github.com/Pubmarks/datasets" rel="noreferrer" target="_blank">Pubmarks</a> <span data-zh="· 请核对截止日与复权口径">· Check dates and split adjustments</span></div>
+<details id="format"><summary data-zh="其他股票怎么查？查看 CSV 格式">Another stock? See the CSV format</summary>
+<p data-zh="每次导入一只股票的日线，至少 321 行，最多 20,000 行，文件不超过 6 MiB。包含 date 和 close 两列，若有 adj_close 列则优先使用。每行代表一个交易日，日期不可重复。">Use 321–20,000 daily rows for one stock, up to 6 MiB. Include date and close. If present, adj_close takes priority. Use one unique date per session.</p>
+<pre>date,close
+2024-01-02,102.45
+2024-01-03,101.28</pre>
+</details>
+<div id="riskStatus" role="status"></div><div id="riskError" role="alert"></div>
+</section>
+<section id="empty" class="riskGrid" aria-label="Getting started · 使用指南">
+<article class="riskPanel"><span class="stepNo">01</span><h2 data-zh="最近的波动算大吗？">How unusual is today?</h2><p data-zh="选一只股票，点「查看风险」。如果历史位置是 90%，说明最近的波动比过去约九成的观察日更大。">Pick a stock and choose Check risk. A reading of 90% means recent volatility is higher than on roughly nine out of ten past dates.</p></article>
+<article class="riskPanel"><span class="stepNo">02</span><h2 data-zh="预测值得参考吗？">How accurate were the estimates?</h2><p data-zh="回到 20 个交易日前，先看预测再揭晓结果。你还能下载历次预测，检验自己的模型能否胜过简单估计。">Step back 20 sessions and reveal the outcome after seeing the forecast. Download past predictions to test your own model against a simple baseline.</p></article>
+</section>
+<div id="riskOutput" hidden>
+<section class="playback">
+<div><h2 id="asset"></h2><div id="dataRange"></div></div>
+<div class="playControls">
+<button id="back" data-zh="← 回到 20 个交易日前">← Back 20</button>
+<label><span data-zh="预测日">As of</span> <input type="date" id="asOf"></label>
+<button id="latest" data-zh="回到最新">Latest</button>
+</div></section>
+<div id="quality"></div>
+<div class="riskStats">
+<article><small data-zh="未来 20 天 · 预计日波动率">Next 20 sessions</small><strong id="estimate"></strong><p data-zh="15 种方法的中位数">Median of 15 estimates</p></article>
+<article><small data-zh="过去 20 天 · 实际日波动率">Last 20 sessions</small><strong id="recent"></strong><p data-zh="直接沿用它作为基准">Simple baseline</p></article>
+<article><small data-zh="近期波动的历史位置">Recent percentile</small><strong id="rankValue"></strong><p data-zh="与此前 252 个观察日比较">Prior 252 observations</p></article>
+<article><small data-zh="预测最低值至最高值">Forecast range</small><strong id="spread"></strong><p data-zh="仅表示各方法的分歧">Spread across methods</p></article>
+</div>
+<div class="brief" role="status"><strong id="takeaway"></strong><p data-zh="例如，日波动率为 2% 表示每天涨跌幅的标准差是 2 个百分点。它无法告诉你会涨还是会跌，也不代表亏损上限。">A 2% reading means daily returns have a standard deviation of two percentage points. It gives no direction or maximum loss.</p>
+<button id="reveal" data-zh="揭晓随后 20 日的实际波动">Reveal the next 20 sessions</button><p id="answer" hidden></p></div>
+<div class="riskGrid">
+<section class="riskPanel"><h2 data-zh="组合预测能赢过简单估计吗？">Did the median beat the baseline?</h2><p id="comparison"></p>
+<div class="riskLegend"><span data-zh="实际波动">Actual</span><span data-zh="组合预测">Median</span><span data-zh="基准">Baseline</span></div>
+<div id="riskChart"></div><div id="coverage" class="notes"></div></section>
+<section class="riskPanel"><h2 data-zh="过去波动相似时，后来怎样了？">What happened after similar periods?</h2>
+<p data-zh="比较当时的 20 日波动率，列出最接近本次的五期（若有）。这些日期可能面临不同的市场环境。">Up to five dates with the closest trailing volatility. Other market conditions may have differed.</p>
+<table class="riskTable"><thead><tr><th data-zh="预测日">As of</th><th data-zh="当时">Prior 20</th><th data-zh="随后实际">Next 20</th></tr></thead><tbody id="matches"></tbody></table></section>
+</div>
+<section id="holdout" class="riskPanel">
+<h2 data-zh="前半段选出的最佳方法，后来还管用吗？">Did the early winner hold up?</h2>
+<p id="splitRule"></p>
+<div class="splitCards">
+<div><strong id="earlyName"></strong><p id="earlyError"></p></div>
+<div><strong id="lateName"></strong><p id="lateError"></p></div>
+</div>
+<p id="checkAnswer"></p>
+</section>
+<details class="riskPanel localTest">
+<summary data-zh="测试自己的模型 · 下载特征，再导入预测">Test your model · Download inputs and import forecasts</summary>
+<p data-zh="下载各预测日收盘时已知的 5、20、60 日波动率。每行只含当时的特征。预测时别用下一行的 vol20，它恰好就是本期的实际结果。">Download the trailing 5, 20 and 60 day volatilities as of each close. Use only information known at that close. The next row’s vol20 is the outcome for this row.</p>
+<div class="pickLine">
+<button id="features" data-zh="1　下载特征 CSV">1　Download features</button>
+<button id="addModel" class="riskPrimary" data-zh="2　导入预测 CSV">2　Import forecasts</button>
+<input id="myCSV" type="file" accept=".csv,text/csv" hidden>
+<button id="resetModel" hidden data-zh="移除预测">Remove forecasts</button>
+</div>
+<p data-zh="同一只股票的预测表只需 day,prediction 两列，日期为 YYYY-MM-DD，每个预测日一行。2% 填 2。页面核对日期，无法核实你的训练过程或股票代码。切换日期或股票会清除评分。">Use just day,prediction with one row per forecast date (YYYY-MM-DD). Enter 2 for 2%. The tool checks dates. It cannot verify your training process or ticker. Changing the date or stock clears the score.</p>
+<div id="myScore" role="status"></div><div id="myError" role="alert"></div>
+</details>
+<section class="riskPanel leader"><div class="sectionTop"><h2 data-zh="对这只股票，哪种方法曾经最准？">Which method had the smallest errors?</h2><button id="riskCsv" data-zh="下载逐期预测 CSV ↓">Export forecasts ↓</button></div>
+<p id="context"></p>
+<table class="riskTable"><thead><tr><th data-zh="方法">Method</th><th data-zh="本次预测">Forecast</th><th data-zh="平均绝对误差">Mean abs. error</th></tr></thead><tbody id="methods"></tbody></table>
+<div class="notes"><span data-zh="逐期预测表包含实际值。若想比较更多方法或查看其他误差指标，可以将它导入">This export includes outcomes. To compare more models or other error measures, open it in</span> <a id="labLink" href="lab.html#track=private" data-zh="预测实验室">Forecast Lab</a></div>
+</section>
+</div>
+<details class="riskPanel methodology"><summary data-zh="计算方法、数据限制和原研究的区别">How it works, limitations and the original study</summary>
+<p data-zh="以每日收盘价计算简单收益率，取随后 20 个观测值的总体标准差，不做年化。历史位置取此前 252 个滚动窗口的百分位，同值记一半。行情按原样使用，不补缺失日。拆股、分红、缺失和事后修订都可能影响读数。">The target is the population standard deviation of the next 20 simple close-to-close returns, in daily percent. The percentile uses 252 earlier rolling windows with half credit for ties. No gaps are filled. Splits, dividends, missing dates and later revisions may distort the results.</p>
+<p data-zh="15 种方法包括 5 个历史窗口、3 种指数加权、3 种长短期加权、最近 3 个 20 日窗口的均值和中位数、近邻和岭回归。后两者在每个预测日仅使用当时已有完整结果的样本重新训练。预测范围仅表示分歧，不能当成置信区间。">The 15 methods span five trailing windows, three exponential estimates, three horizon blends, two three-block summaries, nearest neighbours and ridge regression. The last two refit using only completed examples at each origin. The forecast range has no guaranteed coverage.</p>
+<p data-zh="这套方法仅用单只股票的收盘价，与首页 A 股研究的 15 种模型不同。历史回放使用现有行情版本，无法还原当时的数据修订状态。历史排名不保证未来表现。可复制浏览器地址分享公开股票的回放日期。自选数据不会写入网址。仅供研究。">This separate close-only panel differs from the 15 methods in the Chinese equity benchmark. Replay uses the available data vintage. Past rankings do not guarantee future performance. Copy the address to share a public stock replay. Private series stay out of the URL. Research use only.</p>
+</details>
+</main>
+<!--FOOT-->
+<script><!--JS--></script>
+</body></html>

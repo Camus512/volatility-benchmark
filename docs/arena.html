@@ -2193,6 +2193,18 @@ dialog::backdrop {
     scroll-behavior: auto !important
   }
 }
+
+@media (min-width:901px) and (max-width:1090px) {
+  .navTabs>a, .navTabs>button {padding: 0 6px; font-size: 13px}
+  .navTabs {gap: 2px}
+  .siteNav {gap: 9px}
+}
+@media(max-width:580px) {
+  .navTabs>a, .navTabs>button {font-size: 12px; padding: 0 1px}
+}
+@media(max-width:374px) {
+  .navTabs>a, .navTabs>button {font-size: 10.5px; padding: 0}
+}
 /* Forecast Lab and Arena share a compact masthead. */
 .gridArt {
   position: absolute;
@@ -2966,6 +2978,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
 </svg>Volatility Benchmark</a>
   <div class="navTabs">
     <a href="./" data-route="./" data-zh="预测排名">Rankings</a>
+    <a href="risk.html" data-route="risk.html" data-zh="个股风险">Stock risk</a>
     <a href="lab.html" data-route="lab.html" data-zh="自己试算">Forecast Lab</a>
     <a href="arena.html" data-route="arena.html" aria-current="page" data-zh="外汇挑战">FX Arena</a>
     <button type="button" data-guide aria-haspopup="dialog" data-zh="方法说明">Methods</button>
@@ -3014,6 +3027,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
       <div class="footGroup">
         <span data-zh="研究工具">Explore</span>
         <a href="./" data-route="./" data-zh="模型榜单">Benchmark</a>
+        <a href="risk.html" data-route="risk.html" data-zh="个股风险">Stock risk</a>
         <a href="lab.html" data-route="lab.html" data-zh="预测实验室">Forecast Lab</a>
         <a href="arena.html" data-route="arena.html" data-zh="预测赛">Forecast Arena</a>
       </div>
@@ -3044,6 +3058,8 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
     <p data-zh="加入分歧后，把预测误差与去掉分歧特征的同一模型比较。切换到 OLS 后，基准变为包含分歧的普通线性回归。正的降幅表示预测更准。">The first comparison adds a disagreement signal to each model. The second uses ordinary least squares (OLS) with the signal as the reference. Positive gains mean lower error.</p>
     <p data-zh="详细榜单下方的曲面将 656 个预测日按日期排序，每 5 个一组，末组只有 1 个预测日。曲线按对数高度平滑绘制。滑动或用方向键查看当组的平均 MAE，股票池、日期和模型分别等权。2026 年仅含部分日期。">The smoothed surface below the detailed table uses log height and groups up to five forecast dates at a time. The last group has one date. Slide or use the arrow keys to read the mean MAE, weighting pools, dates and models equally. Only part of 2026 is covered.</p>
     <a href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md" data-zh="研究设计与局限 ↗">Study design and limits ↗</a>
+    <h3 data-zh="个股风险如何回放？">How do I replay a stock forecast?</h3>
+    <p data-zh="查一只股票或导入日收盘价，回到 20 个交易日前，查看当时的估计后再揭晓结果。个股工具单独计算，与首页榜单使用不同方法。">Choose a stock or import daily closes. Go back 20 sessions, inspect the forecast, then reveal the outcome. This tool uses a separate set of methods from the benchmark.</p>
     <h3 data-zh="实验室能测试什么？">What can I test in the lab?</h3>
     <p data-zh="先在模拟数据上调节权重，再导入自己的 CSV 比较模型。自有数据和原研究分开计分。文件只在浏览器中读取。">Try a weighted forecast on synthetic data or bring a CSV. Your own data is scored separately from the research benchmark. Files stay in your browser.</p>
     <a href="https://github.com/Camus512/volatility-benchmark/blob/main/LAB.md" data-zh="示例与数据格式 ↗">Examples and file formats ↗</a>

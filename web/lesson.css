@@ -695,7 +695,18 @@
   }
 
   .heroActions {
-    display: none
+    margin-top: 13px
+  }
+
+  .heroActions :is(a, button) {
+    height: 39px;
+    font-size: 12px;
+    padding: 0 11px;
+    gap: 5px
+  }
+
+  .heroActions svg {
+    width: 15px
   }
 
   .tryDemo {
