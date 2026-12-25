@@ -1,0 +1,77 @@
+import unittest
+from html.parser import HTMLParser
+
+ROUTES = ["./", "lab.html", "arena.html"]
+
+
+class Collector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids, self.h1s, self.active, self.tags = [], 0, 0, []
+        self.nav_links, self.in_nav = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.append((tag, a))
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "h1":
+            self.h1s += 1
+        if tag == "nav":
+            self.in_nav += 1
+        if tag == "a" and a.get("aria-current") == "page":
+            self.active += 1
+        if tag == "a" and self.in_nav and "data-route" in a:
+            self.nav_links.append((a.get("href"), a["data-route"]))
+
+    def handle_endtag(self, tag):
+        if tag == "nav":
+            self.in_nav -= 1
+
+
+class SiteTest(unittest.TestCase):
+    def pages(self):
+        from web.build import build, build_arena, build_lab
+
+        return {
+            "index.html": build(),
+            "lab.html": build_lab(),
+            "arena.html": build_arena(),
+        }
+
+    def test_site(self):
+        for name, html in self.pages().items():
+            with self.subTest(page=name):
+                p = Collector()
+                p.feed(html)
+                self.assertEqual(len(p.ids), len(set(p.ids)), "dup ids")
+                self.assertEqual(p.active, 1, "aria-current")
+                self.assertEqual(p.h1s, 1, "h1 count")
+                self.assertTrue(p.nav_links, "nav data-route links")
+                self.assertTrue(
+                    any(t == "dialog" and a.get("id") == "manual" for t, a in p.tags)
+                )
+                self.assertIn("language", p.ids)
+                self.assertIn("<footer", html)
+                routes = {r for _, r in p.nav_links}
+                self.assertEqual(routes, set(ROUTES))
+                self.assertTrue(all(r == path for path, r in p.nav_links))
+                self.assertIn("data:font/woff2;base64,", html)
+                self.assertNotIn("<!--NAV-->", html)
+
+    def test_illustration(self):
+        from web.build import surface
+
+        mesh = surface()
+        self.assertEqual(len(mesh), 132)
+        self.assertTrue(all(len(v) == 15 and min(v) > 0 for _, _, v in mesh))
+        self.assertEqual(mesh[-1][0], mesh[-1][1])
+        self.assertTrue(all(mesh[i - 1][1] < mesh[i][0] for i in range(1, len(mesh))))
+        # The large September error peak is a property of this frozen study.
+        top = max(mesh, key=lambda item: sum(item[2]))
+        self.assertEqual(top[:2], ["2024-09-12", "2024-09-20"])
+        self.assertAlmostEqual(sum(top[2]) / 15, 277.53, places=2)
+
+
+if __name__ == "__main__":
+    unittest.main()

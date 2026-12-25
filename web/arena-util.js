@@ -55,6 +55,7 @@ function spark(xs, threshold) {
     `<polygon points="${area}" fill="#235be8" fill-opacity="0.10"/>` +
     `<polyline points="${pts}" fill="none" stroke="#235be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
     `<line x1="${P.l}" x2="${W - P.r}" y1="${ty}" y2="${ty}" stroke="#ff8a1f" stroke-width="1.5" stroke-dasharray="4 3"/>` +
+    `<line class="guide" x1="${lx}" x2="${lx}" y1="6" y2="79" stroke="#7496df" stroke-width="1" stroke-dasharray="2 3"/>` +
     `<circle cx="${lx.toFixed(2)}" cy="${ly.toFixed(2)}" r="3.2" fill="#235be8" stroke="#ffffff" stroke-width="1.5"/>` +
     `</svg>`;
 }

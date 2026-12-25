@@ -1,7 +1,7 @@
 :root {
   --ink: #121e33;
-  --green: #b8fa84;
-  --blue: #2256cf;
+
+
   --muted: #50617b;
   --edge: #dce3ed;
   --paper: #f5f7fa;
@@ -81,52 +81,12 @@ header {
   color: #fff
 }
 
-nav,
-.intro,
-.links,
-#brand,
-.line,
-.actions,
-.local,
-footer {
-  display: flex;
-  gap: 16px;
-  align-items: center
+.intro,.line,.actions,.local {
+  display:flex;
+  gap:16px;
+  align-items:center
 }
-
-nav,
-.intro,
-.line,
-footer {
-  justify-content: space-between
-}
-
-nav {
-  height: 68px;
-  border-bottom: 1px solid #344258
-}
-
-#brand {
-  font-weight: 660;
-  font-size: 18px;
-  letter-spacing: -.45px;
-  gap: 9px
-}
-
-.links {
-  font-size: 14px;
-  gap: 24px;
-  color: #dce6f6
-}
-
-#language {
-  background: transparent;
-  border: 1px solid #566784;
-  color: white;
-  min-width: 55px;
-  padding: 4px 8px
-}
-
+.intro,.line {justify-content:space-between}
 .intro {
   padding: 31px 0 35px
 }
@@ -307,15 +267,13 @@ output {
 }
 
 .small,
-#fileHelp,
-footer {
+#fileHelp {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.58
 }
 
-.anchor,
-footer a {
+.anchor {
   color: var(--blue)
 }
 
@@ -557,16 +515,7 @@ select {
   color: #d4e0f1
 }
 
-footer {
-  margin-top: 32px;
-  padding: 18px 0 26px;
-  border-top: 1px solid var(--edge);
-  flex-wrap: wrap
-}
 
-footer span {
-  margin-right: auto
-}
 
 html[lang=zh-CN] h1,
 html[lang=zh-CN] h2 {
@@ -664,34 +613,11 @@ html[lang=zh-CN] h2 {
     width: 93%
   }
 
-  nav {
-    gap: 5px;
-    height: 56px
-  }
 
-  .links {
-    gap: 10px;
-    font-size: 12px
-  }
 
-  #study {
-    display: none
-  }
 
-  #brand {
-    font-size: 15px;
-    gap: 6px
-  }
 
-  #brand svg {
-    width: 23px
-  }
 
-  #language {
-    min-width: 37px;
-    padding: 4px 6px;
-    font-size: 12px
-  }
 
   .local {
     font-size: 11px
@@ -784,23 +710,11 @@ html[lang=zh-CN] h2 {
     font-size: 18px
   }
 
-  footer {
-    gap: 9px
-  }
 
-  footer span {
-    width: 100%
-  }
 }
 
 @media(max-width:365px) {
-  #brand {
-    font-size: 14px
-  }
 
-  .links a {
-    display: none
-  }
 
   .scoreline {
     font-size: 11px;
@@ -852,5 +766,3 @@ button.scoreline.active {
     font-variant-numeric: tabular-nums
   }
 }
-
-@media(max-width:550px){.links a[href*="github.com"]{display:none}.links #arena{display:inline}}

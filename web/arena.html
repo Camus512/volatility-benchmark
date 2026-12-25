@@ -2,22 +2,32 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com https://data-api.ecb.europa.eu; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://api.github.com https://data-api.ecb.europa.eu; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Forecast Arena · Volatility Benchmark</title>
 <meta name="description" content="Call three FX volatility events. Compare your probabilities with a public crowd forecast, practice on historical data and check the results against ECB reference rates.">
-<meta name="theme-color" content="#121e33"><link rel="icon" href="data:,">
-<style><!--CSS--></style></head><body>
-<header><nav class="wrap">
-<a id="brand" href="./"><svg viewBox="0 0 38 31" width="32" height="29" aria-hidden="true"><path d="M2 6l11 21L26 3M14 6l11 21L36 6" fill="none" stroke="#b8fa84" stroke-width="4"/></svg>Volatility Benchmark</a>
-<div class="links"><a id="gotoStudy" href="./" data-zh="原研究">Study</a><a id="gotoLab" href="lab.html" data-zh="实验室">Lab</a><button id="language">中文</button></div></nav>
-<section class="intro wrap"><div><div class="eyebrow" data-zh="外汇波动率　/　首季公开测试　/　免费参加">FX VOLATILITY　 /　 SEASON 01　 /　 FREE BETA</div>
-<h1 data-zh="波动率预测赛">Forecast Arena</h1>
-<p data-zh="未来 20 个观测日，哪组汇率的波动会超过门槛？给出你的概率，和大家比一比。">Which currencies will cross their volatility thresholds? Forecast the odds and compare with the crowd.</p></div>
+<meta name="theme-color" content="#071327"><link rel="canonical" href="https://camus512.github.io/volatility-benchmark/arena.html">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Volatility Benchmark · Volatility forecast errors across 15 models">
+<meta property="og:title" content="Forecast Arena · Volatility Benchmark">
+<meta property="og:description" content="Call three FX volatility events. Compare your probabilities with a public crowd forecast, practice on historical data and check the results against ECB reference rates.">
+<meta property="og:url" content="https://camus512.github.io/volatility-benchmark/arena.html">
+<!--ICON-->
+<meta property="og:image" content="https://camus512.github.io/volatility-benchmark/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style><!--CSS--></style></head><body class="arena">
+<header><!--NAV-->
+<div class="gridArt" aria-hidden="true"></div>
+<section class="intro wrap"><div><div class="eyebrow" data-zh="外汇波动率 · 首季公开测试">FX volatility · Season 01 beta</div>
+<h1 data-zh="外汇预测赛">Forecast Arena</h1>
+<p data-zh="预测未来 20 个观测日内汇率波动超过门槛的概率。免费参加，无需资金。">Estimate the chance that 20-day volatility exceeds each threshold. Free to play, with no money at stake.</p></div>
 <div class="clock" id="clock"></div></section></header>
-<main class="wrap">
+<main class="wrap" id="content" tabindex="-1">
 <div class="line" id="controls"><div id="switch"><button id="live" data-zh="公开赛">Public rounds</button><button id="practice" data-zh="历史练习">Historical replay</button></div><div id="schedule"></div></div>
 <p class="line" id="info"></p>
+<h2 class="visuallyHidden" data-zh="三组汇率波动预测">Three currency volatility forecasts</h2>
 <section class="markets" id="markets"></section>
 <section id="action"></section>
 <div id="detailsArena">
@@ -29,11 +39,10 @@
 <p data-zh="以 GitHub 创建时间为准，每个账号每轮取第一条合规记录。修改标题不改变原始预测。关闭的记录仍可计入，转移的记录不计入。删除、隐藏、数据修订及接口延迟都可能影响暂定成绩。公众平均为有效概率的算术平均，未加权。">Each GitHub account's first valid issue per round counts by creation time. The original title determines the forecast. Closed issues are included and transferred issues excluded. Deletions, moderation, revisions or API delays can affect provisional results. Each valid entry gets equal weight in the crowd average.</p>
 <p data-zh="采用 Brier 评分，每题误差为（预测概率 − 实际结果）的平方，发生记 1，未发生记 0。已结束的题目未答按 50% 计，排名按平均误差从低到高排列。比如报 80%，事件发生得 0.04，未发生得 0.64。">Brier loss equals (probability − outcome)². Yes is 1 and No is 0. A forecast of 80% scores 0.04 if Yes and 0.64 if No. Lower mean loss is better. Missing resolved forecasts receive 50%, a loss of 0.25 each.</p>
 <p data-zh="本页仅用于概率练习，无资金、交易、奖金或代币。历史图为本项目根据欧洲央行参考汇率计算的波动率。图中窗口相互重叠，历史频率不能当作未来概率。">Free forecasting exercise with no money, trading, prizes or tokens. The charts are our calculations from European Central Bank reference rates. Historical windows overlap. Historical frequencies do not imply future probabilities.</p>
-<a href="https://github.com/Camus512/volatility-benchmark/blob/main/ARENA.md" data-zh="完整规则与复算方法 ↗">Full rules and verification ↗</a></details>
-<footer><span>Volatility Benchmark　 /　 FX1</span>
-<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" data-zh="来源 · 欧洲央行 ↗">Source · European Central Bank ↗</a><a href="https://github.com/Camus512/volatility-benchmark" >GitHub ↗</a></footer>
+<a href="https://github.com/Camus512/volatility-benchmark/blob/main/ARENA.md" data-zh="完整规则与复算方法 ↗">Full rules and verification ↗</a> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" data-zh="数据来源 · 欧洲央行 ↗">Source · European Central Bank ↗</a></details>
 </main>
-<dialog id="review"><h2 data-zh="核对公开预测">Check your public forecast</h2><p id="confirmCopy"></p><code id="titlePreview"></code>
+<!--FOOT-->
+<dialog id="review" aria-labelledby="reviewTitle"><h2 id="reviewTitle" data-zh="核对公开预测">Check your public forecast</h2><p id="confirmCopy"></p><code id="titlePreview"></code>
 <p data-zh="点击后会打开 GitHub 草稿。只有你在 GitHub 确认创建 Issue 才会公开，账号、概率和时间会对所有人可见。每轮仅第一条有效，后续修改不计。">The link opens a GitHub draft. You must submit it on GitHub to enter. Your account, probabilities and timestamp will be public. Only your first valid entry counts. Later edits do not change it.</p>
 <div class="actions"><button id="cancel" data-zh="返回">Back</button><a id="confirm" target="_blank" rel="noopener noreferrer" data-zh="打开 GitHub 草稿 ↗">Open GitHub draft ↗</a></div></dialog>
 <noscript>Enable JavaScript to load the competition.</noscript>

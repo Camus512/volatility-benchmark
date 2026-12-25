@@ -16,7 +16,7 @@
 
 ## Does model disagreement help?
 
-[![Adding disagreement reduced mean absolute error in 14 of 15 models. XGBoost gained 0.71 percent. RBF-Ridge lost 0.25 percent. Open the interactive chart.](docs/preview.png)](https://camus512.github.io/volatility-benchmark/)
+[![Volatility Benchmark. Explore historical forecast errors across 15 models, 656 forecast dates and three equity universes.](docs/preview.png)](https://camus512.github.io/volatility-benchmark/)
 
 Five LightGBM models give the same stock different scores. Can the **spread of those scores** help predict how volatile the stock will be over the next 20 trading days?
 
@@ -78,6 +78,12 @@ For one universe, `gain_ci95` uses 2,000 paired circular block resamples over so
 - [Verify the bootstrap or retrain](METHOD.md#reproduction) with the optional scientific stack. Full training requires locally obtained price data and model scores.
 - [Contribute](CONTRIBUTING.md) a test or propose a controlled extension. Report how results change across dates and pools.
 
-Open `docs/index.html` offline to explore the results in English or Chinese. Run `python3 web/build.py --check` to verify the demo against the tables.
+Open `docs/index.html` offline to explore the results in English or Chinese. Choose a comparison, universe, year and metric. **Save chart** exports a standalone SVG with those selections. **Export CSV** gives the unrounded table. The interactive surface groups consecutive forecast dates in fives, with a final single date. Its log height is smoothed for display. The readout averages full-model MAE equally across dates, pools and models within the selected group. Filters apply to the table and its exports, while the surface shows the full study.
+
+In Forecast Lab, the short, baseline and long presets use 5/20/60-day weights of 60/30/10, 0/100/0 and 10/30/60 percent. In Arena, drag over a chart or use the arrow keys to inspect pre-event volatility. This does not change your probabilities.
+
+Run `python3 web/build.py --check` to verify the demo against the tables.
 
 Code is released under the [MIT License](LICENSE). Published tables contain aggregate research results. Underlying market data, per-stock scores and model weights are excluded. Upstream providers retain their own terms.
+
+The pages embed the Latin variable edition of [Inter](https://github.com/rsms/inter) from `@fontsource-variable/inter` 5.2.5, under the [SIL Open Font License](web/fonts/OFL.txt). The font and its license travel with each offline HTML file.

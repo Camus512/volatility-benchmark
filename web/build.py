@@ -1,10 +1,12 @@
 """Pack the static explorer from aggregate CSVs. No network or JS build stack."""
 
 import argparse
+import base64
 import csv
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_FIELDS = {"pool", "year", "model", "metric"}
@@ -18,18 +20,102 @@ def rows(filename, fields):
         ]
 
 
-def build():
-    results = dict(
-        summary=rows("summary.csv", "pool year model days mae rmse mae_noD rmse_noD"),
-        tests=rows("intervals.csv", "model metric block gain low high p_holm"),
-        windows=rows("windows.csv", "pool year test_rows"),
+def shared(html, route):
+    """Assemble one self-contained page, including the typeface and its license."""
+    web = ROOT / "web"
+
+    def read(name):
+        return (web / name).read_text(encoding="utf-8").strip()
+
+    nav = read("nav.html")
+    current = f'href="{route}" data-route="{route}"'
+    brand, links = nav.split('<div class="navTabs">')
+    nav = (
+        brand
+        + '<div class="navTabs">'
+        + links.replace(current, current + ' aria-current="page"', 1)
     )
-    if list(map(len, results.values())) != [240, 58, 9]:
+    mark = read("mark.svg")
+    font = base64.b64encode((web / "fonts/inter-latin.woff2").read_bytes()).decode(
+        "ascii"
+    )
+    css = read("ui.css").replace("INTER_LATIN", font)
+    if route != "./":
+        css += "\n" + read("product.css")
+    return (
+        html.replace("<!--NAV-->", nav)
+        .replace("<!--FOOT-->", read("footer.html"))
+        .replace("<!--MARK-->", mark)
+        .replace(
+            "<!--ICON-->",
+            '<link rel="icon" href="data:image/svg+xml,' + quote(mark) + '">',
+        )
+        .replace(
+            "</style>", "\n/* " + read("fonts/OFL.txt") + " */\n" + css + "\n</style>"
+        )
+        .replace("</body>", "<script>\n" + read("ui.js") + "\n</script>\n</body>")
+    )
+
+
+def surface():
+    """Five-date bins, equal weight per pool and date. Display only, in daily bp."""
+    series = {}
+    with (ROOT / "data/daily.csv").open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            models = series.setdefault(row["day"], {})
+            pools = models.setdefault(row["model"], {})
+            if row["pool"] in pools:
+                raise ValueError("Duplicate daily result")
+            pools[row["pool"]] = float(row["full"])
+    dates = sorted(series)
+    names = sorted(series[dates[0]]) if dates else []
+    if (
+        len(names) != 15
+        or len(dates) != 656
+        or any(
+            sorted(models) != names
+            or any(
+                set(pools) != {"csi300", "csi500", "csi1000"}
+                for pools in models.values()
+            )
+            for models in series.values()
+        )
+    ):
+        raise ValueError("Incomplete error surface")
+    bins = []
+    for i in range(0, len(dates), 5):
+        days = dates[i : i + 5]
+        values = [
+            round(
+                sum(sum(series[day][m].values()) for day in days) / (3 * len(days)), 6
+            )
+            for m in names
+        ]
+        bins.append([days[0], days[-1], values])
+    return bins
+
+
+def build():
+    results = {
+        "surface": surface(),
+        "summary": rows(
+            "summary.csv", "pool year model days mae rmse mae_noD rmse_noD"
+        ),
+        "tests": rows("intervals.csv", "model metric block gain low high p_holm"),
+        "windows": rows("windows.csv", "pool year test_rows"),
+    }
+    if list(map(len, results.values())) != [132, 240, 58, 9]:
         raise ValueError("Unexpected number of rows")
     html = (ROOT / "web/template.html").read_text(encoding="utf-8")
     for key, value in [
         ("CSS", (ROOT / "web/style.css").read_text(encoding="utf-8")),
-        ("JS", (ROOT / "web/app.js").read_text(encoding="utf-8")),
+        (
+            "JS",
+            "\n".join(
+                (ROOT / "web" / n).read_text(encoding="utf-8")
+                for n in ["app.js", "surface.js", "export.js"]
+            ),
+        ),
         (
             "DATA",
             json.dumps(results, separators=(",", ":"), allow_nan=False).replace(
@@ -40,7 +126,7 @@ def build():
         token = "<!--" + key + "-->"
         assert html.count(token) == 1
         html = html.replace(token, value)
-    return html
+    return shared(html, "./")
 
 
 def checked_recipes(recipes):
@@ -84,7 +170,7 @@ def lab_data():
             if r["model"] == "OLS"
         ]
     models = [
-        dict(name=r["model"], mae=r["mae"], rmse=r["rmse"], noD=r["mae_noD"])
+        {"name": r["model"], "mae": r["mae"], "rmse": r["rmse"], "noD": r["mae_noD"]}
         for r in rows("summary.csv", "pool year model mae rmse mae_noD")
         if r["pool"] == "all" and r["year"] == "all"
     ]
@@ -94,7 +180,7 @@ def lab_data():
     recipes = checked_recipes(
         json.loads((ROOT / "examples/recipes.json").read_text(encoding="utf-8"))
     )
-    return dict(dates=dates, models=models, example=example, recipes=recipes)
+    return {"dates": dates, "models": models, "example": example, "recipes": recipes}
 
 
 def build_lab():
@@ -112,7 +198,7 @@ def build_lab():
         marker = "<!--" + key + "-->"
         assert html.count(marker) == 1
         html = html.replace(marker, value)
-    return html
+    return shared(html, "lab.html")
 
 
 def build_arena():
@@ -131,8 +217,11 @@ def build_arena():
             "<!--" + marker + "-->",
             "\n".join((web / name).read_text(encoding="utf-8") for name in names),
         )
-    return html.replace(
-        "<!--DATA-->", json.dumps(payload, allow_nan=False).replace("<", r"\u003c")
+    return shared(
+        html.replace(
+            "<!--DATA-->", json.dumps(payload, allow_nan=False).replace("<", r"\u003c")
+        ),
+        "arena.html",
     )
 
 

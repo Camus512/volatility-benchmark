@@ -85,7 +85,7 @@ function market(i, participants, result) {
   const yes = result?.outcomes[i];
   const score = result && replay ? brier(ps[i] / 100, yes) : null;
   const text = replay ? tr("Your forecast", "你的预测") : tr("Crowd average", "群体平均");
-  const last = xs.at(-1).toFixed(2);
+
   const share = replay ? ps[i] + "%" : fmt(crowd);
   const action = result ?
     `<div class="delta"><b>${yes?tr("YES","是"):tr("NO","否")} · ${result.values[i].toFixed(4)} bp</b>
@@ -95,12 +95,65 @@ function market(i, participants, result) {
     <input type="range" id="p${i}" min="0" max="100" value="${ps[i]}" aria-label="${c} · ${tr("Your probability","你的概率")}">
     <div class="ends"><span>0% · ${tr("No","否")}</span><span>100% · ${tr("Yes","是")}</span></div></div>` :
     `<p class="delta">${theme()==="next"?tr("Opens ","开放时间 ")+deadline(round(r).open):tr("Entries closed · pending ECB observations","已截止，等待完整的欧洲央行数据")}</p>`;
-  return `<article class="market"><div class="pair">EUR / ${c}<span class="badge">&gt; ${threshold} bp</span></div>
-    <h3>${tr("Will 20-day volatility exceed "+threshold+" daily bp?","未来 20 个观测日的日波动率会超过 "+threshold+" 个基点吗？")}</h3>
-    ${spark(xs,threshold)}
-    <div class="legend">${tr("Last historical reading","图末波动率")} ${last} bp · ${tr("Dashed line = threshold","虚线为门槛")}</div>
+  return `<article class="market" data-code="${c}"><div class="pair">EUR / ${c}<span class="badge">&gt; ${threshold} bp</span></div>
+    <h3>${tr("Will 20-day volatility exceed "+threshold+" daily bp?","20 日波动率会超过 "+threshold+" 个基点吗？")}</h3>
+    <div class="historyPlot" id="plot${i}" tabindex="0" role="slider"
+      aria-label="EUR / ${c} · ${tr("Historical volatility","历史波动率")}"
+      aria-valuemin="0" aria-valuemax="${xs.length-1}" aria-orientation="horizontal">
+      ${spark(xs,threshold)}
+    </div>
+    <div class="legend"><span id="reading${i}"></span><span>${tr("Threshold","门槛")}</span></div>
     <div class="stats"><div><small>${tr("Past frequency","历史超过比例")}</small><b>${fmt(pct)}</b></div>
     <div><small>${text}</small><b id="s${i}">${share}</b></div></div>${action}</article>`;
+}
+
+// Read the polyline itself so the pointer, keyboard and label use the same scale.
+function inspectHistory(i) {
+  const plot = $("plot" + i);
+  const line = plot.querySelector(".guide"), dot = plot.querySelector("circle");
+  const chart = plot.querySelector("polyline"), points = chart.points;
+  const xs = historySlice(cc[i]), end = xs.length - 1;
+  let current = -1;
+  function update(index) {
+    const n = Math.max(0, Math.min(end, index));
+    if (current === n) return;
+    current = n;
+    const {x, y} = points.getItem(n);
+    const value = historyData.dates[n] + " · " + xs[n].toFixed(2) + " bp";
+    line.setAttribute("x1", x);
+    line.setAttribute("x2", x);
+    dot.setAttribute("cx", x);
+    dot.setAttribute("cy", y);
+    $("reading" + i).textContent = value;
+    plot.setAttribute("aria-valuenow", n);
+    plot.setAttribute("aria-valuetext", value);
+  }
+  function locate(e) {
+    const bounds = chart.getBoundingClientRect();
+    if (bounds.width) update(Math.round(end * (e.clientX - bounds.left) / bounds.width));
+  }
+  plot.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    plot.setPointerCapture(e.pointerId);
+    locate(e);
+  };
+  plot.onpointermove = e => {
+    if (plot.hasPointerCapture(e.pointerId) ||
+        (e.pointerType === "mouse" && !plot.matches(":focus-visible"))) locate(e);
+  };
+  plot.onpointerleave = e => {
+    if (e.pointerType === "mouse" && document.activeElement !== plot) update(end);
+  };
+  plot.onkeydown = e => {
+    const positions = {
+      ArrowLeft: current-1, ArrowDown: current-1, ArrowRight: current+1,
+      ArrowUp: current+1, Home: 0, End: end, PageUp: current+5, PageDown: current-5
+    };
+    if (!Object.hasOwn(positions, e.key)) return;
+    e.preventDefault();
+    update(positions[e.key]);
+  };
+  update(end);
 }
 
 function practiceOutcome() {
@@ -170,9 +223,6 @@ function render() {
   document.documentElement.lang = zh ? "zh-CN" : "en";
   for (const [node, en] of locales) node.textContent = tr(en, node.dataset.zh);
   $("language").textContent = zh ? "EN" : "中文";
-  const base = location.protocol === "file:" ? "https://camus512.github.io/volatility-benchmark/" : "./";
-  for (const id of ["brand", "gotoStudy", "gotoLab"]) $(id).href = base + (id === "gotoLab" ? "lab.html" :
-    "") + (zh ? "#lang=zh" : "");
   $("live").setAttribute("aria-pressed", String(!replay));
   $("practice").setAttribute("aria-pressed", String(replay));
   const link = "#lang=" + (zh ? "zh" : "en") + (replay ? "&mode=practice" : "&r=" + r);
@@ -201,12 +251,21 @@ function render() {
   const result = replay ? (revealed ? practiceOutcome() : null) : settled.get(r);
   $("markets").innerHTML = cc.map((c, i) => market(i, people, result)).join("");
   for (let i = 0; i < 3; i++) {
+    inspectHistory(i);
     const slider = $("p" + i);
-    if (slider) slider.oninput = () => {
-      ps[i] = Number(slider.value);
-      $("o" + i).textContent = ps[i] + "%";
-      if (replay) $("s" + i).textContent = ps[i] + "%";
+    if (!slider) continue;
+    const paint = () => {
+      const label = ps[i] + "%";
+      slider.style.setProperty("--fill", label);
+      slider.setAttribute("aria-valuetext", label);
+      $("o" + i).textContent = label;
+      if (replay) $("s" + i).textContent = label;
     };
+    slider.oninput = () => {
+      ps[i] = Number(slider.value);
+      paint();
+    };
+    paint();
   }
   let heading, desc, label, handler;
   if (replay) {

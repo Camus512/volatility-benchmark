@@ -64,13 +64,10 @@ function move(i) {
 }
 
 function updateHeader() {
-  el("arena").href=(location.protocol==="file:"?"https://camus512.github.io/volatility-benchmark/":"")+"arena.html"+(zh()?"#lang=zh":"");
   document.documentElement.lang = zh() ? "zh-CN" : "en";
   for (const [node, en] of labels) node.textContent = t(en, node.dataset.zh);
   txt("language", t("中文", "EN"));
   const home = "https://camus512.github.io/volatility-benchmark/";
-  for (const id of ["study", "brand"]) el(id).href = (location.protocol === "file:" ? home : "./") + (zh() ?
-    "#lang=zh" : "");
   for (const b of document.querySelectorAll("[data-track]")) b.setAttribute("aria-pressed", String(track === b
     .dataset.track));
   for (const mode of tabs) el(mode).hidden = track !== mode;
@@ -91,9 +88,15 @@ function updateHeader() {
   } catch {}
   sliders.forEach((node, i) => {
     node.value = weights[i];
+    node.style.setProperty("--fill",weights[i]+"%");
+    node.setAttribute("aria-valuetext",weights[i]+"%");
     node.nextElementSibling.textContent = weights[i] + "%";
     document.querySelectorAll(".bar i")[i].style.width = weights[i] + "%";
   });
+  el("presets").hidden = !isMix();
+  for (const preset of document.querySelectorAll("[data-blend]")) {
+    preset.setAttribute("aria-pressed", String(weights.join("-")===preset.dataset.blend));
+  }
   el("share").disabled = !isMix();
   el("recipe").disabled = !isMix();
   el("quick").hidden = !isMix() || !latest;
@@ -313,6 +316,11 @@ el("researchDemo").onclick = () => {
 };
 el("clear").onclick = () => {
   discard();
+  compute();
+};
+el("presets").onclick = e => {
+  if (!isMix() || !e.target.dataset.blend) return;
+  weights = e.target.dataset.blend.split("-").map(Number);
   compute();
 };
 el("reset").onclick = () => {

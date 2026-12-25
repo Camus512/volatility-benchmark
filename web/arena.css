@@ -216,7 +216,7 @@
 
 .clock strong {
   display: block;
-  color: #b8fa84;
+  color: var(--cyan);
   font-size: 24px;
   letter-spacing: -.2px;
   margin: 4px 0;
@@ -345,7 +345,7 @@
 #confirm {
   display: inline-block;
   padding: 11px 16px;
-  background: #bdff87;
+  background: #76e4ff;
   color: #162439;
   border-radius: 9px;
   white-space: nowrap;
@@ -443,7 +443,7 @@ footer a,
   margin: 10px 0
 }
 
-dialog {
+#review {
   max-width: min(460px, 93vw);
   border: none;
   border-radius: 16px;
@@ -456,11 +456,11 @@ dialog::backdrop {
   background: #0a193cb3
 }
 
-dialog h2 {
+#review h2 {
   font-size: 23px
 }
 
-dialog p {
+#review p {
   margin: 12px 0
 }
 
@@ -590,9 +590,6 @@ dialog p {
     font-size: 13px
   }
 
-  .links a#gotoStudy {
-    display: none
-  }
 
   .intro {
     padding: 18px 0

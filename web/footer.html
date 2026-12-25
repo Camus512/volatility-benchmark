@@ -1,0 +1,48 @@
+<footer class="siteFoot">
+  <div class="wrap">
+    <div class="footTop">
+      <div class="footIntro">
+        <a class="siteLogo" href="./" data-route="./"><!--MARK-->Volatility Benchmark</a>
+        <p data-zh="一个开放的波动率研究项目。比较预测误差，复现实验，用数据检验想法。">Open research on volatility forecasting. Compare errors, reproduce results and test your own ideas.</p>
+      </div>
+      <div class="footGroup">
+        <span data-zh="研究工具">Explore</span>
+        <a href="./" data-route="./" data-zh="模型榜单">Benchmark</a>
+        <a href="lab.html" data-route="lab.html" data-zh="预测实验室">Forecast Lab</a>
+        <a href="arena.html" data-route="arena.html" data-zh="预测赛">Forecast Arena</a>
+      </div>
+      <div class="footGroup">
+        <span data-zh="文档">Documentation</span>
+        <a href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md" data-zh="方法与局限">Study design</a>
+        <a href="https://github.com/Camus512/volatility-benchmark/blob/main/LAB.md" data-zh="文件格式与评分">Formats &amp; scoring</a>
+        <a href="https://github.com/Camus512/volatility-benchmark/blob/main/ARENA.md" data-zh="赛制与验证">Arena rules</a>
+      </div>
+      <div class="footGroup">
+        <span data-zh="开源项目">Project</span>
+        <a href="https://github.com/Camus512/volatility-benchmark" data-zh="GitHub 仓库 ↗">GitHub ↗</a>
+        <a href="https://github.com/Camus512/volatility-benchmark/blob/main/CONTRIBUTING.md" data-zh="贡献模型">Contribute</a>
+        <a href="https://github.com/Camus512/volatility-benchmark/releases" data-zh="版本记录">Releases</a>
+      </div>
+    </div>
+    <div class="footEnd">
+      <span data-zh="项目代码采用 MIT 许可 · 仅供研究与学习">MIT-licensed code · For research and education</span>
+      <button class="backTop" data-zh="返回顶部 ↑">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+<dialog id="manual" aria-labelledby="guideTitle">
+  <div class="manualBody">
+    <div class="guideHead"><h2 id="guideTitle" data-zh="如何读懂预测结果">Understanding the scores</h2><button class="exit" aria-label="Close · 关闭" autofocus>×</button></div>
+    <h3 data-zh="模型榜单衡量什么？">What does the benchmark measure?</h3>
+    <p data-zh="预测未来 20 个交易日日收益率的标准差，不年化。1 个基点（bp）等于 0.01 个百分点。MAE 是平均绝对误差，RMSE 对大误差更敏感，两者都是越低越好。">Models forecast the standard deviation of the next 20 daily returns, without annualizing. One basis point (bp) is 0.01 percentage points. MAE averages absolute errors. RMSE gives larger errors more weight. Lower is better for both.</p>
+    <p data-zh="加入分歧后，把预测误差与去掉分歧特征的同一模型比较。切换到 OLS 后，基准变为包含分歧的普通线性回归。正的降幅表示预测更准。">The first comparison adds a disagreement signal to each model. The second uses ordinary least squares (OLS) with the signal as the reference. Positive gains mean lower error.</p>
+    <p data-zh="首页曲面将 656 个预测日按日期排序，每 5 个一组，末组只有 1 个预测日。曲线按对数高度平滑绘制。滑动或用方向键查看当组的平均 MAE，股票池、日期和模型分别等权。2026 年仅含部分日期。">The smoothed surface uses log height and groups up to five forecast dates at a time. The last group has one date. Slide or use the arrow keys to read the mean MAE, weighting pools, dates and models equally. Only part of 2026 is covered.</p>
+    <a href="https://github.com/Camus512/volatility-benchmark/blob/main/METHOD.md" data-zh="研究设计与局限 ↗">Study design and limits ↗</a>
+    <h3 data-zh="实验室能测试什么？">What can I test in the lab?</h3>
+    <p data-zh="先在模拟数据上调节权重，再导入自己的 CSV 比较模型。自有数据和原研究分开计分。文件只在浏览器中读取。">Try a weighted forecast on synthetic data or bring a CSV. Your own data is scored separately from the research benchmark. Files stay in your browser.</p>
+    <a href="https://github.com/Camus512/volatility-benchmark/blob/main/LAB.md" data-zh="示例与数据格式 ↗">Examples and file formats ↗</a>
+    <h3 data-zh="预测赛如何计分？">How does the Arena score probabilities?</h3>
+    <p data-zh="Brier 误差是概率和实际结果之差的平方。预测有 80% 的概率超过门槛，若超过则误差为 0.04，否则为 0.64。越低越好。练习只在本机进行，公开赛需在 GitHub 确认提交。无资金或交易。">Brier loss is the squared difference between your probability and the outcome. An 80% forecast scores 0.04 if the event happens and 0.64 otherwise. Lower is better. Practice is local. Public entries require confirmation on GitHub. No money or trading is involved.</p>
+    <a href="https://github.com/Camus512/volatility-benchmark/blob/main/ARENA.md" data-zh="赛制与数据来源 ↗">Rules and data sources ↗</a>
+  </div>
+</dialog>

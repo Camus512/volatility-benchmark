@@ -113,7 +113,7 @@ function render() {
     tx(`${count} of 15 improved with disagreement`,`加入分歧后，15 种模型中有 ${count} 种误差下降`));
   text("context",state.ols?
     tx("All models include disagreement. Bars show error reduction relative to linear regression.","所有模型都使用分歧特征。条形表示相较于普通线性回归，误差降低的百分比。"):
-    tx("Each model is refit twice. Bars show error reduction relative to the same model without disagreement.","每个模型各拟合两次。条形表示相较于同一模型去掉分歧时，误差降低的百分比。"));
+    tx("Bars show the change in error when each model gets one extra input, the spread of five LightGBM scores.","把五个 LightGBM 评分的分歧程度加入模型。条形表示相对去掉这项特征时的误差降幅。"));
   const max=Math.max(...currentRows.map(r=>Math.abs(r.percent)),.001);
   byId("chart").innerHTML=currentRows.map((r,i)=>{
     const width=48*Math.abs(r.percent)/max,left=r.percent<0?50-width:50;
@@ -162,8 +162,15 @@ byId("chart").onclick=e=>{
   const el=document.querySelector('.row[aria-pressed="true"]');
   el.focus({preventScroll:true});
   const detail=byId("detail");
-  if(matchMedia("(max-width:810px)").matches || detail.getBoundingClientRect().top < 0)
+  if(matchMedia("(max-width:810px)").matches || detail.getBoundingClientRect().top < 0) {
+    detail.focus({preventScroll:true});
     detail.scrollIntoView({block:"start"});
+  }
+};
+byId("backToRow").onclick=()=>{
+  const row=document.querySelector('.row[aria-pressed="true"]');
+  row.focus({preventScroll:true});
+  row.scrollIntoView({block:"center"});
 };
 byId("leaders").onclick=e=>{
   const row=e.target.closest("button");
