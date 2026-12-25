@@ -1,0 +1,34 @@
+<section id="watchView" hidden>
+  <div class="wPanel">
+    <div class="wBarTop">
+      <strong data-zh="选择股票">Select stocks</strong>
+      <span id="wCount" aria-live="polite">0 / 8</span>
+      <label>
+        <span data-zh="波动提醒线">Alert threshold</span>
+        <select id="wLimit">
+          <option value="70">P70</option>
+          <option value="80">P80</option>
+          <option value="90">P90</option>
+          <option value="95">P95</option>
+        </select>
+      </label>
+      <button class="riskPrimary" id="wRefresh" type="button" data-zh="刷新行情">Refresh prices</button>
+    </div>
+    <div id="wPicks"></div>
+    <p class="wNote"><a href="https://github.com/Pubmarks/datasets" rel="noreferrer">Pubmarks</a> <span data-zh="提供延迟行情。打开、选股或刷新时读取所选代码的日线。P80 表示波动超过或等于过去约 80% 的水平，不能用来推算亏损概率。">supplies delayed daily prices for selected symbols on open, selection or refresh. P80 marks the upper fifth of recent volatility readings. It gives no probability of loss.</span></p>
+  </div>
+  <div class="wResults"><h2 id="wSummary" aria-live="polite"></h2>
+  <div class="wActions">
+    <button id="wSave" type="button" data-zh="保存自选和本次预测">Save list &amp; record estimates</button>
+    <button id="wClear" type="button" data-zh="清除本机记录">Forget saved data</button>
+    <button id="wCsv" type="button" data-zh="导出 CSV">Export CSV</button>
+  </div>
+  </div>
+  <p id="wNotice" role="status"></p>
+  <div id="wCards" class="wCards"></div>
+  <details>
+    <summary data-zh="这些数字意味着什么？">What do these numbers mean?</summary>
+    <p data-zh="历史分位表示最近 20 个交易日的日波动率在此前 252 个观察日中的位置。变化量与本机记录比较，没有可用记录时与 5 个交易日前比较。曲线表示最近 30 个交易日的波动率变化，每只股票单独缩放。">The percentile ranks trailing 20-session daily volatility against 252 earlier observations. Changes use your saved reading or, by default, five sessions ago. Each 30-session volatility chart has its own scale.</p>
+    <p data-zh="保存后，本机浏览器会记住自选代码、提醒线、预测及基准。满 20 个交易日后回来刷新，可核对实际波动率以及两者的误差。基准沿用记录日的近期波动率。只有打开网页或刷新才会更新，没有后台通知。过期或未来日期不计入提醒。拆股、分红和缺失行情可能影响结果。">Saving keeps symbols, alert level, estimates and baselines in this browser. Refresh after 20 sessions to compare the estimate and the previous volatility baseline with the outcome. Alerts update on this page only. Old or future dates are excluded. Splits, dividends and missing prices can distort readings.</p>
+  </details>
+</section>

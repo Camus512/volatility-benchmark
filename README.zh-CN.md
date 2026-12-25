@@ -1,5 +1,7 @@
 # Volatility Benchmark · 波动率预测对照实验
 
+**[查看自选股波动](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=zh)** · 最多对比 8 只股票各自在过去一年的波动分位。默认与 5 个交易日前比较。保存后改用记录日比较。满 20 个交易日后，在同一浏览器打开即可核对预测和基准的误差。选股、打开自选页或刷新时向 [Pubmarks](https://github.com/Pubmarks/datasets) 请求所选股票的延迟行情，无后台推送。
+
 **[查一只股票](https://camus512.github.io/volatility-benchmark/risk.html#lang=zh)** · [回到 2024 年 5 月 31 日看 NVDA](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=zh) · [测试自己的预测](#个股风险与历史回放)
 
 最近的波动在过去一年里算高吗？先看当时的预测，再揭晓后面 20 个交易日的结果。还可以检查前半段选出的最佳方法，到了后半段能否继续胜过简单基准。

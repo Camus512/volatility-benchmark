@@ -67,8 +67,24 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(label)}">${g}</svg>`;
   }
 
-  const tickers = "AAPL ACN ADBE CRM DELL GOOG INTU LRCX META MSFT NFLX NVDA ORCL QCOM RMD SAP TSLA TSM UBER"
-    .split(" ");
+  const tickers = Watch.symbols;
+  const watching = new URLSearchParams(location.search).get("view") === "watch";
+  let watchLanguage;
+  document.getElementById(watching ? "watchTab" : "singleTab").setAttribute("aria-current", "location");
+  if (watching) {
+    document.getElementById("watchView").hidden = false;
+    document.getElementById("singleView").hidden = true;
+    for (const [selector, en, cn] of [
+      [".eyebrow","Watchlist · Daily volatility","自选股 · 日波动率"],
+      ["h1","Which stocks are moving more than usual?","哪些股票比平时波动大？"],
+      ["p","Compare each stock with its own past year. Save today’s estimates and check them after 20 trading days.","把每只股票最近的波动和它过去一年相比。保存本次预测，20 个交易日后回来核对。"],
+      [".local","Saved in this browser only","记录仅存在本机浏览器"]
+    ]) {
+      const node = document.querySelector("header .intro " + selector);
+      node.textContent = en;
+      node.dataset.zh = cn;
+    }
+  }
   const $ = id => document.getElementById(id);
   const write = (id, value) => $(id).textContent = value;
   const labels = [...document.querySelectorAll("[data-zh]")].map(node => [node, node.textContent]);
@@ -88,11 +104,12 @@
 
   function translate() {
     document.documentElement.lang = zh ? "zh-CN" : "en";
-    document.title = tr("Stock risk", "个股风险") + " · Volatility Benchmark";
+    document.title = (watching ? tr("Watchlist", "自选股监测") : tr("Stock risk", "个股风险")) + " · Volatility Benchmark";
     for (const [node, en] of labels) node.textContent = zh ? node.dataset.zh : en;
     write("language", tr("中文", "EN"));
     $("labLink").href = "lab.html#track=private" + (zh ? "&lang=zh" : browserChinese ? "&lang=en" : "");
     if (report) render();
+    watchLanguage?.();
   }
 
   function place(stock) {
@@ -265,22 +282,14 @@
     const id = request;
     place(stock);
     const signal = (controller = new AbortController()).signal;
-    const timer = setTimeout(() => controller?.signal === signal && controller.abort(), 16000);
+
     write("riskStatus", stock ? tr("Fetching daily prices for ", "正在读取日线 ") + stock + "…" : tr(
       "Reading CSV locally…", "正在本机读取 CSV…"));
     try {
       let contents;
       if (stock) {
         if (!tickers.includes(stock)) throw new Error();
-        const response = await fetch("https://pubmarks.github.io/datasets/stocks/" + stock + "/ohlcv.csv", {
-          credentials: "omit",
-          redirect: "error",
-          referrerPolicy: "no-referrer",
-          signal
-        });
-        if (!response.ok || Number(response.headers.get("Content-Length")) > 6 * 1024 * 1024)
-          throw new Error();
-        contents = await response.text();
+        contents = await Prices.read(stock, signal);
       } else {
         if (file.size > 6 * 1024 * 1024) throw new Error(tr("File exceeds 6 MiB.", "文件超过 6 MiB。"));
         contents = await file.text();
@@ -306,8 +315,6 @@
       clear();
       write("riskError", stock ? tr("Could not load prices for " + stock + ". Retry or import a price CSV.",
         "未能读取 " + stock + " 行情。请重试或导入本地 CSV。") : err.message);
-    } finally {
-      clearTimeout(timer)
     }
   }
   $("ticker").onchange = () => {
@@ -400,5 +407,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
   translate();
-  if (tickers.includes(requested)) importData(requested, null, asOfLink);
+  if (watching) watchLanguage = mountWatch(tr, () => languageHash(zh));
+  else if (tickers.includes(requested)) importData(requested, null, asOfLink);
 })();

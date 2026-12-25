@@ -109,6 +109,11 @@ const Risk = (() => {
     return rows.map((r, i) => i ? 100 * (r.close / rows[i - 1].close - 1) : NaN);
   }
 
+  function recentPath(rows) {
+    const series = dailyReturns(rows.slice(-50));
+    return Array.from({length:30}, (_, i) => sd(series.slice(i + 1, i + 21)));
+  }
+
   function analyze(rows, t = rows.length - 1) {
     if (!Number.isInteger(t) || t < MIN - 1 || t >= rows.length) throw new RangeError(
       "Invalid forecast origin");
@@ -336,6 +341,7 @@ const Risk = (() => {
   }
   return {
     parsePrices,
+    recentPath,
     analyze,
     outcome,
     selectionCheck,

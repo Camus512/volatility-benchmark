@@ -31,6 +31,12 @@
 <span class="local" data-zh="本机计算 · 文件不上传">Files stay on this device</span></section>
 </header>
 <main class="wrap riskView" id="content" tabindex="-1">
+<div class="riskTabs">
+  <a id="singleTab" data-route="risk.html" href="risk.html" data-zh="单只股票">Single stock</a>
+  <a id="watchTab" data-route="risk.html?view=watch" href="risk.html?view=watch" data-zh="自选股监测">Watchlist</a>
+</div>
+<!--WATCH-->
+<div id="singleView">
 <section class="riskPanel picker" aria-labelledby="choose">
 <div class="pickLine">
 <label for="ticker" id="choose" data-zh="选择美股">US listing</label>
@@ -110,6 +116,7 @@
 <p data-zh="15 种方法包括 5 个历史窗口、3 种指数加权、3 种长短期加权、最近 3 个 20 日窗口的均值和中位数、近邻和岭回归。后两者在每个预测日仅使用当时已有完整结果的样本重新训练。预测范围仅表示分歧，不能当成置信区间。">The 15 methods span five trailing windows, three exponential estimates, three horizon blends, two three-block summaries, nearest neighbours and ridge regression. The last two refit using only completed examples at each origin. The forecast range has no guaranteed coverage.</p>
 <p data-zh="这套方法仅用单只股票的收盘价，与首页 A 股研究的 15 种模型不同。历史回放使用现有行情版本，无法还原当时的数据修订状态。历史排名不保证未来表现。可复制浏览器地址分享公开股票的回放日期。自选数据不会写入网址。仅供研究。">This separate close-only panel differs from the 15 methods in the Chinese equity benchmark. Replay uses the available data vintage. Past rankings do not guarantee future performance. Copy the address to share a public stock replay. Private series stay out of the URL. Research use only.</p>
 </details>
+</div>
 </main>
 <!--FOOT-->
 <script><!--JS--></script>

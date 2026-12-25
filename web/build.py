@@ -236,8 +236,19 @@ def build_risk():
     web = ROOT / "web"
     html = (web / "risk.html").read_text(encoding="utf-8")
     for marker, names in [
-        ("CSS", ["lab.css", "risk.css"]),
-        ("JS", ["engine.js", "risk-core.js", "risk.js"]),
+        ("CSS", ["lab.css", "risk.css", "watch.css"]),
+        ("WATCH", ["watch.html"]),
+        (
+            "JS",
+            [
+                "engine.js",
+                "risk-core.js",
+                "watch-core.js",
+                "prices.js",
+                "watch.js",
+                "risk.js",
+            ],
+        ),
     ]:
         html = html.replace(
             "<!--" + marker + "-->",

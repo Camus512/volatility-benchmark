@@ -1,5 +1,7 @@
 # Volatility Benchmark
 
+**[Track a watchlist](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=en)** · Compare up to eight stocks with their own past year. Check the change since five sessions ago or save estimates in this browser to score them after 20 sessions. The watchlist fetches selected symbols from [Pubmarks](https://github.com/Pubmarks/datasets) on open, selection and refresh. Delayed data, no background alerts.
+
 **[Check a stock](https://camus512.github.io/volatility-benchmark/risk.html)** · [Replay NVDA on 31 May 2024](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=en) · [Test your own predictions](#one-stock-at-a-time)
 
 Compare recent volatility with the prior year, reveal the next 20 sessions and see whether a method chosen on earlier dates still beat the simple baseline later.
