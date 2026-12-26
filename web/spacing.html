@@ -1,0 +1,35 @@
+  <section class="schedule" id="spacing" aria-labelledby="sHeading" tabindex="-1">
+    <div class="sGrid">
+      <div>
+        <div class="sTag" data-zh="复算实验 · 预测日期">Replication · Forecast dates</div>
+        <h2 id="sHeading" data-zh="换一天开始，结论会变吗？">Does the starting date matter?</h2>
+        <p data-zh="5 个模型对同一只股票的打分可能不同。把这种分歧加入预测后，15 种算法中有 14 种在所有起点的平均误差都更小。例外是 RBF-Ridge。">Five models can disagree on a stock. Adding that disagreement lowered the average error at every start for 14 of 15 methods. RBF-Ridge was the exception.</p>
+        <fieldset class="sQuiz">
+          <legend data-zh="今天和明天各预测未来 20 个交易日，两个区间共用几天的收益率？">Forecast the next 20 sessions today and again tomorrow. How many daily returns do both forecasts share?</legend>
+          <button type="button" data-choice-days="0">0</button>
+          <button type="button" data-choice-days="19">19</button>
+          <button type="button" data-choice-days="20">20</button>
+          <p class="sAnswer" id="sAnswer" role="status"></p>
+        </fieldset>
+      </div>
+      <div>
+        <div class="sOptions">
+          <label><span data-zh="选择算法">Method</span><select id="sModel"></select></label>
+          <label><span data-zh="控制变量">Compare</span><select id="sQuestion">
+            <option value="feature_bp" data-zh="同一算法，加入分歧">Add disagreement</option>
+            <option value="algorithm_bp" data-zh="相同特征，对比 OLS">Compare with OLS</option>
+          </select></label>
+        </div>
+        <h3 id="sResult" aria-live="polite"></h3>
+        <div id="sPlot"></div>
+        <p id="sRange"></p>
+      </div>
+    </div>
+    <p class="sFoot" data-zh="每年先看第 1、21、41… 个预测日，再换成第 2、22、42… 个，依此类推。每组内未来 20 日互不重叠。组间仍共用行情，20 组只能用来检查起点的影响。">Each year, score days 1, 21, 41… then 2, 22, 42… and so on. Targets within each schedule do not overlap. The 20 schedules share market data, so their results are dependent.</p>
+    <div class="sLinks">
+      <a href="https://colab.research.google.com/github/Camus512/volatility-benchmark/blob/main/research/replicate.ipynb" data-zh="在 Colab 复算">Run in Colab</a>
+      <button type="button" id="sExport" data-zh="下载全部结果 CSV">Download results</button>
+      <a href="https://github.com/Camus512/volatility-benchmark/blob/main/research/replicate.ipynb" data-zh="查看复算代码">Inspect the notebook</a>
+      <a id="sIssue" data-zh="反馈复算差异 ↗">Report a discrepancy ↗</a>
+    </div>
+  </section>

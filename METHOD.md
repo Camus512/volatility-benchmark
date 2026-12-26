@@ -66,6 +66,27 @@ ExtraTrees' estimated reduction versus OLS is 0.374 bp. Its 20-day pointwise int
 
 These tests are conditional on the fitted predictions. They do not address training-seed variation, prior exploration, structural changes, missing prices, model selection beyond these 29 comparisons or transaction costs. Overlapping outcomes and shared models mean the stock-days and model wins are dependent. Forecast accuracy alone cannot establish investment performance.
 
+## Forecast spacing
+
+Forecasts made one session apart have 19 subsequent returns in common. A shock can affect many consecutive labels. Does the direction of the MAE comparison change if the forecast targets within a group do not overlap?
+
+Run these commands from the repository root with Python 3.9 or newer.
+
+```bash
+python3 research/spacing.py
+python3 research/spacing.py --csv > schedules.csv
+python3 -m unittest discover -s tests -p test_spacing.py
+```
+
+The [Python calculation](research/spacing.py) and [independent SQLite implementation](research/replicate.ipynb) use the public daily pool errors. No model is refit. For each test year, number its distinct scored dates from zero. Assign date index `i` to `i % 20`. The web chart and notebook show starts 1 through 20, so CLI offset 0 corresponds to chart start 1. Annual labels end before the next year's first forecast. For every method and schedule, average the three pool means equally per day, then average those daily values across all included years. Schedules contain 32–35 dates. Weighting each schedule by its date count recovers the original 656-date estimate.
+
+1. Hold the algorithm fixed. Compute MAE without D minus MAE with D. XGBoost ranges from +0.339 to +0.731 daily bp. RBF-Ridge ranges from −0.472 to −0.055.
+2. Hold the information fixed. Compute full OLS MAE minus full candidate MAE. ExtraTrees has lower error in 19 of 20 schedules. This count is descriptive. The original multiplicity-adjusted comparison did not establish an advantage over OLS.
+
+The 20 schedules draw on the same price history. Do not treat the counts as independent trials, probabilities, significance tests or evidence of trading profits. This sensitivity check reuses explored periods. A genuine forward evaluation requires forecasts recorded before their targets are known.
+
+A useful replication report includes the model, comparison, one-based starting position, date count, error difference in daily bp and the code revision. Please keep price histories and asset-level predictions private.
+
 ## Reproduction
 
 **1. No market data or external packages.** From the repository root, run `python3 -m volbench`, `python3 -m unittest discover -s tests` and `python3 web/build.py --check`. The CLI rebuilds MAE rankings from the included 29,520 aggregate rows. The explorer reads a compact copy of the published summaries.

@@ -6,6 +6,7 @@ import csv
 import json
 import re
 from pathlib import Path
+from runpy import run_path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,20 +108,37 @@ def build():
     }
     if list(map(len, results.values())) != [132, 240, 58, 9]:
         raise ValueError("Unexpected number of rows")
-    html = (ROOT / "web/template.html").read_text(encoding="utf-8")
+    study = run_path(str(ROOT / "research/spacing.py"))["study"]
+    results["spacing"] = study()
+    if len(results["spacing"]) != 300:
+        raise ValueError("Unexpected schedule size")
+    html = (
+        (ROOT / "web/template.html")
+        .read_text(encoding="utf-8")
+        .replace(
+            "<!--SPACING-->",
+            (ROOT / "web/spacing.html").read_text(encoding="utf-8").strip(),
+        )
+    )
     for key, value in [
         (
             "CSS",
             "\n".join(
                 (ROOT / "web" / f).read_text(encoding="utf-8")
-                for f in ["style.css", "lesson.css"]
+                for f in ["style.css", "lesson.css", "spacing.css"]
             ),
         ),
         (
             "JS",
             "\n".join(
                 (ROOT / "web" / n).read_text(encoding="utf-8")
-                for n in ["app.js", "lesson.js", "surface.js", "export.js"]
+                for n in [
+                    "app.js",
+                    "lesson.js",
+                    "surface.js",
+                    "export.js",
+                    "spacing.js",
+                ]
             ),
         ),
         (

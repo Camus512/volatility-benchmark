@@ -1,5 +1,9 @@
 # Volatility Benchmark · 波动率预测对照实验
 
+**如果每隔 20 个预测日才评分一次，加入模型分歧还有帮助吗？** 这次历史复算中，15 种算法有 14 种在全部 20 个起点上平均误差下降，RBF-Ridge 则在每个起点上误差都上升。每组内部的目标期不重叠，组间仍共用数据。
+
+[交互检验](https://camus512.github.io/volatility-benchmark/?study=spacing#lang=zh) · [在 Colab 复算](https://colab.research.google.com/github/Camus512/volatility-benchmark/blob/main/research/replicate.ipynb) · [查看双语笔记本](research/replicate.ipynb) · [本地复算方法](METHOD.md#forecast-spacing)
+
 **[查看自选股波动](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=zh)** · 最多对比 8 只股票各自在过去一年的波动分位。默认与 5 个交易日前比较。保存后改用记录日比较。满 20 个交易日后，在同一浏览器打开即可核对预测和基准的误差。选股、打开自选页或刷新时向 [Pubmarks](https://github.com/Pubmarks/datasets) 请求所选股票的延迟行情，无后台推送。
 
 **[查一只股票](https://camus512.github.io/volatility-benchmark/risk.html#lang=zh)** · [回到 2024 年 5 月 31 日看 NVDA](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=zh) · [测试自己的预测](#个股风险与历史回放)

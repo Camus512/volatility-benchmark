@@ -1,5 +1,9 @@
 # Volatility Benchmark
 
+**Does model disagreement still help if we score only once every 20 sessions?** In this historical test, adding disagreement reduced average error for 14 of 15 methods at every starting position. RBF-Ridge lost at all 20. Each schedule has disjoint targets, but the schedules share data.
+
+[Explore the 20 starts](https://camus512.github.io/volatility-benchmark/?study=spacing#lang=en) · [Run in Colab](https://colab.research.google.com/github/Camus512/volatility-benchmark/blob/main/research/replicate.ipynb) · [View notebook](research/replicate.ipynb) · [Reproduce with Python](METHOD.md#forecast-spacing)
+
 **[Track a watchlist](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=en)** · Compare up to eight stocks with their own past year. Check the change since five sessions ago or save estimates in this browser to score them after 20 sessions. The watchlist fetches selected symbols from [Pubmarks](https://github.com/Pubmarks/datasets) on open, selection and refresh. Delayed data, no background alerts.
 
 **[Check a stock](https://camus512.github.io/volatility-benchmark/risk.html)** · [Replay NVDA on 31 May 2024](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=en) · [Test your own predictions](#one-stock-at-a-time)
