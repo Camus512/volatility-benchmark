@@ -1,0 +1,370 @@
+#corrView {
+  color: #122341;
+  font-size: 14px;
+  line-height: 1.5
+}
+
+#corrView .crTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px
+}
+
+#corrView .crTop h2,
+#corrView .crTop h3 {
+  margin: 0;
+  color: #122341
+}
+
+#corrView .crTop select {
+  min-width: 150px;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cdd7e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #122341;
+  font-size: 14px;
+  font-family: inherit
+}
+
+#corrView .crNote {
+  margin: 0 0 14px;
+  color: #536886;
+  font-size: 13px
+}
+
+#corrView #crScores {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px
+}
+
+#corrView .crScore {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #536886;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 1px 2px rgba(18, 35, 65, .06);
+  transition: background .15s, border-color .15s, box-shadow .15s
+}
+
+#corrView .crScore strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #122341
+}
+
+#corrView .crScore:hover {
+  border-color: #9fc0e8
+}
+
+#corrView .crScore[aria-pressed="true"] {
+  background: #eaf3ff;
+  border-color: #8fb7ea;
+  box-shadow: inset 0 0 0 1px #8fb7ea
+}
+
+#corrView .crScore[aria-pressed="true"] strong {
+  color: #122341
+}
+
+#corrView .crModel {
+  background: #122341;
+  border-color: #122341;
+  color: #bfe9f5;
+  cursor: default
+}
+
+#corrView .crModel strong {
+  color: #fff
+}
+
+#corrView .crModel:hover {
+  border-color: #122341
+}
+
+#corrView .crMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px
+}
+
+#corrView .crChart {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 0
+}
+
+#corrView .crChart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%
+}
+
+#corrView .crDetail {
+  background: #eaf3ff;
+  border: 1px solid #d3e4f8;
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+  display: grid;
+  gap: 8px
+}
+
+#corrView .crLabel {
+  display: block;
+  color: #536886;
+  font-size: 12px;
+  font-weight: 600
+}
+
+#corrView .crDetail p,
+#corrView .crDetail span {
+  margin: 0;
+  color: #122341
+}
+
+#corrView input[type="range"]#crStep {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  accent-color: #122341
+}
+
+#corrView .crLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px
+}
+
+#corrView .crLinks button,
+#corrView .crLinks a,
+#corrView #crDownload {
+  padding: 8px 14px;
+  border: 1px solid #cdd7e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #122341;
+  font-size: 13px;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  max-width: 100%;
+  white-space: normal
+}
+
+#corrView .crLinks button:hover,
+#corrView .crLinks a:hover,
+#corrView #crDownload:hover {
+  background: #eaf3ff;
+  border-color: #8fb7ea
+}
+
+#corrView #crCaption,
+#corrView #crTake {
+  margin: 8px 0;
+  color: #536886;
+  font-size: 13px
+}
+
+#corrView .crLead {
+  margin: 0 0 12px;
+  color: #122341;
+  font-size: 15px;
+  font-weight: 600
+}
+
+#corrView :focus-visible {
+  outline: 2px solid #1f6feb;
+  outline-offset: 2px;
+  border-radius: 6px
+}
+
+@media (max-width:730px) {
+  #corrView .crMain {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  #corrView #crScores {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  #corrView .crModel {
+    grid-column: 1 / -1
+  }
+
+  #corrView .crTop {
+    align-items: stretch
+  }
+
+  #corrView .crTop select {
+    width: 100%;
+    min-width: 0
+  }
+}
+
+@media (max-width:360px) {
+  #corrView .crScore {
+    padding: 10px 6px
+  }
+
+  #corrView .crScore strong {
+    font-size: 17px
+  }
+
+  #corrView .crDetail,
+  #corrView .crChart {
+    padding: 10px
+  }
+}
+
+#corrView {
+  padding: 24px 0 38px
+}
+
+#corrView .crTop h2 {
+  font-size: 22px;
+  letter-spacing: -.02em
+}
+
+#corrView #crMeta {
+  font-size: 13px;
+  color: #536886;
+  margin-top: 3px
+}
+
+#corrView .crScore {
+  font-size: 14px;
+  padding: 16px 8px
+}
+
+#corrView .crScore strong {
+  font-size: 24px;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums
+}
+
+#corrView .crTop .crLabel {
+  margin-bottom: 4px
+}
+
+#corrView .crMain {
+  align-items: stretch
+}
+
+#corrView .crChart {
+  padding: 18px 22px
+}
+
+#corrView #crTake {
+  font-size: 19px;
+  color: #112341;
+  margin: 0 0 5px
+}
+
+#corrView #crPeriod {
+  font-size: 19px
+}
+
+#corrView .crDetail {
+  align-content: center;
+  padding: 18px;
+  gap: 12px
+}
+
+#corrView #crWindow {
+  font-size: 15px
+}
+
+#corrView #crTrain,
+#corrView #crCaption {
+  font-size: 13px;
+  color: #3d5570
+}
+
+#corrView #crCaption {
+  border-top: 1px solid #c1d6ec;
+  padding-top: 12px
+}
+
+#corrView #crStep {
+  cursor: pointer;
+  height: 22px;
+  accent-color: #215bed
+}
+
+#corrView #crDownload {
+  background: #1b55df;
+  color: white;
+  border-color: #1b55df;
+  font-weight: 600
+}
+
+#corrView details {
+  padding-top: 16px;
+  margin-top: 20px;
+  border-top: 1px solid #d4deec;
+  color: #536886;
+  font-size: 13px
+}
+
+#corrView summary {
+  font-size: 15px;
+  cursor: pointer;
+  color: #122341;
+  font-weight: 600
+}
+
+#corrView details p {
+  margin: 8px 0
+}
+
+@media(max-width:840px) {
+  #corrView .crMain {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  #corrView .crTop h2 {
+    font-size: 18px
+  }
+
+  #corrView .crChart {
+    padding: 14px
+  }
+
+  #corrView .crDetail {
+    gap: 8px
+  }
+
+  #corrView .crTop {
+    gap: 8px
+  }
+
+  #corrView .crTop label {
+    width: 100%
+  }
+
+  #corrView .crScore strong {
+    font-size: 20px
+  }
+
+}

@@ -1,0 +1,45 @@
+<section id="corrView" hidden>
+  <div class="crTop">
+    <div><h2 data-zh="平均绝对误差 · 越小越好">Mean absolute error · Lower is better</h2><div id="crMeta"></div></div>
+    <label><span class="crLabel" data-zh="按两种货币筛选">Compare two currencies</span>
+      <select id="crPair">
+        <option value="all" data-zh="全部三组 · 等权">All three · Equal weight</option>
+        <option value="USD-GBP">USD + GBP</option><option value="USD-JPY">USD + JPY</option><option value="GBP-JPY">GBP + JPY</option>
+      </select>
+    </label>
+  </div>
+  <p class="crNote" data-zh="点击任一浅色卡片，与模型 D 比较。A、B、C 分别沿用过去 20、252、2,520 天的相关系数。M 取三者的平均值，D 用岭回归学习三者的权重。">Select a light card to compare it with D. A, B and C use past correlations. M averages all three. D learns weights for the same inputs using ridge regression.</p>
+  <div id="crScores">
+    <button class="crScore" type="button" data-base="A"><span data-zh="A · 20 日">A · 20 days</span><strong id="crA"></strong></button>
+    <button class="crScore" type="button" data-base="B"><span data-zh="B · 252 日">B · 252 days</span><strong id="crB"></strong></button>
+    <button class="crScore" type="button" data-base="C"><span data-zh="C · 2,520 日">C · 2,520 days</span><strong id="crC"></strong></button>
+    <button class="crScore" type="button" data-base="M"><span data-zh="M · 简单平均">M · Simple mean</span><strong id="crM"></strong></button>
+    <div class="crScore crModel"><span data-zh="D · 岭回归">D · Ridge</span><strong id="crD"></strong></div>
+  </div>
+  <div class="crMain">
+    <article class="crChart">
+      <h3 id="crTake" aria-live="polite"></h3>
+      <p data-zh="曲线累计每期两者的误差之差。零线上方表示截至该期 D 累计误差更小。" class="crNote">The line adds up the difference in errors. Above zero, D has made less total error so far.</p>
+      <div id="crPlot"></div>
+    </article>
+    <aside class="crDetail">
+      <label for="crStep" class="crLabel" data-zh="逐期回放 · 拖动选择日期">Replay a period · Pick a date</label>
+      <strong id="crWindow"></strong>
+      <input type="range" id="crStep" min="0" step="1">
+      <div id="crTrain"></div>
+      <div class="crLabel" data-zh="本期绝对误差">Absolute error this period</div>
+      <strong id="crPeriod"></strong><div id="crWho"></div>
+      <div id="crCaption"></div>
+    </aside>
+  </div>
+  <div class="crLinks">
+    <button type="button" id="crDownload" data-zh="下载逐期预测 CSV ↓">Download forecasts ↓</button>
+    <a href="https://github.com/Camus512/volatility-benchmark/blob/main/research/CORRELATION.md" data-zh="用 Python 复算 ↗">Reproduce in Python ↗</a>
+    <a href="lab.html?view=mix" data-route="lab.html?view=mix" data-zh="相关性怎样影响配比？ →">How does correlation affect a portfolio? →</a>
+  </div>
+  <details open><summary data-zh="改变起点后，结论还成立吗？">What if we shift the start date?</summary>
+    <p data-zh="汇总三组汇率，依次将起点后移 0 到 19 个观测日。每次 D 的平均绝对误差都低于单独使用 A、B 或 C，却高于简单平均 M。各组共享欧元和日期，平移后也重复使用数据。这个结果只反映本次历史比较。">Across all three pairs, D scored better than each single window and worse than M at all 20 starting offsets. Pairs share a currency and dates, and shifts reuse observations. This is a historical sensitivity check.</p>
+    <p data-zh="数据来自欧洲央行。以每欧元兑换的美元、英镑、日元数量计算日变化率，按相同日期配对。本站计算相关系数和预测误差。误差较低不保证投资收益。">We derived correlations and errors from daily percentage changes in US dollars, British pounds and Japanese yen per euro. Lower forecast errors do not guarantee investment returns.</p>
+    <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" data-zh="欧洲央行参考汇率 ↗">European Central Bank reference rates ↗</a>
+  </details>
+</section>

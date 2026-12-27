@@ -291,7 +291,7 @@
   }
 }
 
-.mxJump {
+.crJump, .mxJump {
   display: flex;
   align-items: center;
   justify-content: space-between;

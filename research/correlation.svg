@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="266" viewBox="0 0 960 266" role="img" aria-labelledby="svgTitle svgDesc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="svgTitle">Predicting 20-day correlation</title>
+  <desc id="svgDesc">Horizontal zero-based bar chart comparing mean absolute error. Lower is better. Simple mean: 0.2274. Ridge: 0.2325. 2,520 days: 0.2475. 252 days: 0.2476. 20 days: 0.2782. Based on 169 windows using ECB reference rates.</desc>
+
+  <rect x="0.5" y="0.5" width="959" height="265" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="32" y="40" font-size="22" font-weight="700" fill="#0f172a">Predicting 20-day correlation</text>
+  <text x="32" y="62" font-size="16" fill="#64748b">Mean absolute error  /  Lower is better     ·     169 windows     ·     ECB reference rates</text>
+
+  <line x1="248" y1="78" x2="248" y2="242" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" opacity="0.85"/>
+
+  <text x="218" y="104" text-anchor="end" font-size="17" fill="#334155">Simple mean</text>
+  <rect x="248" y="92" width="500" height="20" rx="4" fill="#2054dd"/>
+  <text x="933" y="107" text-anchor="end" font-size="17" font-weight="600" fill="#0f172a">0.2274</text>
+
+  <text x="218" y="132" text-anchor="end" font-size="17" fill="#334155">Ridge</text>
+  <rect x="248" y="120" width="512" height="20" rx="4" fill="#0f766e"/>
+  <text x="933" y="135" text-anchor="end" font-size="17" font-weight="600" fill="#0f172a">0.2325</text>
+
+  <text x="218" y="160" text-anchor="end" font-size="17" fill="#334155">2,520 days</text>
+  <rect x="248" y="148" width="544.5" height="20" rx="4" fill="#94a3b8"/>
+  <text x="933" y="163" text-anchor="end" font-size="17" font-weight="600" fill="#0f172a">0.2475</text>
+
+  <text x="218" y="188" text-anchor="end" font-size="17" fill="#334155">252 days</text>
+  <rect x="248" y="176" width="544.7" height="20" rx="4" fill="#94a3b8"/>
+  <text x="933" y="191" text-anchor="end" font-size="17" font-weight="600" fill="#0f172a">0.2476</text>
+
+  <text x="218" y="216" text-anchor="end" font-size="17" fill="#334155">20 days</text>
+  <rect x="248" y="204" width="612" height="20" rx="4" fill="#94a3b8"/>
+  <text x="933" y="219" text-anchor="end" font-size="17" font-weight="600" fill="#0f172a">0.2782</text>
+</svg>

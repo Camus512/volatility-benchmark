@@ -10,7 +10,7 @@ from runpy import run_path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXT_FIELDS = {"pool", "year", "model", "metric"}
+TEXT_FIELDS = {"pool", "year", "model", "metric", "origin", "end", "pair"}
 
 
 def rows(filename, fields):
@@ -214,10 +214,24 @@ def build_lab():
     def read(name):
         return (ROOT / "web" / name).read_text(encoding="utf-8")
 
-    scripts = ["engine.js", "challenge.js", "research.js", "mix-core.js", "mix.js"]
+    scripts = [
+        "engine.js",
+        "challenge.js",
+        "research.js",
+        "mix-core.js",
+        "mix.js",
+        "correlation-core.js",
+        "correlation.js",
+    ]
     js = "\n".join(read(name) for name in scripts)
+    panel = rows("correlation.csv", "pair origin end n A B C D actual")
+    observations = json.dumps(panel, separators=(",", ":"), allow_nan=False).replace(
+        "<", r"\u003c"
+    )
     js += (
-        '\nif (new URLSearchParams(location.search).get("view") === "mix") {startMix();} else {\n(function(){\n'
+        '\nif (new URLSearchParams(location.search).get("view") === "corr") {startCorr('
+        + observations
+        + ');} else if (new URLSearchParams(location.search).get("view") === "mix") {startMix();} else {\n(function(){\n'
         + read("lab.js")
         + "\n})();\n}\n"
     )
@@ -225,8 +239,11 @@ def build_lab():
         "<", r"\u003c"
     )
     for key, value in [
-        ("CSS", read("lab.css") + "\n" + read("mix.css")),
-        ("MIX", read("mix.html")),
+        (
+            "CSS",
+            read("lab.css") + "\n" + read("mix.css") + "\n" + read("correlation.css"),
+        ),
+        ("MIX", read("mix.html") + read("correlation.html")),
         ("JS", js),
         ("DATA", data),
     ]:

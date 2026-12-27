@@ -1,20 +1,28 @@
 # Volatility Benchmark
 
+Compare 15 stock volatility models on matching dates, inspect their errors and test your own forecasts.
+
+[Open the benchmark](https://camus512.github.io/volatility-benchmark/#lang=en) · [中文说明](README.zh-CN.md) · [Reproduce the stock study](METHOD.md) · [Contribute](CONTRIBUTING.md)
+
+## Can a model beat a simple average?
+
+We used ECB reference rates to forecast how closely two currencies would move together over the next 20 observations. Across three currency pairs, ridge regression beat each single lookback but lost to a simple average of the same three inputs.
+
+[![Mean absolute error across 169 periods. Simple mean 0.2274, ridge 0.2325.](research/correlation.svg)](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=en)
+
+[Change the baseline](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=en) · [Reproduce or use your data](research/CORRELATION.md) · [Download forecasts](data/correlation.csv)
+
+That ordering held for all 20 starting offsets. The schedules share observations, so this is a sensitivity check on one historical sample.
+
+## Stock volatility study
+
 **Does model disagreement still help if we score only once every 20 sessions?** In this historical test, adding disagreement reduced average error for 14 of 15 methods at every starting position. RBF-Ridge lost at all 20. Each schedule has disjoint targets, but the schedules share data.
 
 [Explore the 20 starts](https://camus512.github.io/volatility-benchmark/?study=spacing#lang=en) · [Run in Colab](https://colab.research.google.com/github/Camus512/volatility-benchmark/blob/main/research/replicate.ipynb) · [View notebook](research/replicate.ipynb) · [Reproduce with Python](METHOD.md#forecast-spacing)
 
-**[Track a watchlist](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=en)** · Compare up to eight stocks with their own past year. Check the change since five sessions ago or save estimates in this browser to score them after 20 sessions. The watchlist fetches selected symbols from [Pubmarks](https://github.com/Pubmarks/datasets) on open, selection and refresh. Delayed data, no background alerts.
-
-**[Check a stock](https://camus512.github.io/volatility-benchmark/risk.html)** · [Replay NVDA on 31 May 2024](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=en) · [Test your own predictions](#one-stock-at-a-time)
-
-Compare recent volatility with the prior year, reveal the next 20 sessions and see whether a method chosen on earlier dates still beat the simple baseline later.
-
-**Two stocks start at 100 and finish at 100. Which swung more along the way?** [Try two quick questions](https://camus512.github.io/volatility-benchmark/#lang=en) and see how a forecast is scored. The example uses fictional prices. The ranking just below it compares 15 forecasting methods on historical stock data.
+## Try the tools
 
 **[Forecast Arena](https://camus512.github.io/volatility-benchmark/arena.html)** · **[Open Forecast Lab](https://camus512.github.io/volatility-benchmark/lab.html)** · **[Explore the study](https://camus512.github.io/volatility-benchmark/)** · [中文说明](README.zh-CN.md) · [Method and limits](METHOD.md) · [Study v0.1.0](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
-
-**Can you beat a 50% forecast?** Try three currency volatility questions in [historical replay](https://camus512.github.io/volatility-benchmark/arena.html#mode=practice), then join the free eight-round pilot. Your first public GitHub entry counts. Compare probabilities with the crowd and score against ECB observations. [Rules, dates and limitations](ARENA.md)
 
 **How does your volatility forecast compare?** Build a forecast in your browser, bring your own CSV, or evaluate a new model on the original research splits. Forecast Lab files stay on your device. Arena entries are public only if you submit an issue.
 
@@ -27,7 +35,17 @@ Compare recent volatility with the prior year, reveal the next 20 sessions and s
 
 [Input formats and worked examples](LAB.md) · [Contribute a model](CONTRIBUTING.md) · [Original study results](#two-questions-two-answers)
 
+**Can you beat a 50% forecast?** Try three currency volatility questions in [historical replay](https://camus512.github.io/volatility-benchmark/arena.html#mode=practice), then join the free eight-round pilot. Your first public GitHub entry counts. Compare probabilities with the crowd and score against ECB observations. [Rules, dates and limitations](ARENA.md)
+
 ## One stock at a time
+
+**[Track a watchlist](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=en)** · Compare up to eight stocks with their own past year. Check the change since five sessions ago or save estimates in this browser to score them after 20 sessions. The watchlist fetches selected symbols from [Pubmarks](https://github.com/Pubmarks/datasets) on open, selection and refresh. Delayed data, no background alerts.
+
+**[Check a stock](https://camus512.github.io/volatility-benchmark/risk.html)** · [Replay NVDA on 31 May 2024](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=en) · [Test your own predictions](#one-stock-at-a-time)
+
+Compare recent volatility with the prior year, reveal the next 20 sessions and see whether a method chosen on earlier dates still beat the simple baseline later.
+
+**Two stocks start at 100 and finish at 100. Which swung more along the way?** [Try two quick questions](https://camus512.github.io/volatility-benchmark/#lang=en) and see how a forecast is scored. The example uses fictional prices. The ranking just below it compares 15 forecasting methods on historical stock data.
 
 1. Choose a US listing to fetch a delayed daily CSV directly from [Pubmarks](https://github.com/Pubmarks/datasets), or open one local price file with `date,close` (321–20,000 daily rows, ISO dates, up to 6 MiB). An `adj_close` column takes priority. Private inputs stay in the tab. The public replay URL records the ticker and date.
 2. Use **Back 20** or pick a date. Each forecast uses prices through that close. Reveal the population standard deviation of the **next** 20 simple daily returns, in percent. This measure gives no direction. The level percentile compares the prior 20-day volatility against the 252 earlier rolling windows, counting ties as half.
