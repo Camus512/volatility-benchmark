@@ -3,7 +3,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  compare
+  compare,
+  margins
 } = require('../web/correlation-core.js');
 const PAIRS = ['USD-GBP', 'USD-JPY', 'GBP-JPY'];
 
@@ -91,3 +92,78 @@ test('averages forecasts before scoring and refuses unbalanced coverage', () => 
   assert.equal(result.series[0].gap, -.125);
   assert.throws(() => compare(rows.slice(1), 'all', 'M'));
 });
+
+test('margins: one large win outweighs two small misses', () => {
+  const rows = [0.5, -0.125, -0.125, -0.5].map((gap) => ({
+    gap,
+    errors: {
+      D: 0.5
+    }
+  }))
+  const {
+    timeline,
+    first
+  } = margins(rows)
+  assert.equal(first, 2)
+  assert.deepEqual(timeline.map((s) => s.count), [1, 2, 3, 4])
+  assert.deepEqual(timeline.map((s) => s.wins), [1, 1, 1, 1])
+  assert.deepEqual(timeline.map((s) => s.losses), [0, 1, 2, 3])
+  assert.deepEqual(timeline.map((s) => s.ties), [0, 0, 0, 0])
+  assert.equal(timeline[0].gain, 0.5)
+  assert.equal(timeline[2].cost, 0.25)
+  assert.equal(timeline[3].cost, 0.75)
+  assert.equal(timeline[0].avgGain, 0.5)
+  assert.equal(timeline[0].avgCost, null)
+  assert.equal(timeline[2].avgCost, 0.125)
+  assert.deepEqual(timeline.map((s) => s.d), [0.5, 0.5, 0.5, 0.5])
+  assert.deepEqual(timeline.map((s) => s.b), [1, 0.6875, 0.5 + 0.25 / 3, 0.4375])
+})
+test('margins: ties never count as wins and exact half is not strict', () => {
+  const tie = {
+    gap: 0,
+    errors: {
+      D: 0.25
+    }
+  }
+  const {
+    timeline,
+    first
+  } = margins([tie, {
+    gap: -0.5,
+    errors: {
+      D: 0.5
+    }
+  }])
+  assert.equal(first, -1)
+  assert.equal(timeline[0].ties, 1)
+  assert.equal(timeline[0].wins, 0)
+  assert.equal(timeline[0].avgGain, null)
+  assert.equal(timeline[1].ties, 1)
+  assert.equal(timeline[1].wins, 0)
+  assert.equal(timeline[1].losses, 1)
+  assert.equal(timeline[1].cost, 0.5)
+  const twoWins = [0.5, 0.5, -0.5, -0.5].map((gap) => ({
+    gap,
+    errors: {
+      D: 0.5
+    }
+  }))
+  assert.equal(margins(twoWins).first, -1)
+  assert.equal(margins(twoWins.slice(0, 3)).first, -1)
+})
+test('margins: snapshots are cumulative and do not peek ahead', () => {
+  const base = [0.5, -0.125, -0.125, -0.5].map((gap) => ({
+    gap,
+    errors: {
+      D: 0.5
+    }
+  }))
+  const full = margins(base)
+  for (let i = 1; i <= base.length; i++) {
+    const partial = margins(base.slice(0, i))
+    assert.deepEqual(partial.timeline, full.timeline.slice(0, i))
+    assert.equal(partial.first, i > 2 ? 2 : -1)
+  }
+  assert.equal(full.timeline[1].avgCost, 0.125)
+  assert.equal(full.timeline[1].avgGain, 0.5)
+})

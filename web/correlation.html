@@ -1,6 +1,6 @@
 <section id="corrView" hidden>
   <div class="crTop">
-    <div><h2 data-zh="平均绝对误差 · 越小越好">Mean absolute error · Lower is better</h2><div id="crMeta"></div></div>
+    <div><h2 data-zh="全期平均绝对误差 · 越小越好">Full sample MAE · Lower is better</h2><div id="crMeta"></div></div>
     <label><span class="crLabel" data-zh="按两种货币筛选">Compare two currencies</span>
       <select id="crPair">
         <option value="all" data-zh="全部三组 · 等权">All three · Equal weight</option>
@@ -32,6 +32,24 @@
       <div id="crCaption"></div>
     </aside>
   </div>
+  <section class="crBalance" aria-labelledby="crBalanceTitle">
+    <div class="crTop">
+      <div><h3 id="crBalanceTitle" data-zh="赢的次数少，平均误差还能更低吗？">Can fewer wins still mean lower error?</h3>
+        <p id="crThrough"></p>
+      </div>
+      <div class="crLinks">
+        <button type="button" id="crFirst" data-zh="跳到首次出现的例子">First example</button>
+        <button type="button" id="crLast" data-zh="查看完整历史">Full history</button>
+      </div>
+    </div>
+    <dl>
+      <div><dt data-zh="D 更准的时期">When D was closer</dt><dd id="crWin"></dd></div>
+      <div><dt data-zh="D 误差更大的时期">When D missed by more</dt><dd id="crLoss"></dd></div>
+      <div><dt data-zh="截至所选日期的平均绝对误差">Mean absolute error to date</dt><dd id="crNet"></dd></div>
+    </dl>
+    <p id="crExplain" role="status"></p>
+    <p class="crFoot" data-zh="拖动上方滑块可改变截止日。首次出现的例子是回看历史后选出的，仅用来解释胜率与误差的区别。">Use the slider to change the cutoff. We found the first example after reviewing the data. It illustrates how a win count can differ from an error ranking.</p>
+  </section>
   <div class="crLinks">
     <button type="button" id="crDownload" data-zh="下载逐期预测 CSV ↓">Download forecasts ↓</button>
     <a href="https://github.com/Camus512/volatility-benchmark/blob/main/research/CORRELATION.md" data-zh="用 Python 复算 ↗">Reproduce in Python ↗</a>

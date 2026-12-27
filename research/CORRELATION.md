@@ -16,6 +16,12 @@ We forecast the correlation of daily changes in two currencies over the next 20 
 
 Across the three pairs, D improved on each single lookback. Its error was 2.26% higher than M's. D beat M in 78 of the 169 periods after averaging absolute errors across pairs. To see how pooling can hide differences, [select USD and GBP](https://camus512.github.io/volatility-benchmark/lab.html?view=corr&pair=USD-GBP&base=B#lang=en). On that pair B alone outperformed D.
 
+### Can fewer wins still mean lower error?
+
+[Replay the first 24 periods](https://camus512.github.io/volatility-benchmark/lab.html?view=corr&through=2014-08-15#lang=en). We found this example after inspecting the history. At each date, take the mean absolute error across the three pairs for M and D. Subtract D's error from M's. The positive differences total 0.4743 over 11 dates and the negative differences total −0.4436 over 13 dates. The sum divided by 24 gives D an average advantage of about 0.00128.
+
+Use **Full history** to see the result reverse. The date slider changes only the replay and running totals. The top cards always use the full sample. Choose evaluation dates before inspecting scores when comparing methods for deployment.
+
 ## Reproduce in Python
 
 From the repository root, use Python 3.9 or later. The script uses only the standard library. Download the [original ECB data](https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP.EUR.SP00.A?startPeriod=1999-01-04&endPeriod=2025-12-31&format=csvdata) as `ecb.csv` or use the first command below.

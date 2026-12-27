@@ -92,11 +92,29 @@ function startCorr(rows) {
   $('corrView').hidden = false;
   selects.value = [...selects.options].some(o => o.value === params.get('pair')) ? params.get('pair') : 'all';
   let base = cards.some(c => c.dataset.base === params.get('base')) ? params.get('base') : 'M';
-  let result;
+  let result, breakdown;
+
+  function showMargins(i, row) {
+    const r = breakdown.timeline[i];
+    const fmt = x => x.toFixed(4);
+    const group = (n, avg) => n === 0 ? t("None", "无") : t(n + " periods · " + fmt(avg) + " per period", n +
+      " 期 · 平均相差 " + fmt(avg));
+    const ties = r.ties ? t(" · " + r.ties + " ties", " · " + r.ties + " 期打平") : "";
+    put("crThrough", t("First " + r.count + " periods through ", "前 " + r.count + " 期 · 截至 ") + row.end + ties);
+    put("crWin", group(r.wins, r.avgGain));
+    put("crLoss", group(r.losses, r.avgCost));
+    put("crNet", "D " + fmt(r.d) + "  /  " + base + " " + fmt(r.b));
+    put("crExplain", t("Compared with " + base + ", D saved " + fmt(r.gain) +
+        " in absolute error on wins and added " + fmt(r.cost) + " on losses.",
+        "与 " + base + " 相比，D 赢时累计少错 " + fmt(r.gain) + "，输时累计多错 " + fmt(r.cost) + "。") +
+      (Math.abs(r.d - r.b) <= 1e-12 ? t(" The means tie.", "两者平均误差相同。") :
+        t(" Lower error overall for " + (r.d < r.b ? "D" : base) + ".", (r.d < r.b ? "D" : base) + " 的平均误差更低。")));
+  }
 
   function showPeriod() {
     const i = +step.value;
     const row = result.series[i];
+    showMargins(i, row);
     put('crWindow', row.origin + ' → ' + row.end);
     put('crTrain', t('D trained on ' + row.n + ' earlier periods per pair.', 'D 用每组此前已结束的 ' + row.n + ' 期训练。'));
     put('crPeriod', base + ' ' + row.errors[base].toFixed(4) + '   /   D ' + row.errors.D.toFixed(4));
@@ -116,8 +134,12 @@ function startCorr(rows) {
       wins,
       series
     } = result;
+    breakdown = CorrBoard.margins(series);
+    $('crFirst').disabled = breakdown.first < 0;
+    put('crFirst', breakdown.first < 0 ? t('No such period', '当前对照没有此例') : t('First example', '跳到首次出现的例子'));
     step.max = series.length - 1;
-    step.value = index ?? series.length - 1;
+    const requested = series.findIndex(r => r.end === params.get('through'));
+    step.value = index ?? (requested < 0 ? series.length - 1 : requested);
     for (const c of cards) c.setAttribute('aria-pressed', c.dataset.base === base ? 'true' : 'false');
     for (const m of 'ABCMD') put('cr' + m, mae[m].toFixed(4));
     const first = series[0],
@@ -132,12 +154,18 @@ function startCorr(rows) {
       ' 期中，D 有 ' + wins + ' 期胜过 ' + base + '。'));
 
     showPeriod();
+    syncLink();
+  }
+
+  function syncLink() {
+    const pair = selects.value;
     if (location.protocol !== 'file:') {
       const query = new URLSearchParams({
         view: 'corr'
       });
       if (pair !== 'all') query.set('pair', pair);
       if (base !== 'M') query.set('base', base);
+      if (+step.value < result.series.length - 1) query.set('through', result.series[+step.value].end);
       history.replaceState(null, '', location.pathname + '?' + query + languageHash(zh));
     }
   }
@@ -161,6 +189,15 @@ function startCorr(rows) {
   };
   selects.onchange = render;
   step.oninput = showPeriod;
+  step.onchange = syncLink;
+
+  function jump(i) {
+    step.value = i;
+    showPeriod();
+    syncLink();
+  }
+  $('crFirst').onclick = () => jump(breakdown.first);
+  $('crLast').onclick = () => jump(result.series.length - 1);
   window.matchMedia('(max-width:540px)').addEventListener('change', showPeriod);
   for (const c of cards) c.onclick = () => {
     base = c.dataset.base;
@@ -168,4 +205,7 @@ function startCorr(rows) {
   };
   $('crDownload').onclick = () => saveCorr(rows, selects.value);
   translate();
+  if (params.get('through') === result.series[+step.value].end) {
+    document.querySelector('.crBalance').scrollIntoView({ block: 'center' });
+  }
 }

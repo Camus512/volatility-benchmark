@@ -368,3 +368,78 @@
   }
 
 }
+
+#corrView .crBalance {
+  margin: 0 0 16px;
+  padding: 18px 22px;
+  background: #fff;
+  border: 1px solid #dce4ef;
+  border-radius: 10px
+}
+
+#corrView .crBalance h3 {
+  font-size: 18px;
+  margin: 0
+}
+
+#corrView .crBalance .crLinks,
+#corrView .crBalance dl,
+#corrView .crBalance dd {
+  margin: 0
+}
+
+#corrView .crBalance dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px
+}
+
+#corrView .crBalance dl div {
+  background: #f3f7fc;
+  border-radius: 8px;
+  padding: 12px 16px
+}
+
+#corrView .crBalance dt,
+#corrView #crThrough,
+#corrView .crFoot {
+  font-size: 13px;
+  color: #52647b
+}
+
+#corrView .crBalance dd {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px
+}
+
+#corrView #crExplain {
+  margin: 12px 0 3px
+}
+
+#corrView #crFirst:enabled {
+  color: #174dbf;
+  border-color: #a3bff7;
+  background: #eef4ff
+}
+
+#corrView #crFirst:disabled {
+  color: #596b81;
+  cursor: default;
+  background: #f5f7fa
+}
+
+@media(max-width:830px) {
+  #corrView .crBalance {
+    padding: 14px
+  }
+
+  #corrView .crBalance dl {
+    grid-template-columns: 1fr
+  }
+
+  #corrView .crBalance .crLinks button {
+    padding: 8px 10px
+  }
+}
