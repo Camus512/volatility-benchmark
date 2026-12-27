@@ -20,6 +20,7 @@
 
 | 入口 | 可以做什么 |
 |---|---|
+| [组合实验](https://camus512.github.io/volatility-benchmark/lab.html?view=mix#lang=zh) | 改变相关系数，找出夏普比率最高的配比，再用后半段数据和五五分比较。可使用模拟收益或在本机导入 CSV。 |
 | [模拟挑战](https://camus512.github.io/volatility-benchmark/lab.html#track=challenge&lang=zh&mix=0-100-0) | 先把过去 20 日的权重设为 100%，应当与基准打平。再调节 5 日和 60 日权重，查看误差和区间。可分享权重链接，或下载特征，用自己的模型预测。 |
 | [自有数据](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh) | 导入含真实值、基准预测和最多 20 组候选预测的 CSV，按日期等权评分，导出汇总报告。 |
 | [研究基准](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=zh) | 用同一批历史样本比较第 16 个模型。可先载入加权平均值示例，再用 Python 接口接入自己的模型。 |

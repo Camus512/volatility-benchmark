@@ -788,6 +788,471 @@ button.scoreline.active {
   }
 }
 
+.mx {
+  color: #172033;
+  font: inherit;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px
+}
+
+.mx *,
+.mx *::before,
+.mx *::after {
+  box-sizing: border-box
+}
+
+.mxGrid {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 18px;
+  align-items: start
+}
+
+.mxPanel {
+  background: #fff;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  padding: 24px;
+  min-width: 0;
+  box-shadow: 0 1px 2px #1720330d, 0 8px 24px #17203308
+}
+
+.mxPanel h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 650
+}
+
+.mxPanel p {
+  margin: 0 0 14px;
+  color: #52627a;
+  line-height: 1.5
+}
+
+.mxAssets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px
+}
+
+.mxAssets div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  border: 1px solid #e4eaf3;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #f8faff
+}
+
+.mxAssets strong {
+  flex: none;
+  min-width: 34px;
+  font-size: 15px;
+  font-weight: 700
+}
+
+.mxAssets span {
+  color: #52627a;
+  font-size: 13px;
+  line-height: 1.35;
+  min-width: 0;
+  overflow-wrap: anywhere
+}
+
+.mxControl {
+  margin-top: 16px
+}
+
+.mxControl label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 14px
+}
+
+.mxControl output {
+  font-weight: 650;
+  color: #215bed;
+  font-variant-numeric: tabular-nums
+}
+
+.mx input[type=range] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: #215bed;
+  cursor: pointer
+}
+
+.mxEnds {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  color: #7b899e;
+  font-size: 11px
+}
+
+.mxActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px
+}
+
+.mx button {
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid #cfd9e7;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d2b42;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s, background .12s
+}
+
+.mx button:hover {
+  background: #f5f8fd;
+  box-shadow: 0 2px 6px #17203314
+}
+
+.mx button:active {
+  transform: translateY(1px)
+}
+
+.mx button.mxPrimary {
+  background: #215bed;
+  border-color: #215bed;
+  color: #fff;
+  box-shadow: 0 2px 8px #215bed40
+}
+
+.mx button.mxPrimary:hover {
+  background: #1950d1
+}
+
+.mx button:focus-visible,
+.mx input:focus-visible {
+  outline: 3px solid #9db9f7;
+  outline-offset: 2px
+}
+
+.mxStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px
+}
+
+.mxStats>div {
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  padding: 12px;
+  background: #f8faff;
+  min-width: 0
+}
+
+.mxStats small {
+  display: block;
+  margin-bottom: 6px;
+  color: #516178;
+  font-size: 11px;
+  line-height: 1.25
+}
+
+.mxStats strong {
+  display: block;
+  font-size: clamp(18px, 2.5vw, 24px);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em
+}
+
+#mxPlot {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  background: #fbfcff
+}
+
+#mxPlot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%
+}
+
+.mxHint {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #c7d9fb;
+  border-radius: 10px;
+  background: #edf4ff;
+  color: #1d4388;
+  font-size: 13px;
+  line-height: 1.45
+}
+
+.mxPanel.mxTest {
+  margin-top: 18px
+}
+
+.mxPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px
+}
+
+.mxResult {
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  padding: 13px;
+  background: #f8faff;
+  min-width: 0
+}
+
+.mxResult strong {
+  display: block;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums
+}
+
+@media(max-width:760px) {
+  .mx {
+    padding: 12px
+  }
+
+  .mxGrid {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .mxPanel {
+    padding: 18px;
+    border-radius: 12px
+  }
+}
+
+@media(max-width:420px) {
+  .mx {
+    padding: 8px
+  }
+
+  .mxPanel {
+    padding: 14px
+  }
+
+  .mxPanel h2 {
+    font-size: 18px
+  }
+
+  .mxStats {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .mxStats>div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px
+  }
+
+  .mxStats small {
+    margin: 0
+  }
+
+  .mxPair {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .mxActions button {
+    flex: 1 1 130px
+  }
+}
+
+.mxJump {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 8px;
+  padding: 12px 16px;
+  color: #154096;
+  background: #eaf2ff;
+  border: 1px solid #c7dbff;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px
+}
+
+.mxBack {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #194dbb;
+  font-size: 14px
+}
+
+.mx .mxControl input[type=range] {
+  cursor: pointer;
+  width: 100%;
+  min-height: 28px;
+  accent-color: #215bed
+}
+
+.mx .mxAssets {
+  margin-top: 16px
+}
+
+.mx .mxEnds {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #4b5e77;
+  gap: 4px
+}
+
+.mx .mxStats {
+  margin-top: 14px
+}
+
+.mxDot {
+  color: #215bed
+}
+
+.mxRing {
+  color: #00755a
+}
+
+.mx .mxTest {
+  margin-top: 18px
+}
+
+.mx .mxPair {
+  margin-top: 14px
+}
+
+.mx .mxResult strong,
+.mx .mxResult button {
+  margin-top: 10px
+}
+
+.mx .mxResult p {
+  margin-top: 4px
+}
+
+.mx .mxResult span {
+  font-size: 13px;
+  color: #465774
+}
+
+.mx .mxResult:nth-child(2) {
+  background: #ebf3ff
+}
+
+.mx .mxPrimary {
+  background: #1d51cb;
+  color: white;
+  border-color: #1d51cb
+}
+
+.mx #mxError:not(:empty) {
+  margin: 10px 0;
+  color: #a02613
+}
+
+.mx details {
+  margin-top: 16px
+}
+
+.mx summary {
+  cursor: pointer;
+  color: #1b4eac;
+  font-weight: 520
+}
+
+.mx details p {
+  margin-top: 8px
+}
+
+.mx #mxPlot {
+  margin-top: 7px;
+  border: none;
+  background: white
+}
+
+.mx #mxPlot:not(:has(svg)) {
+  display: flex;
+  min-height: 160px;
+  padding: 24px;
+  background: #f1f6ff;
+  align-items: center
+}
+
+.mx #mxPlot svg {
+  margin: auto
+}
+
+.mx .mxHint {
+  font-size: 14px
+}
+
+.mx .mxGrid {
+  align-items: stretch
+}
+
+.mx {
+  padding: 14px 0 0
+}
+
+@media(max-width:930px) {
+  .mx .mxGrid {
+    grid-template-columns: 1fr
+  }
+
+  .mx .mxStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+  }
+
+  .mx .mxStats>div {
+    display: block;
+    padding: 8px
+  }
+
+  .mx .mxStats small {
+    margin-bottom: 6px
+  }
+
+  .mx .mxStats strong {
+    font-size: 18px
+  }
+
+  .mx .mxStats {
+    gap: 6px
+  }
+}
+
+@media(max-width:380px) {
+  .mx .mxStats strong {
+    font-size: 16px
+  }
+
+  .mx .mxEnds {
+    font-size: 11px
+  }
+}
+
 /* Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -2363,6 +2828,71 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
 <span class="local" data-zh="本机运算 · 文件不上传">Files stay on this device</span></section>
 </header>
 <main class="wrap" id="content" tabindex="-1">
+<section class="mx" id="mixView" hidden aria-label="Portfolio lab · 组合实验">
+<a class="mxBack" data-route="lab.html" href="lab.html" data-zh="← 返回预测实验室">← Forecast Lab</a>
+<div class="mxGrid">
+<article class="mxPanel">
+<h2 data-zh="两种策略，如何分配？">How much goes to each strategy?</h2>
+<p data-zh="年化假设 · 无风险利率 3%">Annual assumptions · 3% risk-free rate</p>
+<div class="mxAssets">
+<div><strong>B</strong><span data-zh="预期收益 15%　波动率 10%">15% return · 10% volatility</span></div>
+<div><strong>C</strong><span data-zh="预期收益 10%　波动率 5%">10% return · 5% volatility</span></div>
+</div>
+<div class="mxControl">
+<label for="mxWeight"><span data-zh="资金配比">Allocation</span><output id="mxSplit" for="mxWeight"></output></label>
+<input type="range" id="mxWeight" min="0" max="100" step="0.01" value="30">
+<div class="mxEnds"><span data-zh="全投 C">All C</span><span data-zh="全投 B">All B</span></div>
+</div>
+<div class="mxControl">
+<label for="mxRho"><span data-zh="收益相关系数 ρ">Correlation ρ</span><output id="mxR" for="mxRho"></output></label>
+<input type="range" id="mxRho" min="-1" max="1" step="0.01" value="0">
+<div class="mxEnds"><span data-zh="完全反向">Inverse</span><span data-zh="不相关">Uncorrelated</span><span data-zh="完全同向">In sync</span></div>
+</div>
+<div class="mxActions">
+<button class="mxPrimary" id="mxBest" data-zh="应用最优配比">Use best mix</button>
+<button id="mxStress" data-zh="试试 ρ = 0.8">Try ρ = 0.8</button>
+<button id="mxReset" data-zh="重置">Reset</button>
+</div>
+</article>
+<article class="mxPanel">
+<h2 data-zh="当前组合的表现">Your portfolio</h2>
+<div class="mxStats">
+<div><small data-zh="年化预期收益">Annual return</small><strong id="mxRet"></strong></div>
+<div><small data-zh="年化波动率">Volatility</small><strong id="mxVol"></strong></div>
+<div><small data-zh="夏普比率">Sharpe ratio</small><strong id="mxSharpe"></strong></div>
+</div>
+<div class="mxEnds"><span data-zh="纵轴为夏普比率 · 横轴为 B 占比">Sharpe vs. weight in B</span><span><b class="mxDot">●</b> <span data-zh="当前">Current</span>　<b class="mxRing">◯</b> <span data-zh="最优">Best</span></span></div>
+<div id="mxPlot"></div>
+<div class="mxHint" role="status" id="mxHint"></div>
+</article>
+</div>
+<article class="mxPanel mxTest">
+<h2 data-zh="前半段的最优配比，后半段还有效吗？">Does the first half’s best mix hold up?</h2>
+<p id="mxIntro"></p>
+<div class="mxPair">
+<div class="mxResult"><span data-zh="① 前半段 · 选出配比">① First half · Choose weights</span><strong id="mxTrain"></strong><p id="mxTrainInfo"></p></div>
+<div class="mxResult"><span data-zh="② 后半段 · 保持原配比">② Second half · Keep weights fixed</span>
+<button id="mxReveal" class="mxPrimary" data-zh="揭晓后半段结果">Reveal later results</button>
+<div id="mxLater" hidden role="status"><strong id="mxTestScore"></strong><p id="mxCompare"></p></div>
+</div>
+</div>
+<div class="mxActions">
+<input id="mxFile" hidden type="file" accept=".csv,text/csv">
+<button id="mxImport" data-zh="导入自己的日收益率">Import daily returns</button>
+<button id="mxExample" data-zh="下载模拟数据 CSV">Download example CSV</button>
+<button id="mxClear" hidden data-zh="清除文件并恢复模拟">Clear file and reset</button>
+</div>
+<p role="alert" id="mxError"></p>
+<details><summary data-zh="配比公式、数据格式与限制">Formula, input format and limits</summary>
+<p data-zh="上方曲线按 S = (组合年化收益 − 3%) ÷ 组合年化波动率 计算。B 的比例为 x，C 的比例为 1 − x。分别检查导数为零的点及两端，资金不能为负。">The curve shows S = (annual return − 3%) / annual volatility. Allocate x to B and 1 − x to C. Compare interior stationary points with both endpoints. No short sales.</p>
+<p data-zh="下方实验独立于滑块。CSV 表头为 day,B,C，日期按 YYYY-MM-DD 递增，两列为每日简单收益率，1 表示 1%。需有 120 至 20,000 个日期，最多 2 MiB。文件只在当前页面处理。">The split test is separate from the sliders. Use day,B,C with increasing YYYY-MM-DD dates and daily simple returns in percent. Enter 1 for 1%. Use 120–20,000 dates, up to 2 MiB. Files stay in this tab.</p>
+<p data-zh="前后两段分别计算日均收益率 × 252、日收益率总体标准差 × √252 和相关系数。假设每日恢复固定配比，忽略交易成本。单次历史或模拟结果无法保证未来收益。">Each half uses 252 times mean daily returns, population standard deviations scaled by √252, and sample correlations. Weights are reset daily without costs. Simulation and historical results cannot guarantee future returns.</p>
+</details>
+</article>
+</section>
+
+<div id="forecastView">
+<a class="mxJump" href="lab.html?view=mix" data-route="lab.html?view=mix" data-zh="组合实验 · 改变相关性，寻找夏普比率最高的配比 →">Portfolio Lab · Find the mix with the highest Sharpe ratio →</a>
 <div id="tabs" role="group" aria-label="Experiment">
 <button data-track="challenge" data-zh="模拟挑战">Synthetic challenge</button>
 <button data-track="private" data-zh="自有数据">Your own data</button>
@@ -2441,6 +2971,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
 <article class="panel lesson"><div class="eyebrow" data-zh="如何解读">HOW TO READ IT</div><h3 id="question"></h3><p id="explain"></p></article>
 </section>
 </div>
+</div>
 </main>
 <footer class="siteFoot">
   <div class="wrap">
@@ -2459,6 +2990,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
         <a href="risk.html?view=watch" data-route="risk.html?view=watch" data-zh="自选股监测">Watchlist</a>
         <a href="risk.html" data-route="risk.html" data-zh="个股风险">Stock risk</a>
         <a href="lab.html" data-route="lab.html" data-zh="预测实验室">Forecast Lab</a>
+        <a href="lab.html?view=mix" data-route="lab.html?view=mix" data-zh="组合实验">Portfolio Lab</a>
         <a href="arena.html" data-route="arena.html" data-zh="预测赛">Forecast Arena</a>
       </div>
       <div class="footGroup">
@@ -2872,6 +3404,473 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
   };
 })();
 
+const Mix = (() => {
+  "use strict";
+
+  function classroom(rho) {
+    if (typeof rho !== "number" || !Number.isFinite(rho) || rho < -1 || rho > 1) {
+      throw new RangeError("rho must be a finite number in [-1, 1]");
+    }
+    return {
+      b: 15,
+      c: 10,
+      sb: 10,
+      sc: 5,
+      rho
+    };
+  }
+
+  function at(p, x) {
+    if (!p || typeof p !== "object") throw new TypeError("invalid params");
+    const {
+      b,
+      c,
+      sb,
+      sc,
+      rho
+    } = p;
+    for (const v of [b, c, sb, sc, rho]) {
+      if (typeof v !== "number" || !Number.isFinite(v)) throw new TypeError("params must be finite numbers");
+    }
+    if (sb < 0 || sc < 0) throw new RangeError("volatilities must be non-negative");
+    if (rho < -1 || rho > 1) throw new RangeError("rho must be in [-1, 1]");
+    if (typeof x !== "number" || !Number.isFinite(x) || x < 0 || x > 1) {
+      throw new RangeError("x must be a finite number in [0, 1]");
+    }
+    const ret = x * b + (1 - x) * c;
+    const d = x * sb - (1 - x) * sc;
+    const vol = Math.sqrt(d * d + 2 * x * (1 - x) * sb * sc * (1 + rho));
+    const sharpe = vol < 1e-9 ? null : (ret - 3) / vol;
+    return {
+      x,
+      ret,
+      vol,
+      sharpe
+    };
+  }
+
+  // Test both endpoints and the single possible stationary point.
+  function best(p) {
+    const cands = [at(p, .5), at(p, 0), at(p, 1)];
+    const {
+      b,
+      c,
+      sb,
+      sc,
+      rho
+    } = p;
+    if (sb < 1e-9 || sc < 1e-9 || rho === -1) return null;
+    const vB = sb * sb,
+      vC = sc * sc,
+      k = rho * sb * sc;
+    const A = b - 3,
+      D = c - 3;
+    const den = A * vC + D * vB - (A + D) * k;
+    if (den !== 0 && Number.isFinite(den)) {
+      const x = (A * vC - D * k) / den;
+      if (Number.isFinite(x) && x > 0 && x < 1) cands.push(at(p, x));
+    }
+
+    if (cands.some(r => r.sharpe === null)) return null;
+    return cands.reduce((top, r) => {
+      const delta = r.sharpe - top.sharpe;
+      if (delta > 1e-12) return r;
+      if (Math.abs(delta) <= 1e-12 && top.x !== .5 && r.vol < top.vol) return r;
+      return top;
+    });
+  }
+
+  function moments(rows) {
+    if (!Array.isArray(rows) || rows.length === 0) throw new RangeError("rows must be a non-empty array");
+    const n = rows.length;
+    let mb = 0,
+      mc = 0;
+    for (const r of rows) {
+      if (!r || typeof r !== "object" || typeof r.b !== "number" || typeof r.c !== "number") {
+        throw new TypeError("each row must have numeric b and c");
+      }
+      if (!Number.isFinite(r.b) || !Number.isFinite(r.c)) throw new RangeError("returns must be finite");
+      mb += r.b;
+      mc += r.c;
+    }
+    mb /= n;
+    mc /= n;
+    let vb = 0,
+      vc = 0,
+      cov = 0;
+    for (const r of rows) {
+      const db = r.b - mb,
+        dc = r.c - mc;
+      vb += db * db;
+      vc += dc * dc;
+      cov += db * dc;
+    }
+    vb /= n;
+    vc /= n;
+    cov /= n;
+    if (vb < 1e-20 || vc < 1e-20) throw new RangeError("zero variance in at least one series");
+    const sb = Math.sqrt(vb) * Math.sqrt(252);
+    const sc = Math.sqrt(vc) * Math.sqrt(252);
+    const rhoRaw = cov / Math.sqrt(vb * vc);
+    const rho = Math.abs(rhoRaw) > 1 - 1e-13 ? Math.sign(rhoRaw) : (Math.abs(rhoRaw) < 1e-13 ? 0 : rhoRaw);
+    return {
+      b: 252 * mb,
+      c: 252 * mc,
+      sb,
+      sc,
+      rho
+    };
+  }
+
+  function parseReturns(text, lang = "en") {
+    const zh = lang === "zh",
+      fail = m => {
+        throw new Error(m)
+      };
+    if (new TextEncoder().encode(text).length > 2 * 1024 * 1024) fail(zh ? "超过 2 MiB 限制。" :
+      "Exceeds 2 MiB limit.");
+    const [h, ...lines] = VB.parse(text, lang);
+    if (h.map(s => s.trim()).join(",") !== "day,B,C" || h.length !== 3) fail(zh ? "表头须为 day,B,C。" :
+      "Header must be day,B,C.");
+    const reD = /^\d{4}-\d{2}-\d{2}$/,
+      reN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+    const rows = [];
+    let prev = null;
+    for (let i = 2; i <= lines.length + 1; i++) {
+      const p = lines[i - 2];
+      if (p.length !== 3) fail(zh ? `第 ${i} 行需要三列。` : `Expected three columns at row ${i}.`);
+      const ds = p[0].trim(),
+        bs = p[1].trim(),
+        cs = p[2].trim();
+      if (!reD.test(ds)) fail(zh ? "日期格式须为 YYYY-MM-DD。" : "Expected YYYY-MM-DD.");
+      const [y, m, d] = ds.split("-").map(Number);
+      const t = Date.UTC(y, m - 1, d),
+        dt = new Date(t);
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) fail(zh ?
+        `第 ${i} 行日期无效。` : `Row ${i}: invalid date.`);
+      if (!reN.test(bs) || !reN.test(cs)) fail(zh ? `第 ${i} 行数值无效。` : `Row ${i}: invalid number.`);
+      const b = Number(bs),
+        c = Number(cs);
+      if (!isFinite(b) || !isFinite(c)) fail(zh ? `第 ${i} 行数值无效。` : `Row ${i}: invalid number.`);
+      if (b < -100 || b > 1000 || c < -100 || c > 1000) fail(zh ? `第 ${i} 行超出范围。` : `Row ${i}: out of range.`);
+      if (prev !== null && t <= prev) fail(zh ? `第 ${i} 行日期须严格递增。` :
+      `Row ${i}: dates must strictly increase.`);
+      prev = t;
+      rows.push({
+        day: ds,
+        b,
+        c
+      });
+    }
+    if (rows.length < 120 || rows.length > 20000) fail(zh ? "行数须为 120 至 20000。" :
+      "Row count must be 120 to 20000.");
+    return rows;
+
+  }
+  // A teaching series with controlled moments. Both halves span a whole number
+  // of sine/cosine cycles, so their means, variances and correlation are exact.
+  function demoReturns() {
+    const rows = [],
+      d = new Date("2023-01-02T00:00:00Z");
+    for (let i = 0; i < 504; i++) {
+      while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() + 1);
+      const t = (i % 252) * 2 * Math.PI * 17 / 252,
+        u = Math.SQRT2 * Math.sin(t),
+        v = Math.SQRT2 * Math.cos(t);
+      const shock = i < 252 ? v : .8 * u + .6 * v;
+      rows.push({
+        day: d.toISOString().slice(0, 10),
+        b: 15 / 252 + 10 * u / Math.sqrt(252),
+        c: 10 / 252 + 5 * shock / Math.sqrt(252)
+      });
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+    return rows;
+  }
+
+  function demoCSV() {
+    return ["day,B,C", ...demoReturns().map(r => [r.day, r.b, r.c].join(","))].join("\r\n") + "\r\n"
+  }
+
+  function compare(rows) {
+    const split = Math.floor(rows.length / 2);
+    const train = moments(rows.slice(0, split)),
+      pick = best(train);
+    const later = moments(rows.slice(split));
+    return {
+      train,
+      pick,
+      later,
+      fixed: pick ? at(later, pick.x) : null,
+      equal: at(later, .5),
+      split
+    };
+  }
+  return {
+    classroom,
+    at,
+    best,
+    moments,
+    compare,
+    parseReturns,
+    demoCSV,
+    demoReturns
+  }
+})();
+if (typeof module !== "undefined") module.exports = Mix;
+
+function startMix() {
+  "use strict";
+
+  function drawMix(p, x, zh) {
+    const opt = Mix.best(p);
+    if (!opt) return '';
+    const W = 620,
+      H = 296,
+      L = 62,
+      R = 30,
+      T = 18,
+      Bo = 50;
+    const pw = W - L - R,
+      ph = H - T - Bo;
+    const N = 200,
+      pts = [];
+    let mn = Infinity,
+      mx = -Infinity;
+    for (let i = 0; i <= N; i++) {
+      const xi = i / N,
+        v = Mix.at(p, xi).sharpe;
+      if (v === null) return '';
+      pts.push(v);
+      if (v < mn) mn = v;
+      if (v > mx) mx = v;
+    }
+    if (mx - mn < 1e-9) {
+      mx += 1;
+      mn -= 1;
+    }
+    const padY = (mx - mn) * 0.12;
+    let y0 = mn - padY,
+      y1 = mx + padY;
+    if (y0 < 0 && mn >= 0) y0 = 0;
+    const X = t => L + t * pw;
+    const Y = v => T + (y1 - v) / (y1 - y0) * ph;
+    const f2 = v => v.toFixed(2);
+    let g = '';
+    for (let i = 0; i <= 4; i++) {
+      const v = y0 + (y1 - y0) * i / 4,
+        yy = Y(v);
+      g +=
+        `<line x1="${L}" y1="${yy.toFixed(1)}" x2="${W - R}" y2="${yy.toFixed(1)}" stroke="#e3e8f0" stroke-width="1"/>`;
+      g +=
+        `<text x="${L - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="15" fill="#555">${f2(v)}</text>`;
+    }
+    for (let i = 0; i <= 4; i++) {
+      const t = i / 4,
+        xx = X(t);
+      g += `<text x="${xx}" y="${H - Bo + 22}" text-anchor="middle" font-size="15" fill="#555">${i * 25}%</text>`;
+    }
+    let poly = '';
+    for (let i = 0; i <= N; i++) poly += `${i ? ' ' : ''}${X(i / N).toFixed(2)},${Y(pts[i]).toFixed(2)}`;
+    const area = `${X(0)},${Y(y0)} ${poly} ${X(1)},${Y(y0)}`;
+    const guides =
+      `<line x1="${X(opt.x)}" y1="${T}" x2="${X(opt.x)}" y2="${H - Bo}" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="4 4"/>` +
+      `<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${H - Bo}" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="4 4"/>`;
+    const cv = Mix.at(p, x).sharpe;
+    const cur = cv !== null ? `<circle cx="${X(x)}" cy="${Y(cv)}" r="4" fill="#215bed"/>` : '';
+    const op =
+      `<circle cx="${X(opt.x)}" cy="${Y(opt.sharpe)}" r="6" fill="#fff" stroke="#18a058" stroke-width="2.5"/>`;
+    const label = zh ? '夏普比率随策略 B 权重的变化' : 'Sharpe ratio versus weight in B';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;font-family:system-ui,-apple-system,sans-serif" role="img" aria-label="${label}">` +
+      `<title>${label}</title>` +
+      `<defs><linearGradient id="grad-mix" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#215bed" stop-opacity="0.22"/><stop offset="100%" stop-color="#215bed" stop-opacity="0.02"/></linearGradient></defs>` +
+      `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>` +
+      `<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" stroke="#c9d2e0" stroke-width="1"/>` +
+      g +
+      `<polygon points="${area}" fill="url(#grad-mix)"/>` +
+      `<polyline points="${poly}" fill="none" stroke="#215bed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>` +
+      guides + op + cur + `</svg>`;
+  }
+
+  function renderMix(p, x, zh) {
+    const cur = Mix.at(p, x),
+      best = Mix.best(p),
+      eq = Mix.at(p, 0.5);
+    const put = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = v;
+    };
+    const pct = v => (Math.round(v * 100) / 100).toFixed(2) + '%';
+    const fmt = v => v == null ? '—' : v.toFixed(3);
+    put('mxRet', pct(cur.ret));
+    put('mxVol', pct(cur.vol));
+    put('mxSharpe', fmt(cur.sharpe));
+    put('mxSplit', 'B ' + +(x * 100).toFixed(2) + '% · C ' + +((1 - x) * 100).toFixed(2) + '%');
+    put('mxR', Number(p.rho).toFixed(2));
+    const plot = document.getElementById('mxPlot');
+    const hint = document.getElementById('mxHint');
+    const btn = document.getElementById('mxBest');
+    if (btn) btn.disabled = !best;
+    if (p.rho === -1) {
+      if (plot) plot.innerHTML = '';
+      put('mxPlot', zh ?
+        '当相关性为 -1 且零波动时，x=1/3 处的夏普比率无定义。' :
+        'At a correlation of -1, Sharpe is undefined at x=1/3, where volatility is zero.');
+      if (hint) hint.textContent = zh ?
+        '相关性为 -1 时，B 和 C 的波动能完全抵消，因此没有有限的最大夏普比率。' :
+        'At a correlation of -1, the offsetting weights give no finite maximum Sharpe ratio.';
+      return;
+    }
+    if (plot) plot.innerHTML = best ? drawMix(p, x, zh) : '';
+    if (hint) hint.textContent = best ?
+      (zh ?
+        '最优配置约 B ' + +(best.x * 100).toFixed(2) + '%，最高夏普 ' + fmt(best.sharpe) + '，比等权高 ' + fmt(best.sharpe - eq
+          .sharpe) + '。' :
+        'Best mix is about B ' + +(best.x * 100).toFixed(2) + '% with max Sharpe ' + fmt(best.sharpe) +
+        ', which is ' + fmt(best.sharpe - eq.sharpe) + ' above equal weights.') :
+      '';
+  }
+
+  const el = id => document.getElementById(id);
+  const text = (id, v) => el(id).textContent = v;
+  const weight = el("mxWeight"),
+    rho = el("mxRho");
+  let zh = preferChinese(new URLSearchParams(location.hash.slice(1)));
+  const t = (en, cn) => zh ? cn : en;
+  const labels = [...document.querySelectorAll("[data-zh]")].map(e => [e, e.textContent]);
+  const headerTexts = [
+    [".eyebrow", "Portfolio lab · Two strategies", "组合实验 · 两种策略"],
+    ["h1", "What changes when strategies move together?", "相关性如何改变最优配比？"],
+    ["p", "Move the sliders to compare risk and return. Try ρ = 0.8 before changing the weights.",
+      "先保持 B 占 30%，把相关系数调至 0.8。观察夏普比率，再试着找回曲线的最高点。"
+    ]
+  ];
+  el("forecastView").hidden = true;
+  el("mixView").hidden = false;
+  const draw = () => renderMix(Mix.classroom(+rho.value), +weight.value / 100, zh);
+  weight.oninput = rho.oninput = draw;
+  el("mxBest").onclick = () => {
+    const optimum = Mix.best(Mix.classroom(+rho.value));
+    if (optimum) weight.value = (100 * optimum.x).toFixed(2);
+    draw()
+  };
+  el("mxReset").onclick = () => {
+    weight.value = 30;
+    rho.value = 0;
+    draw()
+  };
+  el("mxStress").onclick = () => {
+    rho.value = .8;
+    draw()
+  };
+  let sample, custom = false,
+    shown = false,
+    serial = 0;
+  const fmt = n => n == null ? "—" : n.toFixed(3);
+
+  function showTest() {
+    el("mxClear").hidden = !custom;
+    el("mxReveal").hidden = shown;
+    el("mxLater").hidden = !shown;
+    const {
+      train,
+      pick,
+      later,
+      fixed,
+      equal
+    } = sample;
+    const mix = +(pick.x * 100).toFixed(2);
+    text("mxIntro", custom ? t(
+      "Your returns. Fit only on earlier dates. The sliders above use the original example.",
+      "自有数据。只用前半段选择配比。上方滑块仍使用教学示例。") : t(
+      "504 simulated daily returns. Only correlation changes between the two halves. Will the first mix still beat a 50/50 split?",
+      "用 504 天的模拟收益做对照。两段中，B 和 C 各自的平均收益和波动率保持不变，只有相关系数改变。前半段选出的配比，后来还能跑赢五五分吗？"));
+    text("mxTrain", "B " + mix + "% · C " + +(100 - mix).toFixed(2) + "%");
+    text("mxTrainInfo", sample.first + " · ρ " + train.rho.toFixed(2) + " · " + t("Sharpe ", "夏普 ") + fmt(pick
+      .sharpe));
+    text("mxTestScore", t("Fixed ", "原配比 ") + fmt(fixed.sharpe) + "  /  " + t("Equal ", "五五分 ") + fmt(equal
+      .sharpe));
+    const bOnly = fmt(Mix.at(later, 1).sharpe), cOnly = fmt(Mix.at(later, 0).sharpe);
+    text("mxCompare", sample.second + " · ρ " + later.rho.toFixed(2) +
+      t(" · Sharpe for B alone ", " · 单持 B 的夏普 ") + bOnly + t(", C alone ", "，单持 C 为 ") + cOnly +
+      (fixed.sharpe == null || equal.sharpe == null ? t(". A dash means zero volatility.", "。破折号表示波动率为零。") :
+        !custom ? t(". Both mixes lag C alone.", "。两种配比都输给了单持 C。") : ""));
+  }
+
+  function setRows(rows, isPrivate) {
+    const result = Mix.compare(rows);
+    if (!result.pick) throw new RangeError();
+    const period = (i, j) => rows[i].day + " → " + rows[j].day;
+    sample = {
+      ...result,
+      first: period(0, result.split - 1),
+      second: period(result.split, rows.length - 1)
+    };
+    custom = isPrivate;
+    shown = false;
+    showTest();
+  }
+
+  function reset() {
+    serial++;
+    text("mxError", "");
+    setRows(Mix.demoReturns(), false)
+  }
+  el("mxReveal").onclick = () => {
+    shown = true;
+    showTest()
+  };
+  el("mxClear").onclick = reset;
+  el("mxImport").onclick = () => el("mxFile").click();
+  el("mxFile").onchange = async e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    reset();
+    const token = serial;
+    try {
+      if (f.size > 2097152) throw Error(t("2 MiB limit.", "文件上限 2 MiB。"));
+      const raw = await f.text();
+      if (token !== serial) return;
+      setRows(Mix.parseReturns(raw, zh ? "zh" : "en"), true);
+    } catch (err) {
+      if (token !== serial) return;
+      text("mxError", t("Showing simulation. ", "当前显示模拟数据。") + (err instanceof RangeError ? t(
+        "A zero-volatility case prevents this comparison.", "存在零波动情况，无法完成对照。") : err.message));
+    }
+  };
+  el("mxExample").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([Mix.demoCSV()], {
+      type: "text/csv;charset=utf-8"
+    }));
+    a.download = "strategy-returns-demo.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  };
+
+  function translate() {
+    document.documentElement.lang = t("en", "zh-CN");
+    document.title = t("Portfolio Lab", "组合实验") + " · Volatility Benchmark";
+    for (const [e, en] of labels) e.textContent = t(en, e.dataset.zh);
+    for (const [selector, en, cn] of headerTexts) document.querySelector("header .intro " + selector).textContent =
+      t(en, cn);
+    text("language", t("中文", "EN"));
+    draw();
+    showTest();
+  }
+  el("language").onclick = () => {
+    zh = !zh;
+    translate();
+    if (location.protocol !== "file:") history.replaceState(null, "", location.pathname + location.search +
+      languageHash(zh));
+  };
+  reset();
+  translate();
+}
+
+if (new URLSearchParams(location.search).get("view") === "mix") {startMix();} else {
+(function(){
 "use strict";
 const el = id => document.getElementById(id);
 const txt = (id, value) => {
@@ -3292,6 +4291,9 @@ el("drop").ondrop = e => {
   ingest(e.dataTransfer.files[0]);
 };
 compute();
+
+})();
+}
 </script>
 <script>
 (() => {

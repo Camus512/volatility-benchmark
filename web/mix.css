@@ -1,0 +1,464 @@
+.mx {
+  color: #172033;
+  font: inherit;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px
+}
+
+.mx *,
+.mx *::before,
+.mx *::after {
+  box-sizing: border-box
+}
+
+.mxGrid {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 18px;
+  align-items: start
+}
+
+.mxPanel {
+  background: #fff;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  padding: 24px;
+  min-width: 0;
+  box-shadow: 0 1px 2px #1720330d, 0 8px 24px #17203308
+}
+
+.mxPanel h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 650
+}
+
+.mxPanel p {
+  margin: 0 0 14px;
+  color: #52627a;
+  line-height: 1.5
+}
+
+.mxAssets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px
+}
+
+.mxAssets div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  border: 1px solid #e4eaf3;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #f8faff
+}
+
+.mxAssets strong {
+  flex: none;
+  min-width: 34px;
+  font-size: 15px;
+  font-weight: 700
+}
+
+.mxAssets span {
+  color: #52627a;
+  font-size: 13px;
+  line-height: 1.35;
+  min-width: 0;
+  overflow-wrap: anywhere
+}
+
+.mxControl {
+  margin-top: 16px
+}
+
+.mxControl label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 14px
+}
+
+.mxControl output {
+  font-weight: 650;
+  color: #215bed;
+  font-variant-numeric: tabular-nums
+}
+
+.mx input[type=range] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: #215bed;
+  cursor: pointer
+}
+
+.mxEnds {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  color: #7b899e;
+  font-size: 11px
+}
+
+.mxActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px
+}
+
+.mx button {
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid #cfd9e7;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d2b42;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s, background .12s
+}
+
+.mx button:hover {
+  background: #f5f8fd;
+  box-shadow: 0 2px 6px #17203314
+}
+
+.mx button:active {
+  transform: translateY(1px)
+}
+
+.mx button.mxPrimary {
+  background: #215bed;
+  border-color: #215bed;
+  color: #fff;
+  box-shadow: 0 2px 8px #215bed40
+}
+
+.mx button.mxPrimary:hover {
+  background: #1950d1
+}
+
+.mx button:focus-visible,
+.mx input:focus-visible {
+  outline: 3px solid #9db9f7;
+  outline-offset: 2px
+}
+
+.mxStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px
+}
+
+.mxStats>div {
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  padding: 12px;
+  background: #f8faff;
+  min-width: 0
+}
+
+.mxStats small {
+  display: block;
+  margin-bottom: 6px;
+  color: #516178;
+  font-size: 11px;
+  line-height: 1.25
+}
+
+.mxStats strong {
+  display: block;
+  font-size: clamp(18px, 2.5vw, 24px);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em
+}
+
+#mxPlot {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  background: #fbfcff
+}
+
+#mxPlot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%
+}
+
+.mxHint {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #c7d9fb;
+  border-radius: 10px;
+  background: #edf4ff;
+  color: #1d4388;
+  font-size: 13px;
+  line-height: 1.45
+}
+
+.mxPanel.mxTest {
+  margin-top: 18px
+}
+
+.mxPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px
+}
+
+.mxResult {
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  padding: 13px;
+  background: #f8faff;
+  min-width: 0
+}
+
+.mxResult strong {
+  display: block;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums
+}
+
+@media(max-width:760px) {
+  .mx {
+    padding: 12px
+  }
+
+  .mxGrid {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .mxPanel {
+    padding: 18px;
+    border-radius: 12px
+  }
+}
+
+@media(max-width:420px) {
+  .mx {
+    padding: 8px
+  }
+
+  .mxPanel {
+    padding: 14px
+  }
+
+  .mxPanel h2 {
+    font-size: 18px
+  }
+
+  .mxStats {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .mxStats>div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px
+  }
+
+  .mxStats small {
+    margin: 0
+  }
+
+  .mxPair {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .mxActions button {
+    flex: 1 1 130px
+  }
+}
+
+.mxJump {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 8px;
+  padding: 12px 16px;
+  color: #154096;
+  background: #eaf2ff;
+  border: 1px solid #c7dbff;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px
+}
+
+.mxBack {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #194dbb;
+  font-size: 14px
+}
+
+.mx .mxControl input[type=range] {
+  cursor: pointer;
+  width: 100%;
+  min-height: 28px;
+  accent-color: #215bed
+}
+
+.mx .mxAssets {
+  margin-top: 16px
+}
+
+.mx .mxEnds {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #4b5e77;
+  gap: 4px
+}
+
+.mx .mxStats {
+  margin-top: 14px
+}
+
+.mxDot {
+  color: #215bed
+}
+
+.mxRing {
+  color: #00755a
+}
+
+.mx .mxTest {
+  margin-top: 18px
+}
+
+.mx .mxPair {
+  margin-top: 14px
+}
+
+.mx .mxResult strong,
+.mx .mxResult button {
+  margin-top: 10px
+}
+
+.mx .mxResult p {
+  margin-top: 4px
+}
+
+.mx .mxResult span {
+  font-size: 13px;
+  color: #465774
+}
+
+.mx .mxResult:nth-child(2) {
+  background: #ebf3ff
+}
+
+.mx .mxPrimary {
+  background: #1d51cb;
+  color: white;
+  border-color: #1d51cb
+}
+
+.mx #mxError:not(:empty) {
+  margin: 10px 0;
+  color: #a02613
+}
+
+.mx details {
+  margin-top: 16px
+}
+
+.mx summary {
+  cursor: pointer;
+  color: #1b4eac;
+  font-weight: 520
+}
+
+.mx details p {
+  margin-top: 8px
+}
+
+.mx #mxPlot {
+  margin-top: 7px;
+  border: none;
+  background: white
+}
+
+.mx #mxPlot:not(:has(svg)) {
+  display: flex;
+  min-height: 160px;
+  padding: 24px;
+  background: #f1f6ff;
+  align-items: center
+}
+
+.mx #mxPlot svg {
+  margin: auto
+}
+
+.mx .mxHint {
+  font-size: 14px
+}
+
+.mx .mxGrid {
+  align-items: stretch
+}
+
+.mx {
+  padding: 14px 0 0
+}
+
+@media(max-width:930px) {
+  .mx .mxGrid {
+    grid-template-columns: 1fr
+  }
+
+  .mx .mxStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+  }
+
+  .mx .mxStats>div {
+    display: block;
+    padding: 8px
+  }
+
+  .mx .mxStats small {
+    margin-bottom: 6px
+  }
+
+  .mx .mxStats strong {
+    font-size: 18px
+  }
+
+  .mx .mxStats {
+    gap: 6px
+  }
+}
+
+@media(max-width:380px) {
+  .mx .mxStats strong {
+    font-size: 16px
+  }
+
+  .mx .mxEnds {
+    font-size: 11px
+  }
+}

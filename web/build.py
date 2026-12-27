@@ -214,12 +214,22 @@ def build_lab():
     def read(name):
         return (ROOT / "web" / name).read_text(encoding="utf-8")
 
-    scripts = ["engine.js", "challenge.js", "research.js", "lab.js"]
+    scripts = ["engine.js", "challenge.js", "research.js", "mix-core.js", "mix.js"]
     js = "\n".join(read(name) for name in scripts)
+    js += (
+        '\nif (new URLSearchParams(location.search).get("view") === "mix") {startMix();} else {\n(function(){\n'
+        + read("lab.js")
+        + "\n})();\n}\n"
+    )
     data = json.dumps(lab_data(), separators=(",", ":"), allow_nan=False).replace(
         "<", r"\u003c"
     )
-    for key, value in [("CSS", read("lab.css")), ("JS", js), ("DATA", data)]:
+    for key, value in [
+        ("CSS", read("lab.css") + "\n" + read("mix.css")),
+        ("MIX", read("mix.html")),
+        ("JS", js),
+        ("DATA", data),
+    ]:
         marker = "<!--" + key + "-->"
         assert html.count(marker) == 1
         html = html.replace(marker, value)

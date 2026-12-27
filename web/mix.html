@@ -1,0 +1,62 @@
+<section class="mx" id="mixView" hidden aria-label="Portfolio lab · 组合实验">
+<a class="mxBack" data-route="lab.html" href="lab.html" data-zh="← 返回预测实验室">← Forecast Lab</a>
+<div class="mxGrid">
+<article class="mxPanel">
+<h2 data-zh="两种策略，如何分配？">How much goes to each strategy?</h2>
+<p data-zh="年化假设 · 无风险利率 3%">Annual assumptions · 3% risk-free rate</p>
+<div class="mxAssets">
+<div><strong>B</strong><span data-zh="预期收益 15%　波动率 10%">15% return · 10% volatility</span></div>
+<div><strong>C</strong><span data-zh="预期收益 10%　波动率 5%">10% return · 5% volatility</span></div>
+</div>
+<div class="mxControl">
+<label for="mxWeight"><span data-zh="资金配比">Allocation</span><output id="mxSplit" for="mxWeight"></output></label>
+<input type="range" id="mxWeight" min="0" max="100" step="0.01" value="30">
+<div class="mxEnds"><span data-zh="全投 C">All C</span><span data-zh="全投 B">All B</span></div>
+</div>
+<div class="mxControl">
+<label for="mxRho"><span data-zh="收益相关系数 ρ">Correlation ρ</span><output id="mxR" for="mxRho"></output></label>
+<input type="range" id="mxRho" min="-1" max="1" step="0.01" value="0">
+<div class="mxEnds"><span data-zh="完全反向">Inverse</span><span data-zh="不相关">Uncorrelated</span><span data-zh="完全同向">In sync</span></div>
+</div>
+<div class="mxActions">
+<button class="mxPrimary" id="mxBest" data-zh="应用最优配比">Use best mix</button>
+<button id="mxStress" data-zh="试试 ρ = 0.8">Try ρ = 0.8</button>
+<button id="mxReset" data-zh="重置">Reset</button>
+</div>
+</article>
+<article class="mxPanel">
+<h2 data-zh="当前组合的表现">Your portfolio</h2>
+<div class="mxStats">
+<div><small data-zh="年化预期收益">Annual return</small><strong id="mxRet"></strong></div>
+<div><small data-zh="年化波动率">Volatility</small><strong id="mxVol"></strong></div>
+<div><small data-zh="夏普比率">Sharpe ratio</small><strong id="mxSharpe"></strong></div>
+</div>
+<div class="mxEnds"><span data-zh="纵轴为夏普比率 · 横轴为 B 占比">Sharpe vs. weight in B</span><span><b class="mxDot">●</b> <span data-zh="当前">Current</span>　<b class="mxRing">◯</b> <span data-zh="最优">Best</span></span></div>
+<div id="mxPlot"></div>
+<div class="mxHint" role="status" id="mxHint"></div>
+</article>
+</div>
+<article class="mxPanel mxTest">
+<h2 data-zh="前半段的最优配比，后半段还有效吗？">Does the first half’s best mix hold up?</h2>
+<p id="mxIntro"></p>
+<div class="mxPair">
+<div class="mxResult"><span data-zh="① 前半段 · 选出配比">① First half · Choose weights</span><strong id="mxTrain"></strong><p id="mxTrainInfo"></p></div>
+<div class="mxResult"><span data-zh="② 后半段 · 保持原配比">② Second half · Keep weights fixed</span>
+<button id="mxReveal" class="mxPrimary" data-zh="揭晓后半段结果">Reveal later results</button>
+<div id="mxLater" hidden role="status"><strong id="mxTestScore"></strong><p id="mxCompare"></p></div>
+</div>
+</div>
+<div class="mxActions">
+<input id="mxFile" hidden type="file" accept=".csv,text/csv">
+<button id="mxImport" data-zh="导入自己的日收益率">Import daily returns</button>
+<button id="mxExample" data-zh="下载模拟数据 CSV">Download example CSV</button>
+<button id="mxClear" hidden data-zh="清除文件并恢复模拟">Clear file and reset</button>
+</div>
+<p role="alert" id="mxError"></p>
+<details><summary data-zh="配比公式、数据格式与限制">Formula, input format and limits</summary>
+<p data-zh="上方曲线按 S = (组合年化收益 − 3%) ÷ 组合年化波动率 计算。B 的比例为 x，C 的比例为 1 − x。分别检查导数为零的点及两端，资金不能为负。">The curve shows S = (annual return − 3%) / annual volatility. Allocate x to B and 1 − x to C. Compare interior stationary points with both endpoints. No short sales.</p>
+<p data-zh="下方实验独立于滑块。CSV 表头为 day,B,C，日期按 YYYY-MM-DD 递增，两列为每日简单收益率，1 表示 1%。需有 120 至 20,000 个日期，最多 2 MiB。文件只在当前页面处理。">The split test is separate from the sliders. Use day,B,C with increasing YYYY-MM-DD dates and daily simple returns in percent. Enter 1 for 1%. Use 120–20,000 dates, up to 2 MiB. Files stay in this tab.</p>
+<p data-zh="前后两段分别计算日均收益率 × 252、日收益率总体标准差 × √252 和相关系数。假设每日恢复固定配比，忽略交易成本。单次历史或模拟结果无法保证未来收益。">Each half uses 252 times mean daily returns, population standard deviations scaled by √252, and sample correlations. Weights are reset daily without costs. Simulation and historical results cannot guarantee future returns.</p>
+</details>
+</article>
+</section>

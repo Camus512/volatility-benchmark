@@ -20,6 +20,7 @@ Compare recent volatility with the prior year, reveal the next 20 sessions and s
 
 | Start here | What you can do |
 |---|---|
+| [Portfolio Lab](https://camus512.github.io/volatility-benchmark/lab.html?view=mix#lang=en) | Change correlation, find the highest Sharpe ratio and test frozen weights against a 50/50 split. Use simulated returns or load a CSV locally. |
 | [Try a 20-day forecast](https://camus512.github.io/volatility-benchmark/lab.html#track=challenge&mix=0-100-0) | Move a slider, compare with the synthetic baseline and share the exact mix. |
 | [Compare your own forecasts](https://camus512.github.io/volatility-benchmark/lab.html#track=private) | Score up to 20 candidate models and export MAE, RMSE and paired intervals. |
 | [Test a research model](https://camus512.github.io/volatility-benchmark/lab.html#track=research) | Inspect a sixteenth model alongside the frozen study or [plug in your own](LAB.md#historical-extension). |
