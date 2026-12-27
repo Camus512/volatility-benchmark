@@ -32,7 +32,7 @@ The synthetic generator uses a fixed random seed, a common persistent volatility
 
 ## Your own data
 
-Choose **Load example** for a generated sample, or supply a UTF-8 CSV. Use the exact first four headers shown here.
+The page opens with a labeled synthetic example. Choose **Load sample** to restore it or select your own UTF-8 CSV. Use the exact first four headers shown here.
 
 ```csv
 day,asset,actual,baseline,ModelA,ModelB
@@ -44,6 +44,12 @@ day,asset,actual,baseline,ModelA,ModelB
 Give every method the same forecast horizon, units, cutoff time and eligible assets. Use nonnegative finite outcomes and forecasts. Each date must be an ISO YYYY-MM-DD date. Each asset must have a nonempty identifier. Duplicate date and asset pairs, missing cells and invalid numbers fail validation. The page cannot detect observations missing from all columns, establish what the model knew at prediction time or rule out selective reporting.
 
 The two CSV tracks allow 1–20 candidate columns. Start a model name with an ASCII letter, then use letters, digits, periods, hyphens or underscores. Names have a 32-character limit and must be unique ignoring case. The parser limits input to 6 MiB, 150,000 observations and 15,000 distinct dates. Reserve `V20` for the synthetic benchmark.
+
+## How often did a model help?
+
+In the CSV and practice views, select a candidate in MAE mode. A win means a smaller average absolute error than the baseline on that date. A loss means a larger error. Ties count toward the total number of dates. Mean margins report the magnitude of each change in the input units, separately for wins and losses. An absent group has no mean. The CSV and JSON exports include these summaries even when sorting by RMSE.
+
+For example, beating the baseline by 4 units on one day and missing by 1 on two others, with one tie, gives a mean improvement of (4 − 1 − 1) / 4 = 0.5 units. A minority of winning dates can still reduce average error. These counts describe the sample and do not test statistical significance.
 
 ## Reading scores
 

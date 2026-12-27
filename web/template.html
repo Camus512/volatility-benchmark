@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volatility Benchmark · How much will a stock price swing?</title>
-<meta name="description" content="Learn how stock volatility works in two quick questions. Compare 15 forecasting methods on real historical data and try a forecast of your own.">
-<meta property="og:title" content="Volatility Benchmark · How much will a stock price swing?">
-<meta property="og:description" content="Compare 15 models, score private forecasts in your browser or join the FX prediction challenge.">
+<title>Volatility Benchmark · Test forecasts against a baseline</title>
+<meta name="description" content="Score volatility forecasts against your baseline on identical dates and assets. Run a paired CSV comparison in your browser or explore 15 historical models.">
+<meta property="og:title" content="Volatility Benchmark · Test forecasts against a baseline">
+<meta property="og:description" content="Check how much forecast errors changed and how often a model was closer. Compare 15 models or test your CSV locally.">
 <meta property="og:image" content="https://camus512.github.io/volatility-benchmark/preview.png">
 <meta property="og:url" content="https://camus512.github.io/volatility-benchmark/">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,16 +24,33 @@
 <!--NAV-->
 <div class="hero wrap">
   <div class="pitch">
-    <div class="eyebrow" data-zh="股票波动率预测">Stock volatility explained</div>
-    <h1><span data-zh="未来 20 个交易日，">How much will a</span> <em data-zh="股价起伏有多大？">stock price swing?</em></h1>
-    <p class="deck" data-zh="今天涨 5%、明天跌 5%，比每天只涨跌 1% 起伏更大。我们用「波动率」衡量每天涨跌幅的变化。">A stock that jumps 5% then falls 5% swings more than one that moves up or down by 1%. Volatility measures how much daily returns vary.</p>
-    <p class="deck purpose" data-zh="看看自选股里谁的波动变大了。记下今天的预测，20 个交易日后回来验证。">See which stocks are unusually volatile. Save your estimates and check them after 20 trading days.</p>
+    <div class="eyebrow" data-zh="波动率预测评估">Volatility forecast evaluation</div>
+    <h1><span data-zh="你的预测，">Do your forecasts</span> <em data-zh="能赢过基准吗？">beat the baseline?</em></h1>
+    <p class="deck" data-zh="在相同日期、相同股票上，对比你的模型和基准。看平均误差差多少，模型有多少天更准。">Compare volatility forecasts for the same stocks on the same dates. See how much error changed and how often your model was closer.</p>
     <div class="heroActions">
-      <a href="risk.html?view=watch" data-route="risk.html?view=watch"><span data-zh="查看自选股波动">Check watchlist</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      <a id="lab" href="lab.html"><span data-zh="自己试着预测">Try a forecast</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a id="lab" href="lab.html#track=private"><span data-zh="检验我的预测">Test my forecasts</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <button id="openBoard" type="button" data-zh="查看 15 个模型 ↓">Explore 15 models ↓</button>
     </div>
+    <p class="localHint" data-zh="可直接试用示例。自己的 CSV 仅在本机处理。">Try a sample or use your CSV. Files stay on your device.</p>
   </div>
-  <section class="tryDemo" id="tryDemo" aria-labelledby="demoQuestion">
+  <section class="proof" id="proof" aria-labelledby="proofTitle">
+    <div class="proofHead">
+      <span id="proofTitle" data-zh="历史示例 · A 股 · 2024–2026">Historical test · A-shares · 2024–26</span>
+      <select id="quickModel" aria-label="Select a model · 选择模型"></select>
+    </div>
+    <h2 id="quickResult" aria-live="polite"></h2>
+    <p class="proofKey" data-zh="预测未来 20 日波动率 · 误差越小越好（百分点）">20-day volatility · Lower error is better (percentage points)</p>
+    <div class="proofRow">
+      <div><span id="quickName"></span><strong id="quickValue"></strong></div>
+      <div class="proofTrack"><i id="quickBar"></i></div>
+    </div>
+    <div class="proofRow">
+      <div><span data-zh="基准 · 沿用过去 20 日波动率">Baseline · Prior 20 days</span><strong id="quickRef"></strong></div>
+      <div class="proofTrack"><i id="refBar"></i></div>
+    </div>
+    <p id="quickDays"></p>
+  </section>
+  <section hidden class="tryDemo" id="tryDemo" aria-labelledby="demoQuestion">
     <div class="demoMeta">
       <span data-zh="动手试一试 · 模拟股价">Try it · Simulated prices</span>
       <div class="steps"><i></i><i></i><span id="demoStep"></span></div>
@@ -55,8 +72,8 @@
 <main class="wrap" id="content" tabindex="-1">
   <section class="brief" id="brief" aria-labelledby="briefTitle">
     <div class="introCopy">
-      <div class="sectionLabel" data-zh="真实股票 · 2024 年 1 月至 2026 年 11 月">Historical stock data · Jan 2024 – Nov 2026</div>
-      <h2 id="briefTitle" data-zh="15 种方法，谁预测得最准？">Which of the 15 methods came closest?</h2>
+      <div class="sectionLabel" data-zh="A 股 · 2024 年 1 月至 2026 年 11 月">Historical stock data · Jan 2024 – Nov 2026</div>
+      <h2 id="briefTitle" data-zh="同一批股票，15 种方法谁最准？">Which of the 15 methods came closest?</h2>
       <p data-zh="假设预测的波动率是 2.5%，实际是 3%，这次就差了 0.5 个百分点。我们让 15 种方法预测同一批股票，比较它们平均差多少。">A forecast of 2.5% when volatility turns out to be 3% misses by 0.5 percentage points. We compare the average size of these misses on the same stocks and dates.</p>
       <p class="briefFinding" id="briefFinding"></p>
     </div>
@@ -147,8 +164,10 @@
     <details><summary data-zh="为什么要校正？">Why adjust the tests?</summary><p data-zh="同时比较很多模型时，偶然领先的机会也会增加。我们对 29 项检验做 Holm 校正。样本曾用于探索，结果仅衡量历史预测误差，无法推断交易收益。">More comparisons give chance more opportunities to produce a winner. We apply Holm correction across 29 tests. These years were explored previously. Historical errors cannot establish trading profitability.</p></details>
   </section>
   </details>
+  <details id="scheduleTools"><summary data-zh="复核实验 · 改变预测起点，结果会变吗？">Robustness check · Does the forecast start date matter?</summary>
   <!--SPACING-->
-  <section class="paths" aria-labelledby="moreTitle">
+  </details>
+  <section hidden class="paths" aria-labelledby="moreTitle">
     <h2 id="moreTitle" data-zh="动手做一次预测">Try making a forecast</h2>
     <div class="pathGrid">
       <a id="demoLab" href="lab.html">

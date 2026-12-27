@@ -1,63 +1,22 @@
 # Volatility Benchmark
 
-Compare 15 stock volatility models on matching dates, inspect their errors and test your own forecasts.
+**Do your volatility forecasts beat the baseline?** Compare models on the same stocks and dates. See how often each model wins and how much error changes when it wins or loses. Try the synthetic example or use a local CSV. Files stay in your browser.
 
-[Open the benchmark](https://camus512.github.io/volatility-benchmark/#lang=en) · [中文说明](README.zh-CN.md) · [Reproduce the stock study](METHOD.md) · [Contribute](CONTRIBUTING.md)
+[**Test your forecasts**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=en) · [**Compare 15 models**](https://camus512.github.io/volatility-benchmark/#lang=en) · [中文说明](README.zh-CN.md)
 
-## Can a model beat a simple average?
+## Test your own model
 
-We used ECB reference rates to forecast how closely two currencies would move together over the next 20 observations. Across three currency pairs, ridge regression beat each single lookback but lost to a simple average of the same three inputs.
+Use one row per stock and date, with realized volatility, a baseline forecast and up to 20 candidate forecasts. A minimal header is `day,asset,actual,baseline,MyModel`. We average errors across stocks within each date, then across dates. See [file formats and scoring](LAB.md#your-own-data).
 
-[![Mean absolute error across 169 periods. Simple mean 0.2274, ridge 0.2325.](research/correlation.svg)](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=en)
+## Reproduce the historical benchmark
 
-[Change the baseline](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=en) · [Reproduce or use your data](research/CORRELATION.md) · [Download forecasts](data/correlation.csv)
-
-That ordering held for all 20 starting offsets. The schedules share observations, so this is a sensitivity check on one historical sample.
-
-## Stock volatility study
+The separate stock study forecasts volatility over the next 20 trading days. ExtraTrees beat a baseline that repeats the previous 20 days’ volatility on 455 of 656 forecast dates. Mean absolute error fell from 0.8904 to 0.7904 percentage points. The target windows overlap, so these dates are dependent.
 
 **Does model disagreement still help if we score only once every 20 sessions?** In this historical test, adding disagreement reduced average error for 14 of 15 methods at every starting position. RBF-Ridge lost at all 20. Each schedule has disjoint targets, but the schedules share data.
 
 [Explore the 20 starts](https://camus512.github.io/volatility-benchmark/?study=spacing#lang=en) · [Run in Colab](https://colab.research.google.com/github/Camus512/volatility-benchmark/blob/main/research/replicate.ipynb) · [View notebook](research/replicate.ipynb) · [Reproduce with Python](METHOD.md#forecast-spacing)
 
-## Try the tools
-
-**[Forecast Arena](https://camus512.github.io/volatility-benchmark/arena.html)** · **[Open Forecast Lab](https://camus512.github.io/volatility-benchmark/lab.html)** · **[Explore the study](https://camus512.github.io/volatility-benchmark/)** · [中文说明](README.zh-CN.md) · [Method and limits](METHOD.md) · [Study v0.1.0](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
-
-**How does your volatility forecast compare?** Build a forecast in your browser, bring your own CSV, or evaluate a new model on the original research splits. Forecast Lab files stay on your device. Arena entries are public only if you submit an issue.
-
-| Start here | What you can do |
-|---|---|
-| [Portfolio Lab](https://camus512.github.io/volatility-benchmark/lab.html?view=mix#lang=en) | Change correlation, find the highest Sharpe ratio and test frozen weights against a 50/50 split. Use simulated returns or load a CSV locally. |
-| [Try a 20-day forecast](https://camus512.github.io/volatility-benchmark/lab.html#track=challenge&mix=0-100-0) | Move a slider, compare with the synthetic baseline and share the exact mix. |
-| [Compare your own forecasts](https://camus512.github.io/volatility-benchmark/lab.html#track=private) | Score up to 20 candidate models and export MAE, RMSE and paired intervals. |
-| [Test a research model](https://camus512.github.io/volatility-benchmark/lab.html#track=research) | Inspect a sixteenth model alongside the frozen study or [plug in your own](LAB.md#historical-extension). |
-
-[Input formats and worked examples](LAB.md) · [Contribute a model](CONTRIBUTING.md) · [Original study results](#two-questions-two-answers)
-
-**Can you beat a 50% forecast?** Try three currency volatility questions in [historical replay](https://camus512.github.io/volatility-benchmark/arena.html#mode=practice), then join the free eight-round pilot. Your first public GitHub entry counts. Compare probabilities with the crowd and score against ECB observations. [Rules, dates and limitations](ARENA.md)
-
-## One stock at a time
-
-**[Track a watchlist](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=en)** · Compare up to eight stocks with their own past year. Check the change since five sessions ago or save estimates in this browser to score them after 20 sessions. The watchlist fetches selected symbols from [Pubmarks](https://github.com/Pubmarks/datasets) on open, selection and refresh. Delayed data, no background alerts.
-
-**[Check a stock](https://camus512.github.io/volatility-benchmark/risk.html)** · [Replay NVDA on 31 May 2024](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=en) · [Test your own predictions](#one-stock-at-a-time)
-
-Compare recent volatility with the prior year, reveal the next 20 sessions and see whether a method chosen on earlier dates still beat the simple baseline later.
-
-**Two stocks start at 100 and finish at 100. Which swung more along the way?** [Try two quick questions](https://camus512.github.io/volatility-benchmark/#lang=en) and see how a forecast is scored. The example uses fictional prices. The ranking just below it compares 15 forecasting methods on historical stock data.
-
-1. Choose a US listing to fetch a delayed daily CSV directly from [Pubmarks](https://github.com/Pubmarks/datasets), or open one local price file with `date,close` (321–20,000 daily rows, ISO dates, up to 6 MiB). An `adj_close` column takes priority. Private inputs stay in the tab. The public replay URL records the ticker and date.
-2. Use **Back 20** or pick a date. Each forecast uses prices through that close. Reveal the population standard deviation of the **next** 20 simple daily returns, in percent. This measure gives no direction. The level percentile compares the prior 20-day volatility against the 252 earlier rolling windows, counting ties as half.
-3. Open **Test your model**. Download `day,vol5,vol20,vol60`, then import `day,prediction` for exactly those dates. Use 2 for 2%. Never use future rows. The next row's `vol20` equals the preceding target. Dates are checked, but the tool cannot audit external models or detect ticker mismatches. Export paired outcomes and predictions to [Forecast Lab](https://camus512.github.io/volatility-benchmark/lab.html#track=private). Each date in that export represents one 20-session test period.
-
-The [close-only engine](web/risk-core.js) runs a separate experiment from the published Chinese equity benchmark. The baseline carries forward the trailing 20-session standard deviation. Its 15 methods include trailing 5/10/20/40/60-session estimates, three zero-mean exponential estimates over 60 returns (decay 0.90/0.94/0.97), three blends of 5/20/60 (60/30/10, 20/50/30, 10/30/60 percent), the mean and median of three consecutive 20-session estimates, five nearest neighbours and ridge regression. Both learned methods standardise the three features using up to 60 completed training windows per origin. Ridge uses penalty 1 with a free intercept. The headline is the median of the 15 forecasts. Their range measures disagreement.
-
-Score up to 60 completed non-overlapping targets counting backwards from the replay date. With at least 12, choose the lowest mean absolute error in the first half (round down, prefer the baseline on ties), then compare that fixed method with the baseline in the second. Model fitting still advances with time. This historical check cannot guarantee future performance. Public closes are used as supplied. Revisions, missing sessions, splits and dividends may affect the results. Use a consistent adjusted series for your own research. Run `node --test tests/risk.cjs` to check the engine.
-
 ## Does model disagreement help?
-
-[![Two stocks return to 100. Compare their swings and see how 15 volatility forecasts perform on historical prices.](docs/preview.png)](https://camus512.github.io/volatility-benchmark/)
 
 Five LightGBM models give the same stock different scores. Can the **spread of those scores** help predict how volatile the stock will be over the next 20 trading days?
 
@@ -128,3 +87,55 @@ Run `python3 web/build.py --check` to verify the demo against the tables.
 Code is released under the [MIT License](LICENSE). Published tables contain aggregate research results. Underlying market data, per-stock scores and model weights are excluded. Upstream providers retain their own terms.
 
 The pages embed the Latin variable edition of [Inter](https://github.com/rsms/inter) from `@fontsource-variable/inter` 5.2.5, under the [SIL Open Font License](web/fonts/OFL.txt). The font and its license travel with each offline HTML file.
+
+<details>
+<summary>More tools and studies</summary>
+
+[![Two stocks return to 100. Compare their swings and see how 15 volatility forecasts perform on historical prices.](docs/preview.png)](https://camus512.github.io/volatility-benchmark/?view=learn#lang=en)
+
+## Can a model beat a simple average?
+
+We used ECB reference rates to forecast how closely two currencies would move together over the next 20 observations. Across three currency pairs, ridge regression beat each single lookback but lost to a simple average of the same three inputs.
+
+[![Mean absolute error across 169 periods. Simple mean 0.2274, ridge 0.2325.](research/correlation.svg)](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=en)
+
+[Change the baseline](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=en) · [Reproduce or use your data](research/CORRELATION.md) · [Download forecasts](data/correlation.csv)
+
+That ordering held for all 20 starting offsets. The schedules share observations, so this is a sensitivity check on one historical sample.
+
+## Try the tools
+
+**[Forecast Arena](https://camus512.github.io/volatility-benchmark/arena.html)** · **[Open Forecast Lab](https://camus512.github.io/volatility-benchmark/lab.html)** · **[Explore the study](https://camus512.github.io/volatility-benchmark/)** · [中文说明](README.zh-CN.md) · [Method and limits](METHOD.md) · [Study v0.1.0](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
+
+**How does your volatility forecast compare?** Build a forecast in your browser, bring your own CSV, or evaluate a new model on the original research splits. Forecast Lab files stay on your device. Arena entries are public only if you submit an issue.
+
+| Start here | What you can do |
+|---|---|
+| [Portfolio Lab](https://camus512.github.io/volatility-benchmark/lab.html?view=mix#lang=en) | Change correlation, find the highest Sharpe ratio and test frozen weights against a 50/50 split. Use simulated returns or load a CSV locally. |
+| [Try a 20-day forecast](https://camus512.github.io/volatility-benchmark/lab.html#track=challenge&mix=0-100-0) | Move a slider, compare with the synthetic baseline and share the exact mix. |
+| [Compare your own forecasts](https://camus512.github.io/volatility-benchmark/lab.html#track=private) | Score up to 20 candidate models and export MAE, RMSE and paired intervals. |
+| [Test a research model](https://camus512.github.io/volatility-benchmark/lab.html#track=research) | Inspect a sixteenth model alongside the frozen study or [plug in your own](LAB.md#historical-extension). |
+
+[Input formats and worked examples](LAB.md) · [Contribute a model](CONTRIBUTING.md) · [Original study results](#two-questions-two-answers)
+
+**Can you beat a 50% forecast?** Try three currency volatility questions in [historical replay](https://camus512.github.io/volatility-benchmark/arena.html#mode=practice), then join the free eight-round pilot. Your first public GitHub entry counts. Compare probabilities with the crowd and score against ECB observations. [Rules, dates and limitations](ARENA.md)
+
+## One stock at a time
+
+**[Track a watchlist](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=en)** · Compare up to eight stocks with their own past year. Check the change since five sessions ago or save estimates in this browser to score them after 20 sessions. The watchlist fetches selected symbols from [Pubmarks](https://github.com/Pubmarks/datasets) on open, selection and refresh. Delayed data, no background alerts.
+
+**[Check a stock](https://camus512.github.io/volatility-benchmark/risk.html)** · [Replay NVDA on 31 May 2024](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=en) · [Test your own predictions](#one-stock-at-a-time)
+
+Compare recent volatility with the prior year, reveal the next 20 sessions and see whether a method chosen on earlier dates still beat the simple baseline later.
+
+**Two stocks start at 100 and finish at 100. Which swung more along the way?** [Try two quick questions](https://camus512.github.io/volatility-benchmark/#lang=en) and see how a forecast is scored. The example uses fictional prices. The ranking just below it compares 15 forecasting methods on historical stock data.
+
+1. Choose a US listing to fetch a delayed daily CSV directly from [Pubmarks](https://github.com/Pubmarks/datasets), or open one local price file with `date,close` (321–20,000 daily rows, ISO dates, up to 6 MiB). An `adj_close` column takes priority. Private inputs stay in the tab. The public replay URL records the ticker and date.
+2. Use **Back 20** or pick a date. Each forecast uses prices through that close. Reveal the population standard deviation of the **next** 20 simple daily returns, in percent. This measure gives no direction. The level percentile compares the prior 20-day volatility against the 252 earlier rolling windows, counting ties as half.
+3. Open **Test your model**. Download `day,vol5,vol20,vol60`, then import `day,prediction` for exactly those dates. Use 2 for 2%. Never use future rows. The next row's `vol20` equals the preceding target. Dates are checked, but the tool cannot audit external models or detect ticker mismatches. Export paired outcomes and predictions to [Forecast Lab](https://camus512.github.io/volatility-benchmark/lab.html#track=private). Each date in that export represents one 20-session test period.
+
+The [close-only engine](web/risk-core.js) runs a separate experiment from the published Chinese equity benchmark. The baseline carries forward the trailing 20-session standard deviation. Its 15 methods include trailing 5/10/20/40/60-session estimates, three zero-mean exponential estimates over 60 returns (decay 0.90/0.94/0.97), three blends of 5/20/60 (60/30/10, 20/50/30, 10/30/60 percent), the mean and median of three consecutive 20-session estimates, five nearest neighbours and ridge regression. Both learned methods standardise the three features using up to 60 completed training windows per origin. Ridge uses penalty 1 with a free intercept. The headline is the median of the 15 forecasts. Their range measures disagreement.
+
+Score up to 60 completed non-overlapping targets counting backwards from the replay date. With at least 12, choose the lowest mean absolute error in the first half (round down, prefer the baseline on ties), then compare that fixed method with the baseline in the second. Model fitting still advances with time. This historical check cannot guarantee future performance. Public closes are used as supplied. Revisions, missing sessions, splits and dividends may affect the results. Use a consistent adjusted series for your own research. Run `node --test tests/risk.cjs` to check the engine.
+
+</details>

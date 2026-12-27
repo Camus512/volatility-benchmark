@@ -40,6 +40,22 @@ class SiteTest(unittest.TestCase):
             "risk.html": build_risk(),
         }
 
+    def test_date_wins_are_counted_after_pool_averaging(self):
+        from web.build import historical_wins
+
+        rows = [
+            dict(pool=p, model="test", day=d, naive=2, full=v)
+            for d, scores in enumerate([(0, 2, 1), (1, 4, 4), (1, 3, 2)])
+            for p, v in zip(["csi300", "csi500", "csi1000"], scores)
+        ]
+        self.assertEqual(
+            historical_wins(rows)["test"],
+            dict(wins=1, losses=1, ties=1, meanWin=1, meanLoss=1),
+        )
+        for invalid in (rows[:-1], rows + [rows[0]]):
+            with self.assertRaises(ValueError):
+                historical_wins(invalid)
+
     def test_site(self):
         for name, html in self.pages().items():
             with self.subTest(page=name):

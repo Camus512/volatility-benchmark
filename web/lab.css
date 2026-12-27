@@ -766,3 +766,18 @@ button.scoreline.active {
     font-variant-numeric: tabular-nums
   }
 }
+#dayEvidence {
+  border-left: 3px solid #2070da;
+  padding: 10px 14px;
+  margin-top: 15px;
+  border-radius: 0 8px 8px 0;
+  background: #f5f8fe;
+  font-size: 14px;
+  line-height: 1.55
+}
+
+#dayEvidence p {
+  font-size: 13px;
+  margin: 3px 0 0;
+  color: #476080
+}

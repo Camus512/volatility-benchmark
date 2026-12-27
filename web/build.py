@@ -10,7 +10,7 @@ from runpy import run_path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXT_FIELDS = {"pool", "year", "model", "metric", "origin", "end", "pair"}
+TEXT_FIELDS = {"day", "pool", "year", "model", "metric", "origin", "end", "pair"}
 
 
 def rows(filename, fields):
@@ -97,17 +97,68 @@ def surface():
     return bins
 
 
+def historical_wins(records):
+    """Compare the same A-share pools on each date before counting wins."""
+    pools = {"csi300", "csi500", "csi1000"}
+    grouped = {}
+    for r in records:
+        key = (r["model"], r["day"])
+        entry = grouped.setdefault(key, {})
+        if r["pool"] in entry:
+            raise ValueError("duplicate pool")
+        entry[r["pool"]] = (float(r["naive"]), float(r["full"]))
+    stats = {}
+    for (model, day), entry in grouped.items():
+        if set(entry) != pools:
+            raise ValueError("missing pool")
+        naive = sum(v[0] for v in entry.values()) / 3
+        full = sum(v[1] for v in entry.values()) / 3
+        gap = naive - full
+        s = stats.setdefault(
+            model, {"wins": 0, "losses": 0, "ties": 0, "win_sum": 0.0, "loss_sum": 0.0}
+        )
+        if gap > 0:
+            s["wins"] += 1
+            s["win_sum"] += gap
+        elif gap < 0:
+            s["losses"] += 1
+            s["loss_sum"] += -gap
+        else:
+            s["ties"] += 1
+    return {
+        m: {
+            "wins": s["wins"],
+            "losses": s["losses"],
+            "ties": s["ties"],
+            "meanWin": (s["win_sum"] / s["wins"]) if s["wins"] else None,
+            "meanLoss": (s["loss_sum"] / s["losses"]) if s["losses"] else None,
+        }
+        for m, s in stats.items()
+    }
+
+
 def build():
     results = {
         "surface": surface(),
         "summary": rows(
-            "summary.csv", "pool year model days mae rmse mae_noD rmse_noD"
+            "summary.csv", "pool year model days mae rmse mae_noD rmse_noD naive"
         ),
         "tests": rows("intervals.csv", "model metric block gain low high p_holm"),
         "windows": rows("windows.csv", "pool year test_rows"),
     }
     if list(map(len, results.values())) != [132, 240, 58, 9]:
         raise ValueError("Unexpected number of rows")
+    evidence = historical_wins(rows("daily.csv", "day pool model naive full"))
+    for r in results["summary"]:
+        if r["year"] == r["pool"] == "all":
+            e = evidence[r["model"]]
+            n = e["wins"] + e["losses"] + e["ties"]
+            delta = (
+                e["wins"] * (e["meanWin"] or 0) - e["losses"] * (e["meanLoss"] or 0)
+            ) / n
+            if n != r["days"] or abs(delta - (r["naive"] - r["mae"])) > 1e-7:
+                raise ValueError("Mismatched daily and overall errors")
+            r["paired"] = e
     study = run_path(str(ROOT / "research/spacing.py"))["study"]
     results["spacing"] = study()
     if len(results["spacing"]) != 300:

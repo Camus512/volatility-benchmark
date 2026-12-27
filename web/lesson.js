@@ -120,7 +120,36 @@
   // The beginner overview always describes the full historical MAE sample.
   const top = [...pooled].sort((a, b) => a.mae - b.mae).slice(0, 3);
 
+  const quick=byId("quickModel");
+  for(const model of pooled) quick.add(new Option(model.model,model.model));
+  quick.value=top[0].model;
+  function preview(){
+    const row=pooled.find(r=>r.model===quick.value);
+    const delta=100*(row.naive-row.mae)/row.naive;
+    const size=Math.abs(delta).toFixed(2)+"%";
+    const max=Math.max(row.mae,row.naive);
+    text("quickResult",tx(size+(delta>=0?" lower":" higher")+" average error",
+      "平均误差"+(delta>=0?"降低":"增加")+" "+size));
+    text("quickName",row.model);
+    text("quickValue",(row.mae/100).toFixed(4));
+    text("quickRef",(row.naive/100).toFixed(4));
+    byId("quickBar").style.width=100*row.mae/max+"%";
+    byId("refBar").style.width=100*row.naive/max+"%";
+    text("quickDays",tx(row.model+" beat the baseline on "+row.paired.wins+" of "+row.days+" dates.",
+      row.days+" 个预测日中，"+row.model+" 有 "+row.paired.wins+" 天更准。"));
+  }
+  quick.onchange=()=>{
+    preview();
+    state.selected=quick.value;
+    render();
+  };
+  byId("openBoard").onclick=()=>{
+    research.open=true;
+    byId("openResearch").focus({preventScroll:true});
+    research.scrollIntoView({block:"start"});
+  };
   function overview() {
+    preview();
     byId("briefBest").innerHTML = top.map((d, i) => `<li><span>${i+1}</span><b>${d.model}</b>
       <strong>${(d.mae/100).toFixed(4)} <small>${tx("percentage points","个百分点")}</small></strong></li>`).join("");
     const gap = ((top[2].mae - top[0].mae) / 100).toFixed(4);

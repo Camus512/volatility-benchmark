@@ -1,67 +1,24 @@
 # Volatility Benchmark · 波动率预测对照实验
 
-用同一批日期检验预测方法。你可以比较 15 种股票波动率模型，也可以用自己的数据验证预测误差。
+**你的波动率预测能赢过基准吗？** 在相同股票和日期上检验平均误差、领先天数和领先或落后的幅度。打开网页就能试用模拟示例，也可以导入自己的 CSV。文件只在浏览器本地计算。
 
-[打开网站](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md) · [复算主研究](METHOD.md) · [贡献方法](CONTRIBUTING.md)
+[**检验自己的预测**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh) · [**比较 15 个模型**](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md)
 
-## 机器学习能赢过简单平均吗？
+## 用一份 CSV 检验自己的模型
 
-用欧洲央行的参考汇率，预测未来 20 个观测日里两种货币日变化率的相关系数。我们按相同日期汇总三组汇率，发现岭回归胜过单独回看 20、252 或 2,520 天，却输给了把三种预测直接平均的做法。两者使用相同的输入。
+每行填入同一天、同一只股票的实际波动率、基准预测和候选模型预测。可以同时比较 1 至 20 个模型。表头示例为 `day,asset,actual,baseline,MyModel`。每天先对股票等权，再对日期等权。查看[数据格式与评分方法](LAB.md#your-own-data)。
 
-[![三组汇率、169 个预测期的平均绝对误差。简单平均为 0.2274，岭回归为 0.2325。](research/correlation.svg)](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=zh)
+## 复算历史对照
 
-[切换对照，逐期回放](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=zh) · [用 Python 复算或换成自己的数据](research/CORRELATION.md) · [下载逐期结果](data/correlation.csv)
-
-把预测起点依次后移 0 到 19 天，上述比较的方向都没变。各次复算重用了同一段历史，无法据此推断未来收益。
-
-## 股票波动率研究
+历史样本和自有数据分别评分。原研究预测未来 20 个交易日的波动率。以沿用过去 20 日波动率为基准，ExtraTrees 在 656 个预测日中有 455 天误差更小，平均绝对误差从 0.8904 降至 0.7904 个百分点。相邻预测窗口重叠，这些日期不能视作独立试验。
 
 **如果每隔 20 个预测日才评分一次，加入模型分歧还有帮助吗？** 这次历史复算中，15 种算法有 14 种在全部 20 个起点上平均误差下降，RBF-Ridge 则在每个起点上误差都上升。每组内部的目标期不重叠，组间仍共用数据。
 
 [交互检验](https://camus512.github.io/volatility-benchmark/?study=spacing#lang=zh) · [在 Colab 复算](https://colab.research.google.com/github/Camus512/volatility-benchmark/blob/main/research/replicate.ipynb) · [查看双语笔记本](research/replicate.ipynb) · [本地复算方法](METHOD.md#forecast-spacing)
 
-## 试用研究工具
-
-**[参加波动率预测赛](https://camus512.github.io/volatility-benchmark/arena.html#lang=zh)** · **[进入波动率预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#lang=zh)** · [查看原研究](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md) · [研究方法与复现细节](METHOD.md) · [下载原研究离线版](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
-
-计算在浏览器里完成，文件不会上传。关闭页面后不会保留你的数据。
-
-| 入口 | 可以做什么 |
-|---|---|
-| [组合实验](https://camus512.github.io/volatility-benchmark/lab.html?view=mix#lang=zh) | 改变相关系数，找出夏普比率最高的配比，再用后半段数据和五五分比较。可使用模拟收益或在本机导入 CSV。 |
-| [模拟挑战](https://camus512.github.io/volatility-benchmark/lab.html#track=challenge&lang=zh&mix=0-100-0) | 先把过去 20 日的权重设为 100%，应当与基准打平。再调节 5 日和 60 日权重，查看误差和区间。可分享权重链接，或下载特征，用自己的模型预测。 |
-| [自有数据](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh) | 导入含真实值、基准预测和最多 20 组候选预测的 CSV，按日期等权评分，导出汇总报告。 |
-| [研究基准](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=zh) | 用同一批历史样本比较第 16 个模型。可先载入加权平均值示例，再用 Python 接口接入自己的模型。 |
-
-**提交方式**　模拟挑战可下载模型配方，将名称和三项整数权重加入 [recipes.json](examples/recipes.json)，通过 GitHub Pull Request 提交。网页会重新计分。真实研究模型需要使用原研究的 9 组本地训练及测试样本。网页只核对汇总结果，无法证明没有使用未来信息。个人导入的结果不会自动进入公开排名。
-
-[查看输入格式和完整示例](LAB.md) · [Python 预测示例](examples/forecast.py) · [历史样本模型接口](research/extension.py)
-
-**你的判断能赢过始终报 50% 的人吗？** 先用[历史练习](https://camus512.github.io/volatility-benchmark/arena.html#lang=zh&mode=practice)试三组汇率，再参加八轮免费公开赛。通过 GitHub Issue 确认后，账号和预测将公开。到期后用欧洲央行参考汇率计算暂定成绩。[规则与赛程](ARENA.md#中文说明)
-
-## 个股风险与历史回放
-
-**[查看自选股波动](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=zh)** · 最多对比 8 只股票各自在过去一年的波动分位。默认与 5 个交易日前比较。保存后改用记录日比较。满 20 个交易日后，在同一浏览器打开即可核对预测和基准的误差。选股、打开自选页或刷新时向 [Pubmarks](https://github.com/Pubmarks/datasets) 请求所选股票的延迟行情，无后台推送。
-
-**[查一只股票](https://camus512.github.io/volatility-benchmark/risk.html#lang=zh)** · [回到 2024 年 5 月 31 日看 NVDA](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=zh) · [测试自己的预测](#个股风险与历史回放)
-
-最近的波动在过去一年里算高吗？先看当时的预测，再揭晓后面 20 个交易日的结果。还可以检查前半段选出的最佳方法，到了后半段能否继续胜过简单基准。
-
-**两只股票都从 100 元回到 100 元，哪只中途的起伏更大？** [做两道小题](https://camus512.github.io/volatility-benchmark/#lang=zh)，了解波动率和预测误差。入门题用的是模拟股价。下方的排名使用真实的历史数据，比较 15 种方法预测未来 20 个交易日波动率的准确度。
-
-1. 选择美股，浏览器会直接向 [Pubmarks](https://github.com/Pubmarks/datasets) 请求延迟日线。也可以导入一只股票的本地价格表，表头为 `date,close`，日期为 YYYY-MM-DD，需有 321 至 20,000 行日线，文件不超过 6 MiB。有 `adj_close` 时优先使用。文件在浏览器内处理，公开股票的回放地址保留代码和日期。
-2. 选一个过去的交易日。预测仅用截至当天收盘的数据，目标是随后 20 个交易日简单收益率的总体标准差，按日、以百分数表示。历史位置将近期 20 日波动率与此前 252 个滚动窗口比较，相等记半次。
-3. 展开「测试自己的模型」，下载 `day,vol5,vol20,vol60`。逐期预测时只用当时已知的信息，下一行的 `vol20` 就是这一期的答案。导回 `day,prediction` 两列，2% 写作 2。日期须完全匹配，网站无法核验你的训练过程和股票代码。逐期结果可以导入[预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh)复算，每行对应一个 20 交易日的检验期。
-
-[个股计算代码](web/risk-core.js)只使用收盘价，单独运行，与原 A 股榜单使用不同的方法。15 种估计包括 5、10、20、40、60 日历史波动率，3 种指数加权，3 种长短期组合，最近 3 段的均值和中位数，5 近邻和岭回归。后两者在每个预测日仅使用已知结果的至多 60 期训练样本。页面显示 15 种方法的中位数，最高到最低的跨度只反映方法分歧。
-
-从选定日期向前取最多 60 个互不重叠的检验期。至少有 12 期时，用前半段选出平均绝对误差最小的方法，并列时优先选 20 日基准。后半段保持方法不变，训练随时间更新。单次历史检验无法证明未来有优势。公开行情使用原表收盘价，未核实复权口径。数据修订、拆股、分红和缺失交易日可能影响结果。可运行 `node --test tests/risk.cjs` 核对。
-
 ## 原研究
 
 五个模型给同一只股票打分，意见越不一致，是否越有助于预测它接下来 20 个交易日的波动？我们用 15 种算法做了两组对照。
-
-[![两只股价都回到 100 元的模拟股票，哪只在这 20 个交易日里起伏更大？](docs/preview.png)](https://camus512.github.io/volatility-benchmark/#lang=zh)
 
 点击「查看全部 15 种方法」，可按股票池、年份和误差指标筛选。选择「保存图表」下载带筛选条件的 SVG 矢量图，选择「导出 CSV」获取未舍入的结果。详细榜单下方的曲面始终展示全样本，按时间顺序每 5 个预测日分一组，最后一组只有 1 天。曲面高度使用对数并做了平滑。滑动读数为该组含分歧模型的平均绝对误差，股票池、日期和模型分别等权。
 
@@ -108,3 +65,57 @@ python3 -m unittest discover -s tests
 代码采用 [MIT 许可](LICENSE)。仓库只发布汇总结果，不含逐股行情、逐股预测或模型权重。底层数据由原提供者规定使用条件。
 
 网页内嵌 [Inter](https://github.com/rsms/inter) 拉丁字母可变字体，来自 `@fontsource-variable/inter` 5.2.5，采用 [SIL 开放字体许可](web/fonts/OFL.txt)。每份离线 HTML 均包含字体及许可全文。
+
+<details>
+<summary>更多工具和研究</summary>
+
+[![两只股价都回到 100 元的模拟股票，哪只在这 20 个交易日里起伏更大？](docs/preview.png)](https://camus512.github.io/volatility-benchmark/?view=learn#lang=zh)
+
+## 机器学习能赢过简单平均吗？
+
+用欧洲央行的参考汇率，预测未来 20 个观测日里两种货币日变化率的相关系数。我们按相同日期汇总三组汇率，发现岭回归胜过单独回看 20、252 或 2,520 天，却输给了把三种预测直接平均的做法。两者使用相同的输入。
+
+[![三组汇率、169 个预测期的平均绝对误差。简单平均为 0.2274，岭回归为 0.2325。](research/correlation.svg)](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=zh)
+
+[切换对照，逐期回放](https://camus512.github.io/volatility-benchmark/lab.html?view=corr#lang=zh) · [用 Python 复算或换成自己的数据](research/CORRELATION.md) · [下载逐期结果](data/correlation.csv)
+
+把预测起点依次后移 0 到 19 天，上述比较的方向都没变。各次复算重用了同一段历史，无法据此推断未来收益。
+
+## 试用研究工具
+
+**[参加波动率预测赛](https://camus512.github.io/volatility-benchmark/arena.html#lang=zh)** · **[进入波动率预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#lang=zh)** · [查看原研究](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md) · [研究方法与复现细节](METHOD.md) · [下载原研究离线版](https://github.com/Camus512/volatility-benchmark/releases/download/v0.1.0/volatility-benchmark.html)
+
+计算在浏览器里完成，文件不会上传。关闭页面后不会保留你的数据。
+
+| 入口 | 可以做什么 |
+|---|---|
+| [组合实验](https://camus512.github.io/volatility-benchmark/lab.html?view=mix#lang=zh) | 改变相关系数，找出夏普比率最高的配比，再用后半段数据和五五分比较。可使用模拟收益或在本机导入 CSV。 |
+| [模拟挑战](https://camus512.github.io/volatility-benchmark/lab.html#track=challenge&lang=zh&mix=0-100-0) | 先把过去 20 日的权重设为 100%，应当与基准打平。再调节 5 日和 60 日权重，查看误差和区间。可分享权重链接，或下载特征，用自己的模型预测。 |
+| [自有数据](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh) | 导入含真实值、基准预测和最多 20 组候选预测的 CSV，按日期等权评分，导出汇总报告。 |
+| [研究基准](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=zh) | 用同一批历史样本比较第 16 个模型。可先载入加权平均值示例，再用 Python 接口接入自己的模型。 |
+
+**提交方式**　模拟挑战可下载模型配方，将名称和三项整数权重加入 [recipes.json](examples/recipes.json)，通过 GitHub Pull Request 提交。网页会重新计分。真实研究模型需要使用原研究的 9 组本地训练及测试样本。网页只核对汇总结果，无法证明没有使用未来信息。个人导入的结果不会自动进入公开排名。
+
+[查看输入格式和完整示例](LAB.md) · [Python 预测示例](examples/forecast.py) · [历史样本模型接口](research/extension.py)
+
+**你的判断能赢过始终报 50% 的人吗？** 先用[历史练习](https://camus512.github.io/volatility-benchmark/arena.html#lang=zh&mode=practice)试三组汇率，再参加八轮免费公开赛。通过 GitHub Issue 确认后，账号和预测将公开。到期后用欧洲央行参考汇率计算暂定成绩。[规则与赛程](ARENA.md#中文说明)
+
+## 个股风险与历史回放
+
+**[查看自选股波动](https://camus512.github.io/volatility-benchmark/risk.html?view=watch#lang=zh)** · 最多对比 8 只股票各自在过去一年的波动分位。默认与 5 个交易日前比较。保存后改用记录日比较。满 20 个交易日后，在同一浏览器打开即可核对预测和基准的误差。选股、打开自选页或刷新时向 [Pubmarks](https://github.com/Pubmarks/datasets) 请求所选股票的延迟行情，无后台推送。
+
+**[查一只股票](https://camus512.github.io/volatility-benchmark/risk.html#lang=zh)** · [回到 2024 年 5 月 31 日看 NVDA](https://camus512.github.io/volatility-benchmark/risk.html?stock=NVDA&asof=2024-05-31#lang=zh) · [测试自己的预测](#个股风险与历史回放)
+
+最近的波动在过去一年里算高吗？先看当时的预测，再揭晓后面 20 个交易日的结果。还可以检查前半段选出的最佳方法，到了后半段能否继续胜过简单基准。
+
+**两只股票都从 100 元回到 100 元，哪只中途的起伏更大？** [做两道小题](https://camus512.github.io/volatility-benchmark/#lang=zh)，了解波动率和预测误差。入门题用的是模拟股价。下方的排名使用真实的历史数据，比较 15 种方法预测未来 20 个交易日波动率的准确度。
+
+1. 选择美股，浏览器会直接向 [Pubmarks](https://github.com/Pubmarks/datasets) 请求延迟日线。也可以导入一只股票的本地价格表，表头为 `date,close`，日期为 YYYY-MM-DD，需有 321 至 20,000 行日线，文件不超过 6 MiB。有 `adj_close` 时优先使用。文件在浏览器内处理，公开股票的回放地址保留代码和日期。
+2. 选一个过去的交易日。预测仅用截至当天收盘的数据，目标是随后 20 个交易日简单收益率的总体标准差，按日、以百分数表示。历史位置将近期 20 日波动率与此前 252 个滚动窗口比较，相等记半次。
+3. 展开「测试自己的模型」，下载 `day,vol5,vol20,vol60`。逐期预测时只用当时已知的信息，下一行的 `vol20` 就是这一期的答案。导回 `day,prediction` 两列，2% 写作 2。日期须完全匹配，网站无法核验你的训练过程和股票代码。逐期结果可以导入[预测实验室](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh)复算，每行对应一个 20 交易日的检验期。
+
+[个股计算代码](web/risk-core.js)只使用收盘价，单独运行，与原 A 股榜单使用不同的方法。15 种估计包括 5、10、20、40、60 日历史波动率，3 种指数加权，3 种长短期组合，最近 3 段的均值和中位数，5 近邻和岭回归。后两者在每个预测日仅使用已知结果的至多 60 期训练样本。页面显示 15 种方法的中位数，最高到最低的跨度只反映方法分歧。
+
+从选定日期向前取最多 60 个互不重叠的检验期。至少有 12 期时，用前半段选出平均绝对误差最小的方法，并列时优先选 20 日基准。后半段保持方法不变，训练随时间更新。单次历史检验无法证明未来有优势。公开行情使用原表收盘价，未核实复权口径。数据修订、拆股、分红和缺失交易日可能影响结果。可运行 `node --test tests/risk.cjs` 核对。
+
+</details>

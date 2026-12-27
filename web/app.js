@@ -13,6 +13,23 @@ const research = byId("researchTools");
 const detailedLink = params.get("view")==="research" || ["vs","model",...group].some(k=>params.has(k));
 research.open = detailedLink;
 research.addEventListener("toggle",updateLink);
+const query = new URLSearchParams(location.search);
+const learning = query.get("view")==="learn";
+byId("scheduleTools").open=query.get("study")==="spacing";
+if (learning) {
+  byId("tryDemo").hidden=false;
+  byId("proof").hidden=true;
+  document.querySelector(".paths").hidden=false;
+  const set=(selector,en,zh)=>{
+    const node=document.querySelector(".pitch "+selector);
+    node.textContent=en;
+    node.dataset.zh=zh;
+  };
+  set(".eyebrow","Volatility basics","波动率入门");
+  set("h1 span","How much will a","未来 20 个交易日，");
+  set("h1 em","stock price swing?","股价起伏有多大？");
+  set(".deck","Two stocks end where they started. Compare their paths, then see how a forecast is scored.","两只股票最后都回到原价，过程中的起伏有多大？先看走势，再比较预测误差。");
+}
 const translatable = [...document.querySelectorAll("[data-zh]")].map(el=>[el,el.textContent]);
 const canonical = "https://camus512.github.io/volatility-benchmark/";
 const passed = rows => rows.length===2 && rows.every(d=>d.gain>0 && d.p_holm<.05);
@@ -144,7 +161,7 @@ function render() {
 
 function language() {
   byId("arena").href=(location.protocol==="file:"?canonical:"")+"arena.html#mode=practice&lang="+(state.zh?"zh":"en");
-  byId("lab").href=(location.protocol==="file:"?canonical:"")+"lab.html"+languageHash(state.zh);
+  byId("lab").href=(location.protocol==="file:"?canonical:"")+"lab.html#track=private&lang="+(state.zh?"zh":"en");
   document.documentElement.lang=state.zh?"zh-CN":"en";
   text("language",tx("中文","EN"));
   for (const [el,en] of translatable) el.textContent=tx(en,el.dataset.zh);

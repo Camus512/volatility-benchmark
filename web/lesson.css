@@ -855,3 +855,251 @@
     font-size: 10px
   }
 }
+
+.proof {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid rgba(150, 185, 210, .22);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(26, 54, 88, .72), rgba(14, 30, 54, .88));
+  color: #dfe9f2;
+  font: 400 clamp(.84rem, 1.6vw, .95rem)/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .005em;
+  box-shadow: 0 12px 32px rgba(4, 12, 26, .35), inset 0 1px 0 rgba(255, 255, 255, .05)
+}
+
+.proof * {
+  min-width: 0
+}
+
+.proofHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px
+}
+
+.proofHead span {
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: rgba(200, 220, 238, .68)
+}
+
+.proof select#quickModel {
+  appearance: none;
+  max-width: 58%;
+  padding: 6px 26px 6px 10px;
+  border: 1px solid rgba(120, 200, 200, .35);
+  border-radius: 8px;
+  background: rgba(12, 28, 50, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='none' stroke='%237fd4cf' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;
+  color: #cfe8e6;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer
+}
+
+.proof select#quickModel:focus-visible {
+  outline: 2px solid #4fd1c5;
+  outline-offset: 2px
+}
+
+.proof h2#quickResult {
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 4.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  color: #5fd6cc;
+  font-variant-numeric: tabular-nums
+}
+
+.proof p.proofKey {
+  margin: 0 0 18px;
+  font-size: .82rem;
+  color: rgba(196, 214, 230, .66)
+}
+
+.proof .proofRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(8px, 2vw, 16px);
+  margin-bottom: 12px
+}
+
+.proof .proofRow>div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px
+}
+
+.proof .proofRow span {
+  font-size: .78rem;
+  color: rgba(190, 210, 228, .72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+
+.proof .proofRow strong {
+  font-size: .88rem;
+  font-weight: 600;
+  color: #e8f1f8;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap
+}
+
+.proof .proofRow:first-of-type strong {
+  color: #5fd6cc
+}
+
+.proof .proofTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(140, 170, 196, .14);
+  overflow: hidden
+}
+
+.proof .proofTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width .5s cubic-bezier(.3, .8, .3, 1)
+}
+
+.proof i#quickBar {
+  background: linear-gradient(90deg, #2f9e98, #5fd6cc);
+  box-shadow: 0 0 10px rgba(95, 214, 204, .35)
+}
+
+.proof i#refBar {
+  background: linear-gradient(90deg, #566d84, #8a9fb3)
+}
+
+.proof p#quickDays {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(150, 185, 210, .14);
+  font-size: .78rem;
+  color: rgba(196, 214, 230, .72)
+}
+
+.proof p#quickDays strong {
+  color: #e8f1f8;
+  font-weight: 600
+}
+
+@media (max-width:360px) {
+  .proof .proofRow {
+    grid-template-columns: 1fr;
+    gap: 4px
+  }
+}
+
+.proof .proofRow {
+  display: block;
+  margin: 14px 0
+}
+
+.proof .proofRow>div:first-child {
+  margin-bottom: 7px
+}
+
+.proof .proofRow strong {
+  font-size: 16px;
+  color: #f5faff;
+  font-variant-numeric: tabular-nums
+}
+
+.proof .proofRow span,
+.proof p.proofKey,
+.proofHead span {
+  font-size: 13px;
+  color: #bdcfe4;
+  letter-spacing: .01em
+}
+
+.proof select#quickModel {
+  height: 39px;
+  font-size: 14px;
+  padding-right: 30px;
+  max-width: 100%
+}
+
+.proof p#quickDays {
+  border-top: 1px solid #aec2e131;
+  color: #c6d8ee;
+  padding-top: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 20px 0 0
+}
+
+.proof .proofTrack {
+  height: 10px
+}
+
+.pitch .localHint {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #b7c9e0;
+  margin-top: 13px
+}
+
+.hero h1 {
+  font-size: clamp(36px, 3.85vw, 55px)
+}
+
+.hero em {
+  display: block
+}
+
+#scheduleTools {
+  margin: 12px 0 28px
+}
+
+#scheduleTools>summary {
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+  color: #354d72;
+  padding: 15px 2px
+}
+
+#researchTools {
+  scroll-margin-top: 20px
+}
+
+@media(max-width:600px) {
+  .proof h2#quickResult {
+    font-size: 23px
+  }
+
+  .proofHead {
+    gap: 9px
+  }
+
+  .proof .proofRow span {
+    font-size: 12px
+  }
+
+  .proof select#quickModel {
+    width: 100%
+  }
+
+  .pitch .localHint {
+    font-size: 12px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .proof .proofTrack i {
+    transition: none
+  }
+}

@@ -25,20 +25,18 @@
 <header>
 <!--NAV-->
 <div class="gridArt" aria-hidden="true"></div>
-<section class="wrap intro"><div><div class="eyebrow" data-zh="动手预测">Try a forecast</div>
-<h1 data-zh="预测实验室">Forecast Lab</h1>
-<p data-zh="用过去的股价起伏，预测接下来 20 天的波动率。切换方法，看看哪一种误差更小。">Use past price swings to predict volatility over the next 20 days. Try a different method and see how the error changes.</p></div>
+<section class="wrap intro"><div><div class="eyebrow" data-zh="波动率预测评估">Volatility forecast evaluation</div>
+<h1 data-zh="检验你的预测">Test your forecasts</h1>
+<p data-zh="比较同一天、同一只股票的预测误差。看哪种方法更准，优势有多大。">Compare forecasts for the same stocks on the same dates. See which method was closer and by how much.</p></div>
 <span class="local" data-zh="本机运算 · 文件不上传">Files stay on this device</span></section>
 </header>
 <main class="wrap" id="content" tabindex="-1">
 <!--MIX-->
 <div id="forecastView">
-<a class="crJump" data-route="lab.html?view=corr" href="lab.html?view=corr" data-zh="相关性预测 · 机器学习能赢过简单平均吗？ →">Correlation forecasts · Can machine learning beat a simple average? →</a>
-<a class="mxJump" href="lab.html?view=mix" data-route="lab.html?view=mix" data-zh="组合实验 · 改变相关性，寻找夏普比率最高的配比 →">Portfolio Lab · Find the mix with the highest Sharpe ratio →</a>
 <div id="tabs" role="group" aria-label="Experiment">
-<button data-track="challenge" data-zh="模拟挑战">Synthetic challenge</button>
-<button data-track="private" data-zh="自有数据">Your own data</button>
-<button data-track="research" data-zh="研究基准">Research benchmark</button>
+<button data-track="private" data-zh="检验 CSV">Score a CSV</button>
+<button data-track="challenge" data-zh="模拟预测">Practice</button>
+<button data-track="research" data-zh="接入历史对照">Research data</button>
 </div>
 <div class="workspace">
 <section id="setup">
@@ -68,12 +66,11 @@
 <code>day,asset,MyModel</code>
 </div>
 <div id="private" hidden>
-<div class="eyebrow" data-zh="自定义数据　/　单个股票池">LOCAL　/　ONE UNIVERSE</div>
-<h2 data-zh="比较自己的预测">Compare your forecasts</h2>
-<p data-zh="每行是同一天、同一资产的真实波动率和各模型预测。日期使用 YYYY-MM-DD，数值须非负、单位一致。">Use one row per date and asset. Include realized volatility and predictions made before the outcome, all in the same units. Use YYYY-MM-DD dates and nonnegative values.</p>
-<code>day,asset,actual,baseline,ModelA,ModelB</code>
-<div class="actions"><button id="template" data-zh="模拟模板 ↓">Sample CSV ↓</button><button id="demo" data-zh="使用模拟数据">Load example</button></div>
-<p class="small" data-zh="每个交易日先对资产等权，再对日期等权。缺失、重复、无效的预测会被拒绝。没有出现在文件中的观测无法检查。">Equal weights within each date, then across dates. Missing pairs, duplicates and invalid values are rejected. Rows omitted entirely cannot be detected.</p>
+<div class="eyebrow" data-zh="本机计算 · 1–20 个模型">Local scoring · 1–20 models</div>
+<h2 data-zh="导入你自己的预测">Use your own forecasts</h2>
+<p data-zh="每行对应一个日期和一只股票。填入实际波动率、基准预测和你的模型预测，三者使用相同单位。">Use one row per date and stock. Enter realized volatility, baseline and model predictions in the same units.</p>
+<code>day,asset,actual,baseline,MyModel</code>
+<div class="actions"><button id="template" data-zh="下载示例 CSV ↓">Sample CSV ↓</button><button id="demo" data-zh="载入模拟示例">Load sample</button></div>
 </div>
 <div id="research" hidden>
 <div class="eyebrow" data-zh="真实数据　/　CSI-1">HISTORICAL　/　CSI-1</div>
@@ -102,6 +99,7 @@
 <p id="sample"></p>
 <div id="score">
 <div id="cards"></div>
+<div id="dayEvidence" hidden><strong id="dayHeadline"></strong><p id="dayMargins"></p></div>
 <div class="line filters"><h3 data-zh="误差排名">Error ranking</h3><div class="actions">
 <label id="blockWrap"><span data-zh="分块天数">Block days</span> <select id="block"><option>20</option><option>40</option></select></label>
 <label><span data-zh="排序">Sort</span> <select id="sort"><option>MAE</option><option>RMSE</option></select></label></div></div>

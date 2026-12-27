@@ -146,6 +146,21 @@
     return results;
   }
 
+  function pairedDays(days, m) {
+    let wins = 0, losses = 0, ties = 0, sumWin = 0, sumLoss = 0;
+    for (const day of days) {
+      const gap = (day.abs[0] - day.abs[m]) / day.count;
+      if (gap > 0) { wins++; sumWin += gap; }
+      else if (gap < 0) { losses++; sumLoss += -gap; }
+      else { ties++; }
+    }
+    return {
+      wins, losses, ties,
+      meanWin: wins ? sumWin / wins : null,
+      meanLoss: losses ? sumLoss / losses : null
+    };
+  }
+
   function score(text, block = 20, lang = "en") {
     if (!Number.isInteger(block) || block < 1) err("Invalid block length.", "分块长度无效。", lang);
     const [header, ...rows] = parse(text, lang);
@@ -197,6 +212,7 @@
         rmse: Math.sqrt(mean(m, "sq")),
         gain,
         pct: Number.isFinite(pct) ? pct : null,
+        paired: pairedDays(days, m),
         ci: ci[m]
       };
     });

@@ -13,7 +13,7 @@ const tabs = ["challenge", "private", "research"],
 const initial = [20, 50, 30],
   tracks = ["SYN-1", "LOCAL", "CSI-1"];
 let lang = preferChinese(hash) ? "zh" : "en";
-let track = tabs.includes(hash.get("track")) ? hash.get("track") : tabs[0];
+let track = tabs.includes(hash.get("track")) ? hash.get("track") : hash.has("mix") ? "challenge" : "private";
 let weights = (hash.get("mix") || "").split("-").map(Number);
 if (weights.length !== 3 || weights.some(v => !Number.isInteger(v) || v < 0) || weights.reduce((a, b) => a +
     b, 0) !== 100) weights = initial.slice();
@@ -26,7 +26,7 @@ const examples = Challenge.example(setup.recipes);
 
 const byMetric = () => el("sort").value.toLowerCase();
 const block = () => Number(el("block").value);
-const num = (v, places = 3) => v === null ? "—" : Math.abs(v) >= 10000 ? v.toExponential(2) : v.toFixed(
+const num = (v, places = 3) => v === null ? "—" : (Math.abs(v) >= 10000 || (v !== 0 && Math.abs(v) < 10 ** -places)) ? v.toExponential(2) : v.toFixed(
   places);
 const signed = (v, places = 3) => v === null ? "—" : (v > 0 ? "+" : "") + num(v, places);
 const pct = v => v === null ? "—" : signed(v, 2) + "%";
@@ -73,10 +73,13 @@ function updateHeader() {
   for (const mode of tabs) el(mode).hidden = track !== mode;
   el("blockWrap").hidden = isResearch();
   el("clear").hidden = origin === "default";
+  if(origin==="example")txt("clear",t("Clear sample","清空示例"));
+  if(origin==="invalid")txt("clear",t("Reset","重置"));
   txt("fileHelp", t("Drop a UTF-8 CSV here · Up to 6 MiB", "可拖入 UTF-8 CSV · 上限 6 MiB"));
   txt("format", isResearch() ? t("Only daily aggregate errors are accepted.", "只接收每日汇总误差。") :
     t("1–20 models. Start names with a letter, then use letters, digits, _ . or - (32 characters max).",
       "可导入 1–20 个模型。名称以英文字母开头，可含数字、下划线、点和连字符，最多 32 个字符。"));
+  if (track === "private") txt("format", t("Dates use YYYY-MM-DD. Values must be nonnegative. ", "日期用 YYYY-MM-DD，数值须非负。")+el("format").textContent);
   const params = new URLSearchParams({
     track,
     lang
@@ -109,8 +112,8 @@ function updateHeader() {
         "5 日窗口对冲击更敏感，60 日窗口更平滑，但市场变化时可能跟得慢。先把 20 日权重调到 100%，你的模型应和基准完全打平。模拟结果是公开的，反复调参可能过拟合。")
     ] :
     track === "private" ? [t("What makes this a paired test?", "配对比较控制了什么？"),
-      t("Every method faces the same assets on the same dates. An easy day for one is an easy day for all. You still need to check when features and labels became available and whether the submitted rows cover the intended universe.",
-        "所有模型在相同日期、相同资产上评分，避免某个模型只挑容易的样本。你仍需要确认特征在预测时已经可用，并检查是否遗漏了困难样本。")
+      t("Average errors across stocks within each date, then weight dates equally. A few large misses can outweigh many small wins. You still need to check when features and labels became available and whether the submitted rows cover the intended universe.",
+        "先在每天对股票等权，再对日期等权。即使大多数天误差更小，少数几次大误差也可能抵消优势。你仍需要确认特征在预测时已经可用，并检查是否遗漏了困难样本。")
     ] : [t("What counts as a replication?", "什么样的比较才可信？"),
       t("The Python adapter checks the nine original fold hashes before fitting. A browser can only check summary consistency. A local rank does not update the published study. New results need an independent review and a new testing family.",
         "Python 接口在拟合前核对原始 9 组样本的文件哈希。网页只能检查汇总结果的一致性。新增模型的排名仅在本地展示，公开结果还需独立复核并重新进行多重检验。")
@@ -159,13 +162,29 @@ function fail(e) {
   render();
 }
 
+function showDays(focus, ref, unit) {
+  const p=focus.paired;
+  if(!p || focus===ref || byMetric()!=="mae")return;
+  el("dayEvidence").hidden=false;
+  const parts=[];
+  if (p.wins) parts.push(t("On winning days, error fell by "+num(p.meanWin)+" "+unit+" on average.",
+    "领先时平均少 "+num(p.meanWin)+" "+unit+"。"));
+  if (p.losses) parts.push(t("On losing days, error rose by "+num(p.meanLoss)+" "+unit+" on average.",
+    "落后时平均多 "+num(p.meanLoss)+" "+unit+"。"));
+  txt("dayHeadline",t(p.wins+" days closer · "+p.losses+" worse · "+p.ties+" tied",
+    p.wins+" 天更准 · "+p.losses+" 天误差更大 · "+p.ties+" 天打平"));
+  txt("dayMargins",parts.join(t(" ",""))||t("Both forecasts had the same daily MAE.","两个方法每天的平均绝对误差都相同。"));
+}
+
 function render() {
   updateHeader();
   const id = tracks[tabs.indexOf(track)];
   const source = isResearch() ? t("Historical · 2024–partial 2026", "历史数据 · 2024 至 2026 年部分时段") :
     track === "challenge" ? t("Synthetic · 20 days", "模拟挑战 · 20 天") :
     origin === "example" ? t("Synthetic example", "模拟示例") : t("Private sample", "自有数据");
-  txt("scope", id + "  /  " + source + (origin === "file" ? t(" · Local file", " · 本地文件") : ""));
+  txt("scope", track==="private"?source:id + "  /  " + source + (origin === "file" ? t(" · Local file", " · 本地文件") : ""));
+  el("dayEvidence").hidden=true;
+  txt("dayHeadline","");txt("dayMargins","");
   el("score").hidden = !latest;
   el("csv").disabled = el("json").disabled = !latest;
   if (!latest) {
@@ -186,7 +205,7 @@ function render() {
   const name = displayName(focus);
   const delta = ref[metric] - focus[metric];
   const unit = track === "private" && origin === "file" ? t("input units", "输入单位") : t("daily bp", "日基点");
-  const note = origin === "default" && isResearch() ? t("Example · ", "示例 · ") : "";
+  const note = (origin === "default" && isResearch()) || origin==="example" ? t("Example · ", "示例 · ") : "";
   const diff = delta > 0 ? "lower" : "higher";
   const loss = metric.toUpperCase();
   txt("outcome", note + (Math.abs(delta) < 1e-10 ? t(`${name} ties ${baseline()} on ${loss}`,
@@ -213,6 +232,7 @@ function render() {
         `在 ${r.observations} 次模拟中，你的组合（MyMix）平均相差 ${miss} 个百分点，只看 20 天（V20）平均相差 ${base} 个百分点。下表用基点显示，100 个基点等于 1 个百分点。`));
     }
   }
+  showDays(focus,ref,unit);
   const cards = [
     [name, num(focus[metric]), loss + " · " + unit],
     [baseline(), num(ref[metric]), loss + " · " + unit],
@@ -301,10 +321,10 @@ el("csv").onclick = () => {
   if (!latest) return;
   const r = report();
   const rows = r.models.map(m => [r.protocol, r.source, r.days, r.observations, r.reference, m.name, m.mae,
-    m.rmse, m.gain, m.pct, m.ci?.[0], m.ci?.[1], r.block, m.noD
+    m.rmse, m.gain, m.pct, m.ci?.[0], m.ci?.[1], r.block, m.noD, m.paired?.wins, m.paired?.losses, m.paired?.ties, m.paired?.meanWin, m.paired?.meanLoss
   ].join(","));
   download("scores-" + r.protocol + ".csv", [
-    "protocol,source,days,observations,reference,model,mae,rmse,mae_gain,mae_gain_pct,ci_low,ci_high,block,mae_noD",
+    "protocol,source,days,observations,reference,model,mae,rmse,mae_gain,mae_gain_pct,ci_low,ci_high,block,mae_noD,mae_win_days,mae_loss_days,mae_tie_days,mean_win_margin,mean_loss_margin",
     ...rows
   ].join("\n") + "\n");
 };
@@ -417,4 +437,8 @@ el("drop").ondrop = e => {
   el("drop").classList.remove("over");
   ingest(e.dataTransfer.files[0]);
 };
+if(track==="private") {
+  origin="example";
+  input=example();
+}
 compute();

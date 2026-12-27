@@ -138,13 +138,13 @@ p {
   fill: none
 }
 
-.heroActions #lab {
+.heroActions #openBoard {
   background: #dcebff08;
   border: 1px solid #a8ccff54;
   box-shadow: none
 }
 
-.heroActions #lab:hover {
+.heroActions #openBoard:hover {
   background: #dcebff1c;
   border-color: #a8ccff98
 }

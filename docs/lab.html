@@ -787,6 +787,21 @@ button.scoreline.active {
     font-variant-numeric: tabular-nums
   }
 }
+#dayEvidence {
+  border-left: 3px solid #2070da;
+  padding: 10px 14px;
+  margin-top: 15px;
+  border-radius: 0 8px 8px 0;
+  background: #f5f8fe;
+  font-size: 14px;
+  line-height: 1.55
+}
+
+#dayEvidence p {
+  font-size: 13px;
+  margin: 3px 0 0;
+  color: #476080
+}
 
 .mx {
   color: #172033;
@@ -2479,6 +2494,77 @@ dialog::backdrop {
 @media(max-width:374px) {
   .navTabs>a, .navTabs>button {font-size: 10.5px; padding: 0}
 }
+
+/* Keep specialist tools one step away from the two evaluation journeys. */
+#moreTools {
+  width: min(430px, calc(100% - 28px));
+  padding: 0;
+  color: #14233b;
+  background: white;
+  border: 1px solid #d7e2ef;
+  box-shadow: 0 18px 60px #00163535;
+  border-radius: 18px;
+  margin: auto;
+  max-height: 88dvh;
+  overflow: auto;
+  text-align: left;
+}
+
+#moreTools::backdrop {
+  background: rgba(5, 19, 44, .56)
+}
+
+#moreTools .toolBody {
+  padding: 22px
+}
+
+#moreTools h2 {
+  font-size: 21px;
+  margin: 0
+}
+
+#moreTools h3 {
+  font-size: 13px;
+  margin: 18px 0 6px;
+  color: #546583
+}
+
+#moreTools a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  color: #182d4d;
+  padding: 7px 12px;
+  font-weight: 550;
+  border-radius: 7px
+}
+
+#moreTools a::after {
+  content: "→";
+  color: #2459c7
+}
+
+#moreTools a:hover,
+#moreTools a[aria-current] {
+  background: #eef4ff;
+  color: #1643a9
+}
+
+.navTabs>button.isCurrent {
+  color: white;
+  box-shadow: inset 0 -2px #5eefef
+}
+
+@media (max-width:460px) {
+
+  .navTabs>a,
+  .navTabs>button {
+    font-size: clamp(10.8px, 3.15vw, 13px);
+    padding: 0 2px
+  }
+}
 /* Forecast Lab and Arena share a compact masthead. */
 .gridArt {
   position: absolute;
@@ -3254,10 +3340,9 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
   <path fill="#8ba7ff" d="M13 5h8l-4 8.5z"/>
 </svg>Volatility Benchmark</a>
   <div class="navTabs">
-    <a href="./" data-route="./" data-zh="预测排名">Rankings</a>
-    <a href="risk.html" data-route="risk.html" data-zh="个股风险">Stock risk</a>
-    <a href="lab.html" data-route="lab.html" aria-current="page" data-zh="自己试算">Forecast Lab</a>
-    <a href="arena.html" data-route="arena.html" data-zh="外汇挑战">FX Arena</a>
+    <a href="./" data-route="./" data-zh="历史对照">Benchmark</a>
+    <a href="lab.html" data-route="lab.html" aria-current="page" data-zh="检验预测">Test forecasts</a>
+    <button type="button" data-more aria-haspopup="dialog" aria-controls="moreTools" data-zh="更多工具">More tools</button>
     <button type="button" data-guide aria-haspopup="dialog" data-zh="方法说明">Methods</button>
   </div>
   <div class="utilities">
@@ -3266,11 +3351,25 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span>GitHub</span>
     </a>
   </div>
+  <dialog id="moreTools" aria-labelledby="toolsTitle">
+    <div class="toolBody">
+      <div class="guideHead"><h2 id="toolsTitle" data-zh="更多工具">More tools</h2>
+        <button type="button" class="exit" aria-label="Close · 关闭" autofocus>×</button></div>
+      <h3 data-zh="查看股票波动">Stock volatility</h3>
+      <a href="risk.html" data-route="risk.html" data-zh="个股风险与历史回放">Stock risk and historical replay</a>
+      <a href="risk.html?view=watch" data-tool="risk.html?view=watch" data-zh="自选股监测">Watchlist</a>
+      <h3 data-zh="学习与实验">Learn and experiment</h3>
+      <a href="./?view=learn" data-tool="./?view=learn" data-zh="两道题看懂波动率">Volatility in two questions</a>
+      <a href="lab.html?view=mix" data-tool="lab.html?view=mix" data-zh="投资组合与夏普比率">Portfolio weights and Sharpe ratios</a>
+      <a href="lab.html?view=corr" data-tool="lab.html?view=corr" data-zh="汇率相关性预测">Currency correlation forecasts</a>
+      <a href="arena.html" data-route="arena.html" data-zh="外汇预测挑战">FX forecast challenge</a>
+    </div>
+  </dialog>
 </nav></div>
 <div class="gridArt" aria-hidden="true"></div>
-<section class="wrap intro"><div><div class="eyebrow" data-zh="动手预测">Try a forecast</div>
-<h1 data-zh="预测实验室">Forecast Lab</h1>
-<p data-zh="用过去的股价起伏，预测接下来 20 天的波动率。切换方法，看看哪一种误差更小。">Use past price swings to predict volatility over the next 20 days. Try a different method and see how the error changes.</p></div>
+<section class="wrap intro"><div><div class="eyebrow" data-zh="波动率预测评估">Volatility forecast evaluation</div>
+<h1 data-zh="检验你的预测">Test your forecasts</h1>
+<p data-zh="比较同一天、同一只股票的预测误差。看哪种方法更准，优势有多大。">Compare forecasts for the same stocks on the same dates. See which method was closer and by how much.</p></div>
 <span class="local" data-zh="本机运算 · 文件不上传">Files stay on this device</span></section>
 </header>
 <main class="wrap" id="content" tabindex="-1">
@@ -3402,12 +3501,10 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
 </section>
 
 <div id="forecastView">
-<a class="crJump" data-route="lab.html?view=corr" href="lab.html?view=corr" data-zh="相关性预测 · 机器学习能赢过简单平均吗？ →">Correlation forecasts · Can machine learning beat a simple average? →</a>
-<a class="mxJump" href="lab.html?view=mix" data-route="lab.html?view=mix" data-zh="组合实验 · 改变相关性，寻找夏普比率最高的配比 →">Portfolio Lab · Find the mix with the highest Sharpe ratio →</a>
 <div id="tabs" role="group" aria-label="Experiment">
-<button data-track="challenge" data-zh="模拟挑战">Synthetic challenge</button>
-<button data-track="private" data-zh="自有数据">Your own data</button>
-<button data-track="research" data-zh="研究基准">Research benchmark</button>
+<button data-track="private" data-zh="检验 CSV">Score a CSV</button>
+<button data-track="challenge" data-zh="模拟预测">Practice</button>
+<button data-track="research" data-zh="接入历史对照">Research data</button>
 </div>
 <div class="workspace">
 <section id="setup">
@@ -3437,12 +3534,11 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
 <code>day,asset,MyModel</code>
 </div>
 <div id="private" hidden>
-<div class="eyebrow" data-zh="自定义数据　/　单个股票池">LOCAL　/　ONE UNIVERSE</div>
-<h2 data-zh="比较自己的预测">Compare your forecasts</h2>
-<p data-zh="每行是同一天、同一资产的真实波动率和各模型预测。日期使用 YYYY-MM-DD，数值须非负、单位一致。">Use one row per date and asset. Include realized volatility and predictions made before the outcome, all in the same units. Use YYYY-MM-DD dates and nonnegative values.</p>
-<code>day,asset,actual,baseline,ModelA,ModelB</code>
-<div class="actions"><button id="template" data-zh="模拟模板 ↓">Sample CSV ↓</button><button id="demo" data-zh="使用模拟数据">Load example</button></div>
-<p class="small" data-zh="每个交易日先对资产等权，再对日期等权。缺失、重复、无效的预测会被拒绝。没有出现在文件中的观测无法检查。">Equal weights within each date, then across dates. Missing pairs, duplicates and invalid values are rejected. Rows omitted entirely cannot be detected.</p>
+<div class="eyebrow" data-zh="本机计算 · 1–20 个模型">Local scoring · 1–20 models</div>
+<h2 data-zh="导入你自己的预测">Use your own forecasts</h2>
+<p data-zh="每行对应一个日期和一只股票。填入实际波动率、基准预测和你的模型预测，三者使用相同单位。">Use one row per date and stock. Enter realized volatility, baseline and model predictions in the same units.</p>
+<code>day,asset,actual,baseline,MyModel</code>
+<div class="actions"><button id="template" data-zh="下载示例 CSV ↓">Sample CSV ↓</button><button id="demo" data-zh="载入模拟示例">Load sample</button></div>
 </div>
 <div id="research" hidden>
 <div class="eyebrow" data-zh="真实数据　/　CSI-1">HISTORICAL　/　CSI-1</div>
@@ -3471,6 +3567,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
 <p id="sample"></p>
 <div id="score">
 <div id="cards"></div>
+<div id="dayEvidence" hidden><strong id="dayHeadline"></strong><p id="dayMargins"></p></div>
 <div class="line filters"><h3 data-zh="误差排名">Error ranking</h3><div class="actions">
 <label id="blockWrap"><span data-zh="分块天数">Block days</span> <select id="block"><option>20</option><option>40</option></select></label>
 <label><span data-zh="排序">Sort</span> <select id="sort"><option>MAE</option><option>RMSE</option></select></label></div></div>
@@ -3496,13 +3593,10 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
         <p data-zh="一个开放的波动率研究项目。比较预测误差，复现实验，用数据检验想法。">Open research on volatility forecasting. Compare errors, reproduce results and test your own ideas.</p>
       </div>
       <div class="footGroup">
-        <span data-zh="研究工具">Explore</span>
-        <a href="./" data-route="./" data-zh="模型榜单">Benchmark</a>
-        <a href="risk.html?view=watch" data-route="risk.html?view=watch" data-zh="自选股监测">Watchlist</a>
-        <a href="risk.html" data-route="risk.html" data-zh="个股风险">Stock risk</a>
-        <a href="lab.html" data-route="lab.html" data-zh="预测实验室">Forecast Lab</a>
-        <a href="lab.html?view=mix" data-route="lab.html?view=mix" data-zh="组合实验">Portfolio Lab</a>
-        <a href="arena.html" data-route="arena.html" data-zh="预测赛">Forecast Arena</a>
+        <span data-zh="预测评估">Evaluation</span>
+        <a href="./" data-route="./" data-zh="历史对照">Benchmark</a>
+        <a href="lab.html" data-route="lab.html" data-zh="检验预测">Test forecasts</a>
+        <a href="./?study=spacing" data-tool="./?study=spacing" data-zh="预测日期敏感性">Forecast spacing</a>
       </div>
       <div class="footGroup">
         <span data-zh="文档">Documentation</span>
@@ -3691,6 +3785,21 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
     return results;
   }
 
+  function pairedDays(days, m) {
+    let wins = 0, losses = 0, ties = 0, sumWin = 0, sumLoss = 0;
+    for (const day of days) {
+      const gap = (day.abs[0] - day.abs[m]) / day.count;
+      if (gap > 0) { wins++; sumWin += gap; }
+      else if (gap < 0) { losses++; sumLoss += -gap; }
+      else { ties++; }
+    }
+    return {
+      wins, losses, ties,
+      meanWin: wins ? sumWin / wins : null,
+      meanLoss: losses ? sumLoss / losses : null
+    };
+  }
+
   function score(text, block = 20, lang = "en") {
     if (!Number.isInteger(block) || block < 1) err("Invalid block length.", "分块长度无效。", lang);
     const [header, ...rows] = parse(text, lang);
@@ -3742,6 +3851,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
         rmse: Math.sqrt(mean(m, "sq")),
         gain,
         pct: Number.isFinite(pct) ? pct : null,
+        paired: pairedDays(days, m),
         ci: ci[m]
       };
     });
@@ -4730,7 +4840,7 @@ const tabs = ["challenge", "private", "research"],
 const initial = [20, 50, 30],
   tracks = ["SYN-1", "LOCAL", "CSI-1"];
 let lang = preferChinese(hash) ? "zh" : "en";
-let track = tabs.includes(hash.get("track")) ? hash.get("track") : tabs[0];
+let track = tabs.includes(hash.get("track")) ? hash.get("track") : hash.has("mix") ? "challenge" : "private";
 let weights = (hash.get("mix") || "").split("-").map(Number);
 if (weights.length !== 3 || weights.some(v => !Number.isInteger(v) || v < 0) || weights.reduce((a, b) => a +
     b, 0) !== 100) weights = initial.slice();
@@ -4743,7 +4853,7 @@ const examples = Challenge.example(setup.recipes);
 
 const byMetric = () => el("sort").value.toLowerCase();
 const block = () => Number(el("block").value);
-const num = (v, places = 3) => v === null ? "—" : Math.abs(v) >= 10000 ? v.toExponential(2) : v.toFixed(
+const num = (v, places = 3) => v === null ? "—" : (Math.abs(v) >= 10000 || (v !== 0 && Math.abs(v) < 10 ** -places)) ? v.toExponential(2) : v.toFixed(
   places);
 const signed = (v, places = 3) => v === null ? "—" : (v > 0 ? "+" : "") + num(v, places);
 const pct = v => v === null ? "—" : signed(v, 2) + "%";
@@ -4790,10 +4900,13 @@ function updateHeader() {
   for (const mode of tabs) el(mode).hidden = track !== mode;
   el("blockWrap").hidden = isResearch();
   el("clear").hidden = origin === "default";
+  if(origin==="example")txt("clear",t("Clear sample","清空示例"));
+  if(origin==="invalid")txt("clear",t("Reset","重置"));
   txt("fileHelp", t("Drop a UTF-8 CSV here · Up to 6 MiB", "可拖入 UTF-8 CSV · 上限 6 MiB"));
   txt("format", isResearch() ? t("Only daily aggregate errors are accepted.", "只接收每日汇总误差。") :
     t("1–20 models. Start names with a letter, then use letters, digits, _ . or - (32 characters max).",
       "可导入 1–20 个模型。名称以英文字母开头，可含数字、下划线、点和连字符，最多 32 个字符。"));
+  if (track === "private") txt("format", t("Dates use YYYY-MM-DD. Values must be nonnegative. ", "日期用 YYYY-MM-DD，数值须非负。")+el("format").textContent);
   const params = new URLSearchParams({
     track,
     lang
@@ -4826,8 +4939,8 @@ function updateHeader() {
         "5 日窗口对冲击更敏感，60 日窗口更平滑，但市场变化时可能跟得慢。先把 20 日权重调到 100%，你的模型应和基准完全打平。模拟结果是公开的，反复调参可能过拟合。")
     ] :
     track === "private" ? [t("What makes this a paired test?", "配对比较控制了什么？"),
-      t("Every method faces the same assets on the same dates. An easy day for one is an easy day for all. You still need to check when features and labels became available and whether the submitted rows cover the intended universe.",
-        "所有模型在相同日期、相同资产上评分，避免某个模型只挑容易的样本。你仍需要确认特征在预测时已经可用，并检查是否遗漏了困难样本。")
+      t("Average errors across stocks within each date, then weight dates equally. A few large misses can outweigh many small wins. You still need to check when features and labels became available and whether the submitted rows cover the intended universe.",
+        "先在每天对股票等权，再对日期等权。即使大多数天误差更小，少数几次大误差也可能抵消优势。你仍需要确认特征在预测时已经可用，并检查是否遗漏了困难样本。")
     ] : [t("What counts as a replication?", "什么样的比较才可信？"),
       t("The Python adapter checks the nine original fold hashes before fitting. A browser can only check summary consistency. A local rank does not update the published study. New results need an independent review and a new testing family.",
         "Python 接口在拟合前核对原始 9 组样本的文件哈希。网页只能检查汇总结果的一致性。新增模型的排名仅在本地展示，公开结果还需独立复核并重新进行多重检验。")
@@ -4876,13 +4989,29 @@ function fail(e) {
   render();
 }
 
+function showDays(focus, ref, unit) {
+  const p=focus.paired;
+  if(!p || focus===ref || byMetric()!=="mae")return;
+  el("dayEvidence").hidden=false;
+  const parts=[];
+  if (p.wins) parts.push(t("On winning days, error fell by "+num(p.meanWin)+" "+unit+" on average.",
+    "领先时平均少 "+num(p.meanWin)+" "+unit+"。"));
+  if (p.losses) parts.push(t("On losing days, error rose by "+num(p.meanLoss)+" "+unit+" on average.",
+    "落后时平均多 "+num(p.meanLoss)+" "+unit+"。"));
+  txt("dayHeadline",t(p.wins+" days closer · "+p.losses+" worse · "+p.ties+" tied",
+    p.wins+" 天更准 · "+p.losses+" 天误差更大 · "+p.ties+" 天打平"));
+  txt("dayMargins",parts.join(t(" ",""))||t("Both forecasts had the same daily MAE.","两个方法每天的平均绝对误差都相同。"));
+}
+
 function render() {
   updateHeader();
   const id = tracks[tabs.indexOf(track)];
   const source = isResearch() ? t("Historical · 2024–partial 2026", "历史数据 · 2024 至 2026 年部分时段") :
     track === "challenge" ? t("Synthetic · 20 days", "模拟挑战 · 20 天") :
     origin === "example" ? t("Synthetic example", "模拟示例") : t("Private sample", "自有数据");
-  txt("scope", id + "  /  " + source + (origin === "file" ? t(" · Local file", " · 本地文件") : ""));
+  txt("scope", track==="private"?source:id + "  /  " + source + (origin === "file" ? t(" · Local file", " · 本地文件") : ""));
+  el("dayEvidence").hidden=true;
+  txt("dayHeadline","");txt("dayMargins","");
   el("score").hidden = !latest;
   el("csv").disabled = el("json").disabled = !latest;
   if (!latest) {
@@ -4903,7 +5032,7 @@ function render() {
   const name = displayName(focus);
   const delta = ref[metric] - focus[metric];
   const unit = track === "private" && origin === "file" ? t("input units", "输入单位") : t("daily bp", "日基点");
-  const note = origin === "default" && isResearch() ? t("Example · ", "示例 · ") : "";
+  const note = (origin === "default" && isResearch()) || origin==="example" ? t("Example · ", "示例 · ") : "";
   const diff = delta > 0 ? "lower" : "higher";
   const loss = metric.toUpperCase();
   txt("outcome", note + (Math.abs(delta) < 1e-10 ? t(`${name} ties ${baseline()} on ${loss}`,
@@ -4930,6 +5059,7 @@ function render() {
         `在 ${r.observations} 次模拟中，你的组合（MyMix）平均相差 ${miss} 个百分点，只看 20 天（V20）平均相差 ${base} 个百分点。下表用基点显示，100 个基点等于 1 个百分点。`));
     }
   }
+  showDays(focus,ref,unit);
   const cards = [
     [name, num(focus[metric]), loss + " · " + unit],
     [baseline(), num(ref[metric]), loss + " · " + unit],
@@ -5018,10 +5148,10 @@ el("csv").onclick = () => {
   if (!latest) return;
   const r = report();
   const rows = r.models.map(m => [r.protocol, r.source, r.days, r.observations, r.reference, m.name, m.mae,
-    m.rmse, m.gain, m.pct, m.ci?.[0], m.ci?.[1], r.block, m.noD
+    m.rmse, m.gain, m.pct, m.ci?.[0], m.ci?.[1], r.block, m.noD, m.paired?.wins, m.paired?.losses, m.paired?.ties, m.paired?.meanWin, m.paired?.meanLoss
   ].join(","));
   download("scores-" + r.protocol + ".csv", [
-    "protocol,source,days,observations,reference,model,mae,rmse,mae_gain,mae_gain_pct,ci_low,ci_high,block,mae_noD",
+    "protocol,source,days,observations,reference,model,mae,rmse,mae_gain,mae_gain_pct,ci_low,ci_high,block,mae_noD,mae_win_days,mae_loss_days,mae_tie_days,mean_win_margin,mean_loss_margin",
     ...rows
   ].join("\n") + "\n");
 };
@@ -5134,6 +5264,10 @@ el("drop").ondrop = e => {
   el("drop").classList.remove("over");
   ingest(e.dataTransfer.files[0]);
 };
+if(track==="private") {
+  origin="example";
+  input=example();
+}
 compute();
 
 })();
@@ -5145,10 +5279,17 @@ compute();
   const menu = document.querySelector(".siteNav");
   const guide = document.getElementById("manual");
   const base = location.protocol === "file:" ? "https://camus512.github.io/volatility-benchmark/" : "";
+  const tools = document.getElementById("moreTools");
+  const more = menu.querySelector("[data-more]");
+  more.onclick = () => tools.showModal();
+  tools.querySelector(".exit").onclick = () => tools.close();
+  tools.addEventListener("click", e => {
+    if (e.target === tools || e.target.closest("a")) tools.close();
+  });
   const updateLinks = () => {
     const suffix = languageHash(root.lang === "zh-CN");
-    for (const link of document.querySelectorAll("[data-route]")) {
-      link.href = base + link.dataset.route + suffix;
+    for (const link of document.querySelectorAll("[data-route],[data-tool]")) {
+      link.href = base + (link.dataset.route || link.dataset.tool) + suffix;
     }
   };
   new MutationObserver(updateLinks).observe(root, {
@@ -5201,7 +5342,20 @@ compute();
     main.scrollIntoView();
   }
   document.querySelector(".skip").onclick = jumpToContent;
-  menu.querySelector('[aria-current="page"]').onclick = jumpToContent;
+  const active = menu.querySelector('[aria-current="page"]');
+  const view = new URLSearchParams(location.search).get("view");
+  const extra = [...tools.querySelectorAll('[data-tool]')].find(a =>
+    a.dataset.tool === active.dataset.route + "?view=" + view);
+  if (extra) {
+    active.removeAttribute("aria-current");
+    extra.setAttribute("aria-current","page");
+  }
+  const current=menu.querySelector('[aria-current="page"]');
+  if (tools.contains(current)) more.classList.add("isCurrent");
+  if (current.dataset.route !== "lab.html") current.onclick=jumpToContent;
+  else current.onclick=e=>{
+    if(new URLSearchParams(location.hash.slice(1)).get("track")==="private")jumpToContent(e);
+  };
 })();
 </script>
 </body></html>

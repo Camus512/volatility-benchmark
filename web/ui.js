@@ -3,10 +3,17 @@
   const menu = document.querySelector(".siteNav");
   const guide = document.getElementById("manual");
   const base = location.protocol === "file:" ? "https://camus512.github.io/volatility-benchmark/" : "";
+  const tools = document.getElementById("moreTools");
+  const more = menu.querySelector("[data-more]");
+  more.onclick = () => tools.showModal();
+  tools.querySelector(".exit").onclick = () => tools.close();
+  tools.addEventListener("click", e => {
+    if (e.target === tools || e.target.closest("a")) tools.close();
+  });
   const updateLinks = () => {
     const suffix = languageHash(root.lang === "zh-CN");
-    for (const link of document.querySelectorAll("[data-route]")) {
-      link.href = base + link.dataset.route + suffix;
+    for (const link of document.querySelectorAll("[data-route],[data-tool]")) {
+      link.href = base + (link.dataset.route || link.dataset.tool) + suffix;
     }
   };
   new MutationObserver(updateLinks).observe(root, {
@@ -59,5 +66,18 @@
     main.scrollIntoView();
   }
   document.querySelector(".skip").onclick = jumpToContent;
-  menu.querySelector('[aria-current="page"]').onclick = jumpToContent;
+  const active = menu.querySelector('[aria-current="page"]');
+  const view = new URLSearchParams(location.search).get("view");
+  const extra = [...tools.querySelectorAll('[data-tool]')].find(a =>
+    a.dataset.tool === active.dataset.route + "?view=" + view);
+  if (extra) {
+    active.removeAttribute("aria-current");
+    extra.setAttribute("aria-current","page");
+  }
+  const current=menu.querySelector('[aria-current="page"]');
+  if (tools.contains(current)) more.classList.add("isCurrent");
+  if (current.dataset.route !== "lab.html") current.onclick=jumpToContent;
+  else current.onclick=e=>{
+    if(new URLSearchParams(location.hash.slice(1)).get("track")==="private")jumpToContent(e);
+  };
 })();

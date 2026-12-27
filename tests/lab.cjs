@@ -143,3 +143,28 @@ test("Historical CSV matches pool-date controls, fails closed on tampering", () 
     assert.throws(() => run([rows[0], row.join(","), ...rows.slice(2)].join("\n")));
   }
 });
+
+test('paired wins', () => {
+  const fixture = [
+    { day: '2024-01-01', asset: 'A', actual: 0, baseline: 10, ModelA: 0 },
+    { day: '2024-01-01', asset: 'B', actual: 0, baseline: 0, ModelA: 2 },
+    { day: '2024-01-02', asset: 'A', actual: 0, baseline: 0, ModelA: 1 },
+    { day: '2024-01-03', asset: 'A', actual: 0, baseline: 0, ModelA: 1 },
+    { day: '2024-01-04', asset: 'A', actual: 0, baseline: 2, ModelA: 2 },
+  ];
+  const result = VB.score(['day,asset,actual,baseline,ModelA', ...fixture.map(row=>Object.values(row).join(','))].join('\n'), 20, 'en');
+  const candidate = result.models[1];
+  assert.deepEqual(candidate.paired, {
+    wins: 1,
+    losses: 2,
+    ties: 1,
+    meanWin: 4,
+    meanLoss: 1,
+  });
+  assert.equal(candidate.gain, 0.5);
+});
+
+test('daily comparison retains ties and avoids invented margins',()=>{
+  const same=VB.score("day,asset,actual,baseline,ModelA\n2024-01-01,A,1,0,2").models[1];
+  assert.deepEqual(same.paired,{wins:0,losses:0,ties:1,meanWin:null,meanLoss:null});
+});
