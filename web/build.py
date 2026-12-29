@@ -138,7 +138,7 @@ def historical_wins(records):
     }
 
 
-def build():
+def build_study():
     results = {
         "surface": surface(),
         "summary": rows(
@@ -203,7 +203,27 @@ def build():
         token = "<!--" + key + "-->"
         assert html.count(token) == 1
         html = html.replace(token, value)
-    return shared(html, "./")
+    return shared(html, "study.html")
+
+
+def build():
+    """Pack the single-model check without any unrelated study data or tools."""
+    web = ROOT / "web"
+
+    def read(name):
+        return (web / name).read_text(encoding="utf-8").strip()
+
+    html = read("check.html")
+    mark = read("mark.svg")
+    font = base64.b64encode((web / "fonts/inter-latin.woff2").read_bytes()).decode("ascii")
+    scripts = ["locale.js", "engine.js", "challenge.js", "verdict.js", "check.js"]
+    return (
+        html.replace("<!--MARK-->", mark)
+        .replace("<!--ICON-->", "data:image/svg+xml," + quote(mark))
+        .replace("<!--CSS-->", read("check.css").replace("INTER_LATIN", font)
+                 + "\n/* " + read("fonts/OFL.txt") + " */")
+        .replace("<!--JS-->", "\n".join(read(n) for n in scripts))
+    )
 
 
 def checked_recipes(recipes):
@@ -415,6 +435,7 @@ if __name__ == "__main__":
     check = p.parse_args().check
     for file, render in [
         ("index.html", build),
+        ("study.html", build_study),
         ("lab.html", build_lab),
         ("arena.html", build_arena),
         ("risk.html", build_risk),

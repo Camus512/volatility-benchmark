@@ -1,7 +1,7 @@
 import unittest
 from html.parser import HTMLParser
 
-ROUTES = ["./", "lab.html", "arena.html", "risk.html"]
+ROUTES = ["./", "study.html", "lab.html", "arena.html", "risk.html"]
 
 
 class Collector(HTMLParser):
@@ -31,10 +31,10 @@ class Collector(HTMLParser):
 
 class SiteTest(unittest.TestCase):
     def pages(self):
-        from web.build import build, build_arena, build_lab, build_risk
+        from web.build import build_study, build_arena, build_lab, build_risk
 
         return {
-            "index.html": build(),
+            "study.html": build_study(),
             "lab.html": build_lab(),
             "arena.html": build_arena(),
             "risk.html": build_risk(),
@@ -55,6 +55,26 @@ class SiteTest(unittest.TestCase):
         for invalid in (rows[:-1], rows + [rows[0]]):
             with self.assertRaises(ValueError):
                 historical_wins(invalid)
+
+    def test_focused_home(self):
+        from web.build import ROOT, build
+
+        html = build()
+        p = Collector()
+        p.feed(html)
+        self.assertEqual((ROOT / "docs/index.html").read_text(encoding="utf-8"), html)
+        self.assertEqual(len(p.ids), len(set(p.ids)))
+        self.assertEqual((p.active, p.h1s), (1, 1))
+        self.assertEqual(p.nav_links, [("index.html", "index.html")])
+        for required in ["file", "result", "manual", "language", "reset", "save", "ranges"]:
+            self.assertIn(required, p.ids)
+        for legacy in ["moreTools", "tabs", "ranking", "researchTools", "arena"]:
+            self.assertNotIn(legacy, p.ids)
+        self.assertIn("connect-src 'none'", html)
+        self.assertIn("data:font/woff2;base64,", html)
+        self.assertIn('location.replace("study.html"', html)
+        for extra in ["fetch(", "localStorage", "<script src=", "<!--JS-->"]:
+            self.assertNotIn(extra, html)
 
     def test_site(self):
         for name, html in self.pages().items():

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Test one volatility forecast model · Volatility Benchmark</title>
+<meta name="description" content="Check whether one volatility model reduces forecast error against your baseline on the same dates and assets. Compare uncertainty locally, without uploading data.">
+<meta property="og:title" content="Does your volatility model beat the baseline?">
+<meta property="og:description" content="One paired comparison. Check the error reduction and its uncertainty in your browser.">
+<meta property="og:image" content="https://camus512.github.io/volatility-benchmark/check-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1b35">
+<link rel="canonical" href="https://camus512.github.io/volatility-benchmark/">
+<link rel="icon" href="<!--ICON-->">
+<script>
+// Respect published study links, including bookmarked filter combinations.
+function followStudyLink() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const query = new URLSearchParams(location.search);
+  if (query.get("view")==="learn" || query.get("study")==="spacing" ||
+      hash.get("view")==="research" || ["pool","year","metric","vs","model"].some(k=>hash.has(k))) {
+    location.replace("study.html"+location.search+location.hash);
+  }
+}
+followStudyLink();
+window.addEventListener("hashchange", followStudyLink);
+</script>
+<style><!--CSS--></style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Main">
+  <a class="brand" href="index.html" aria-current="page" data-route="index.html"><!--MARK-->Volatility Benchmark</a>
+  <button id="guide" aria-haspopup="dialog" data-zh="检验方法">Method</button>
+  <button id="language" aria-label="Switch language · 切换语言">中文</button>
+</nav>
+</header>
+<main class="wrap" id="content">
+<section class="intro" id="drop">
+  <div>
+    <h1 data-zh="你的模型真的优于基准吗？">Does your model beat the baseline?</h1>
+    <p data-zh="用同一天、同一资产的波动率预测，检验误差降低了多少，差距是否可靠。">Compare volatility forecasts on matched dates and assets. Measure the error gap and check how reliable it is.</p>
+  </div>
+  <div class="upload">
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+    <button id="pick" class="primary"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M10 13V2m-5 5 5-5 5 5M3 12v5h14v-5"/></svg><span data-zh="选择预测 CSV">Choose forecast CSV</span></button>
+    <button id="template" class="link" data-zh="下载示例 CSV ↓">Download sample CSV ↓</button>
+  </div>
+</section>
+<details id="format">
+  <summary><span data-zh="CSV 格式">CSV format</span><span class="privacy" data-zh="本机计算 · 文件不上传">Files stay on this device</span></summary>
+  <div class="formatBody">
+    <code>day,asset,actual,baseline,MyModel<br>2025-01-02,A,90,105,95</code>
+    <p data-zh="每行一个日期和资产。后三列为实际波动率、基准预测、你的模型预测，三者的单位和预测期限必须一致。第五列可改为模型名。仅使用事先选定的模型和未参与训练、调参的测试数据。">Use one row per date and asset. Enter realized volatility, the baseline forecast and one model forecast in matching units over the same horizon. Rename the fifth column for your model. Choose the model before testing and use dates held out from training and tuning.</p>
+    <p data-zh="UTF-8 CSV，最多 6 MiB。建议至少 80 个不同预测日。日期用 YYYY-MM-DD。模型名以英文字母开头，可含数字、短横线、点和下划线，最多 32 个字符。">UTF-8 CSV up to 6 MiB. Use at least 80 distinct dates for both intervals. Dates use YYYY-MM-DD. Start the model name with a letter and use up to 32 letters, digits, dots, underscores or hyphens.</p>
+  </div>
+</details>
+<div id="error" role="alert" hidden></div>
+<div class="resultBar">
+  <span id="source"></span>
+  <button id="reset" class="link" hidden data-zh="清除数据，恢复示例">Clear data and restore sample</button>
+</div>
+<article id="result" aria-labelledby="title" hidden>
+  <section class="finding">
+    <div class="verdict">
+      <p id="pair"></p>
+      <h2 id="title" aria-live="polite"></h2>
+      <p id="reason"></p>
+    </div>
+    <div class="effect">
+      <span data-zh="平均绝对误差">Mean absolute error</span>
+      <strong id="delta"></strong>
+      <span id="mae"></span>
+    </div>
+  </section>
+  <section class="evidence">
+    <h3 data-zh="误差改善的 95% 区间">95% intervals for error reduction</h3>
+    <p id="meaning"></p>
+    <div id="ranges"></div>
+    <div class="bottom"><span id="counts"></span><button id="save" class="link" data-zh="下载检验报告 ↓">Download report ↓</button></div>
+  </section>
+</article>
+<p id="caution" data-zh="结果只适用于这批预测。若用相同数据挑选模型或调参，请用新样本复核。">Results describe this sample. If you used it to choose or tune the model, repeat the check on fresh data.</p>
+</main>
+<footer class="wrap"><span data-zh="波动率预测检验">Volatility forecast evaluation</span><a href="https://github.com/Camus512/volatility-benchmark">GitHub ↗</a></footer>
+<dialog id="manual" aria-labelledby="methodTitle">
+  <button class="close" id="close" aria-label="关闭 · Close" autofocus>×</button>
+  <h2 id="methodTitle" data-zh="怎样判断误差是否降低？">How is a reduction assessed?</h2>
+  <h3 data-zh="让模型和基准面对相同的样本">Match the observations</h3>
+  <p data-zh="每个日期，分别计算两种预测与实际值的绝对差，再对当日资产等权平均，得到日均绝对误差（MAE）。最后对日期等权平均。用基准误差减去模型误差，正数代表模型更准。">For each date, average the absolute forecast errors across its assets. Weight dates equally to compute mean absolute error (MAE). Subtract model error from baseline error. Positive differences favor the model.</p>
+  <h3 data-zh="看两种分块下的结果">Check two block lengths</h3>
+  <p data-zh="相邻预测日可能共享未来数据。将每日误差差按日期排序，分别以连续 20 和 40 个观测日为块，循环有放回地抽取 2,000 组等长样本。每组取平均，使用第 2.5 和 97.5 百分位作为 95% 区间端点。缺失日期不补齐，末端可接回开头。每种长度至少要有两整块。">Neighboring forecasts may share future observations. Resample each sorted series of paired daily differences 2,000 times, drawing consecutive runs of 20 or 40 dates with replacement. Wrap at the end and truncate to sample length. Skip missing dates. Use the 2.5th and 97.5th percentiles of the means. Each length needs two full blocks.</p>
+  <p data-zh="两组区间都在零右侧且平均误差下降，才显示支持改善。两种分块共用数据，仅检查结论对块长是否敏感。样本少、市场变化或依赖时间较长都会影响区间的可靠性。">We report evidence of improvement only if mean error falls and both intervals lie above zero. These checks reuse the same data to assess sensitivity to block length. Short samples, drift or longer dependence can make intervals unreliable.</p>
+  <h3 data-zh="检验的边界">Limits</h3>
+  <p data-zh="只检验一个预先选定的模型，未做多重比较校正。工具无法核实预测时点或发现所有未来信息泄漏。预测更准不代表交易盈利。">This checks one preselected model without a multiple-testing adjustment. It cannot verify when forecasts were made or detect all leakage. Lower forecast error does not establish trading profits.</p>
+</dialog>
+<noscript>Enable JavaScript to run the local comparison.</noscript>
+<script><!--JS--></script>
+</body></html>
