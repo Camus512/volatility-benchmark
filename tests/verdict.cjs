@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { decide } = require('../web/verdict.js');
+const { decide, assess } = require('../web/verdict.js');
 
 const mk = (o = {}) => ({
   days: 100,
@@ -111,3 +111,25 @@ test('zero baseline and minimum block coverage', () => {
   assert.equal(run(39).checks[0].ci,null);
   assert.deepEqual(run(40).checks[0].ci,[-1,-1]);
 });
+
+test('lower + heldout -> lower', () => {
+  assert.equal(assess('lower', 'heldout'), 'lower');
+});
+
+test('lower + reused -> exploratory', () => {
+  assert.equal(assess('lower', 'reused'), 'exploratory');
+});
+
+test('lower + other provenance -> unverified', () => {
+  assert.equal(assess('lower', 'unknown'), 'unverified');
+  assert.equal(assess('lower', undefined), 'unverified');
+  assert.equal(assess('lower', ''), 'unverified');
+});
+
+for (const v of ['higher', 'short', 'mixed', 'uncertain', 'tie']) {
+  test(`${v} unchanged regardless of provenance`, () => {
+    assert.equal(assess(v, 'heldout'), v);
+    assert.equal(assess(v, 'reused'), v);
+    assert.equal(assess(v, 'other'), v);
+  });
+}

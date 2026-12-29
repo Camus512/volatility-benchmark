@@ -14,14 +14,16 @@
 
   function message(d) {
     const messages = {
-      lower: [t("Evidence of lower error","样本支持模型更准"), t("Both intervals favor the model. The advantage may change on new dates.","两种分块的区间都在零右侧。换一批日期，优势仍可能变化。")],
+      unverified: [t("Lower error, test status unknown","误差降低，测试条件待确认"), t("Both intervals favor the model. Check how the test outcomes were used before interpreting this as evidence on unseen data.","两个区间都支持误差下降。要判断能否推广到新数据，还需确认这批结果的用途。")],
+      exploratory: [t("Lower error on reused data","误差降低，仅供探索"), t("The model had lower error here. Test on fresh dates with the model and baseline fixed in advance.","这批结果曾被使用。请先固定模型和基准，再用未参与开发的日期复核。")],
+      lower: [t("Evidence of lower test error","测试集支持模型更准"), t("Both intervals favor the model on the test data you marked as held out. The advantage may change on new dates.","你确认这批数据仅用于测试。两种分块都支持模型误差更低，未来表现仍可能变化。")],
       higher: [t("The baseline performed better","样本支持基准更准"), t("Both intervals favor the baseline. The model made larger errors on average.","两种分块的区间都在零左侧。模型的平均误差更大。")],
       mixed: [t("The result depends on block length","结论受分块长度影响"), t("The two checks disagree. The data do not show a consistent advantage.","两种分块下的结果不一致，暂时无法确认优势。")],
       uncertain: [t("No clear advantage","暂时看不出可靠优势"), t("Both intervals include zero. The observed difference could reflect sampling variation.","两个区间都包含零。样本中的差距可能来自随机波动。")],
       short: [t("Too few dates for both checks","日期不足，暂时无法判断"), t(`Only ${d.days} distinct dates. Both checks require at least 80 dates in total.`,`只有 ${d.days} 个不同日期。完成两种分块检验至少需要 80 个日期。`)],
       tie: [t("Identical daily errors","每天的平均误差都相同"), t("There was no difference in daily MAE on any observed date.","在这批日期中，模型和基准每天的平均绝对误差都相同。")]
     };
-    return messages[d.verdict];
+    return messages[Check.assess(d.verdict,el("provenance").value)];
   }
 
   // Keep a shared zero and scale across both rows, even for degenerate intervals.
@@ -46,14 +48,17 @@
     el("result").hidden=!current;
     el("caution").hidden=!current;
     el("save").disabled=!current;
+    el("scope").hidden=mode!=="local" || current?.verdict!=="lower";
     if(!current) {
       put("source",mode==="reading"?t("Reading locally…","正在本地读取…"):t("No result","没有检验结果"));
       for(const id of ["pair","title","reason","delta","mae","meaning","ranges","counts"]) put(id,"");
       delete el("result").dataset.verdict;
+      delete el("result").dataset.assessment;
       return;
     }
     const d=current;
     el("result").dataset.verdict=d.verdict;
+    el("result").dataset.assessment=Check.assess(d.verdict,el("provenance").value);
     const label=mode==="sample"?t("Synthetic example","模拟示例"):t("Local CSV","本地 CSV");
     put("source",label+"   ·   "+d.from+" – "+d.to+"   ·   "+d.days+t(" dates"," 个预测日"));
     put("pair",d.model+t("   vs   baseline","   对比基准"));
@@ -77,6 +82,7 @@
   function restore() {
     generation++;
     mode="sample";
+    el("provenance").value="unknown";
     el("file").value="";
     el("error").hidden=true;
     current=Check.compare(sample,zh?"zh":"en");
@@ -85,6 +91,7 @@
   async function ingest(file) {
     if(!file)return;
     const token=++generation;
+    el("provenance").value="unknown";
     current=null;
     mode="reading";
     el("error").hidden=true;
@@ -115,8 +122,12 @@
   el("save").onclick=()=>{
     const d=current;
     if(!d)return;
+    const scope=el("scope").hidden ? [] : [
+      el("scope").querySelector("label").textContent,
+      t("User declaration (unverified) — ","使用者自报，未经核实　")+el("provenance").selectedOptions[0].textContent];
     const lines=["Volatility Benchmark", el("source").textContent, d.model+" vs baseline",
       d.observations+t(" observations"," 条观测"), "", ...message(d),
+      ...scope,
       t("Mean absolute error","平均绝对误差")+"   "+el("mae").textContent+"   "+el("delta").textContent,
       el("meaning").textContent, el("counts").textContent,"",
       t("95% intervals for the difference","误差差值的 95% 区间"),
@@ -126,6 +137,7 @@
   };
   el("template").onclick=()=>download("forecast-sample.csv",sample,"text/csv");
   el("reset").onclick=restore;
+  el("provenance").onchange=render;
   el("pick").onclick=()=>el("file").click();
   el("file").onchange=e=>{const file=e.target.files[0];e.target.value="";ingest(file)};
   window.addEventListener("dragover",e=>{e.preventDefault();el("drop").classList.add("over")});

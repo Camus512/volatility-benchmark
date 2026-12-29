@@ -47,7 +47,14 @@ h2{font-size:28px;letter-spacing:-.65px;line-height:1.27;margin:7px 0}
 #reason{font-size:14px;color:#c2d3e9;max-width:490px}
 .effect{border-left:1px solid #ffffff30;padding-left:30px;display:grid;gap:5px;color:#cbdaf1;font-size:13px;overflow-wrap:anywhere}
 .effect strong{font-size:38px;line-height:1.22;color:white;letter-spacing:-1.1px}
-[data-verdict=lower] #delta{color:#74f4d0}
+[data-assessment=lower] #delta{color:#74f4d0}
+#scope{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 34px;background:#edf4ff;border-bottom:1px solid #d8e5f6}
+#scope label{font-size:14px;font-weight:500}
+#provenance{font:inherit;font-size:14px;max-width:100%;flex:0 0 auto;padding:9px;border:1px solid #b1c6e2;background:white;border-radius:7px;color:var(--ink)}
+@media(max-width:720px){
+  #scope{flex-direction:column;gap:9px;align-items:stretch;padding:14px 18px}
+  #provenance{font-size:16px}
+}
 [data-verdict=higher] #delta{color:#ffc1a9}
 .evidence{padding:24px 34px 19px}
 h3{font-size:17px;letter-spacing:-.3px;line-height:1.4}

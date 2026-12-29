@@ -26,6 +26,14 @@
     return {...result, verdict: decide(result)};
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = {decide, compare};
-  else window.Check = {decide, compare};
+  // Keep the numerical result separate from the analyst's sample declaration.
+  function assess(verdict, provenance) {
+    if (verdict !== "lower") return verdict;
+    if (provenance === "heldout") return "lower";
+    return provenance === "reused" ? "exploratory" : "unverified";
+  }
+
+  const api = {decide, compare, assess};
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else window.Check = api;
 })();

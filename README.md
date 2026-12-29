@@ -26,4 +26,6 @@ We average absolute errors over assets within each date, then weight dates equal
 
 The result supports lower error only when the model has lower mean error and both 95% intervals lie strictly above zero. The two intervals use the same data. They check sensitivity to block length. Short series, long dependence or repeated model selection can make the evidence misleading. The tool cannot verify forecast timing or establish trading profits.
 
+If both intervals favor the model, the page asks how you used the test outcomes. An unconfirmed sample stays unverified. Results used in development are marked exploratory. A held-out declaration is self-reported and goes into the downloaded report. It never changes the scores.
+
 [Scoring code](web/engine.js) · [Decision rules](web/verdict.js) · [Historical research](STUDY.md) · [MIT license](LICENSE)

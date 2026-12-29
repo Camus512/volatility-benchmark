@@ -75,6 +75,14 @@ window.addEventListener("hashchange", followStudyLink);
       <span id="mae"></span>
     </div>
   </section>
+  <div id="scope" hidden>
+    <label for="provenance" data-zh="预测时还不知道对应的实际结果，且这批结果从未用于训练、调参或挑选模型和基准吗？">Were forecasts made before outcomes were known, with test outcomes kept out of training, tuning and choosing the model and baseline?</label>
+    <select id="provenance" autocomplete="off">
+      <option value="unknown" data-zh="尚未确认">Not sure yet</option>
+      <option value="heldout" data-zh="是，独立留出的测试集">Yes, held out for testing</option>
+      <option value="reused" data-zh="否，结果曾被使用">No, outcomes were used</option>
+    </select>
+  </div>
   <section class="evidence">
     <h3 data-zh="误差改善的 95% 区间">95% intervals for error reduction</h3>
     <p id="meaning"></p>
