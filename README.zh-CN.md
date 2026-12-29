@@ -1,18 +1,20 @@
 # Volatility Benchmark · 波动率预测对照实验
 
-**你的波动率预测能赢过基准吗？** 在相同股票和日期上检验平均误差、领先天数和领先或落后的幅度。打开网页就能试用模拟示例，也可以导入自己的 CSV。文件只在浏览器本地计算。
+用同一批股票、同一批日期检验未来 20 个交易日的波动率预测。看模型有多少天比基准更准、落后时误差有多大，以及它从什么时候开始落后。
 
-[**检验自己的预测**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh) · [**比较 15 个模型**](https://camus512.github.io/volatility-benchmark/#lang=zh) · [English](README.md)
+[**打开真实历史示例**](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=zh&model=ExtraTrees&periods=1) · [**本地检验自己的 CSV**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh) · [比较 15 个模型](https://camus512.github.io/volatility-benchmark/#lang=zh&vs=ols&model=ExtraTrees) · [English](README.md)
+
+[![ExtraTrees 全样本平均绝对误差更低，但最后三个完整的 50 日区间里，OLS 的误差都更低。](assets/periods-zh.png)](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=zh&model=ExtraTrees&periods=1)
+
+**只看平均值会漏掉什么？** 在 656 个预测日中，ExtraTrees 有 401 天比普通最小二乘回归（OLS）更准，全样本平均绝对误差低了 0.374 日基点。但从 2026 年 6 月 15 日到 8 月 24 日，**50 个预测日里它有 42 天落后**。
+
+在示例中勾选「只看待复查」。默认每 50 个预测日中落后至少 31 天才标记。把门槛降到 29 天，就能看到之前漏掉的最后一个完整区间。各次预测的 20 日目标有重叠，标记仅提示复查，不能据此断定模型失效。
 
 ## 用一份 CSV 检验自己的模型
 
+[打开评分页](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh)，选择「下载示例 CSV」或直接导入本地文件。无需安装或注册，文件只在浏览器内处理。
+
 每行填入同一天、同一只股票的实际波动率、基准预测和候选模型预测。可以同时比较 1 至 20 个模型。表头示例为 `day,asset,actual,baseline,MyModel`。每天先对股票等权，再对日期等权。查看[数据格式与评分方法](LAB.md#your-own-data)。
-
-## 平均误差更小的模型，什么时候反而落后？
-
-[按时间对比 ExtraTrees 与 OLS](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=zh&model=ExtraTrees&periods=1)。在 656 个预测日中，ExtraTrees 全样本平均绝对误差低了 0.374 日基点，最后三个完整的 50 日区间里却都更高。2026 年 6 月 15 日至 8 月 24 日，50 个预测日中有 42 天落后。
-
-选择「只看待复查」可以定位落后频繁的区间，再看平均误差究竟增加了多少。也可上传自己的预测，切换模型和门槛，导出全部区间。默认从首个观测日开始，每 50 个有数据的日期分为一段，落后至少 31 天就标记。末段未满时只展示。门槛是复查示例，预测期重叠时不能据此推断误报率或判定模型失效。
 
 ## 复算历史对照
 

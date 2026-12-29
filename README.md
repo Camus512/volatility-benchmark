@@ -1,18 +1,20 @@
 # Volatility Benchmark
 
-**Do your volatility forecasts beat the baseline?** Compare models on the same stocks and dates. See how often each model wins and how much error changes when it wins or loses. Try the synthetic example or use a local CSV. Files stay in your browser.
+Compare 20-day volatility forecasts on the same stocks and dates. See how often your model beats a baseline, how large the misses are and when the results change.
 
-[**Test your forecasts**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=en) · [**Compare 15 models**](https://camus512.github.io/volatility-benchmark/#lang=en) · [中文说明](README.zh-CN.md)
+[**Explore the historical example**](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=en&model=ExtraTrees&periods=1) · [**Test your own CSV locally**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=en) · [Compare 15 models](https://camus512.github.io/volatility-benchmark/#lang=en&vs=ols&model=ExtraTrees) · [中文说明](README.zh-CN.md)
+
+[![ExtraTrees had lower mean absolute error overall, but OLS had lower error in each of the last three complete 50-date periods.](assets/periods-en.png)](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=en&model=ExtraTrees&periods=1)
+
+**What did the average hide?** ExtraTrees had lower error than ordinary least squares (OLS) on 401 of 656 forecast dates, reducing mean absolute error by 0.374 daily basis points overall. From 15 June to 24 August 2026, it fell behind on **42 of 50 dates**.
+
+Try **Flagged only** in the example. The default rule highlights periods with at least 31 losses. Lower the threshold to 29 to see why the last complete period was missing. The 20-day targets overlap, so flags are prompts to investigate. They do not establish model failure. [How periods are scored](LAB.md#period-review)
 
 ## Test your own model
 
-Use one row per stock and date, with realized volatility, a baseline forecast and up to 20 candidate forecasts. A minimal header is `day,asset,actual,baseline,MyModel`. We average errors across stocks within each date, then across dates. See [file formats and scoring](LAB.md#your-own-data).
+Open the [browser lab](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=en) and select **Sample CSV** or choose a local file. No installation or account required. Your file stays in your browser.
 
-## When did a better model fall behind?
-
-[Inspect ExtraTrees against OLS by period](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=en&model=ExtraTrees&periods=1). ExtraTrees reduced mean absolute error by 0.374 daily basis points overall, yet its error was higher in each of the final three complete 50-date periods. In one of them, it lost on 42 of 50 dates.
-
-Use **Flagged only** to find periods with frequent misses, then compare the average error change. Try the same check on your CSV. The default 31 losses in 50 observed dates is an example review rule. Forecast horizons overlap, so the rule carries no guaranteed false alarm rate. [Period definitions and export](LAB.md#period-review)
+Use one row per stock and date, with realized volatility, a baseline forecast and up to 20 candidate forecasts. A minimal header is `day,asset,actual,baseline,MyModel`. We average errors across stocks within each date, then across dates. [File format and scoring](LAB.md#your-own-data)
 
 ## Reproduce the historical benchmark
 
