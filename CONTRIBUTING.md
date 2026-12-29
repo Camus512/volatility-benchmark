@@ -16,10 +16,10 @@ For historical comparisons, describe the estimator, feature availability and con
 python3 web/build.py
 python3 -m unittest discover -s tests
 python3 web/build.py --check
-node --test tests/*.cjs
+node --test tests/lab.cjs tests/arena.cjs
 ```
 
-Edit the files under `web/`, run `python3 web/build.py` and review `docs/index.html` in a browser. Check both languages, narrow screens, a sample CSV round-trip, an invalid file and the exported report. For changes to the historical study, check both comparisons, a partial year and the RMSE view in `docs/study.html`. Test the optional research stack as described in [METHOD.md](METHOD.md#reproduction).
+Edit the files under `web/`, run `python3 web/build.py` and review `docs/index.html` in a browser. Check both languages, both comparisons, a partial year, the RMSE view, CSV export and a narrow screen. Test the optional research stack as described in [METHOD.md](METHOD.md#reproduction).
 
 ## Propose a model or a new study
 

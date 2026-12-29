@@ -164,12 +164,9 @@
     };
   }
 
-  function score(text, block = 20, lang = "en", single = false) {
+  function score(text, block = 20, lang = "en") {
     if (!Number.isInteger(block) || block < 1) err("Invalid block length.", "分块长度无效。", lang);
     const [header, ...rows] = parse(text, lang);
-    if (single && (header.length !== 5 || header.slice(0,4).join(",") !== "day,asset,actual,baseline"))
-      err("Use exactly five columns: day,asset,actual,baseline and one preselected model.",
-        "请只保留五列：day、asset、actual、baseline 和一个事先选好的模型。", lang);
     if (header.slice(0, 4).join(",") !== "day,asset,actual,baseline" ||
       header.length < 5 || !rows.length || header.some(v => !validName(v)) ||
       new Set(header.map(v => v.toLowerCase())).size !== header.length)
@@ -177,15 +174,7 @@
         "需要 day,asset,actual,baseline 和 1 至 20 个不重复的模型名。", lang);
     const names = header.slice(3),
       groups = new Map();
-    // Use a stable summation order for the same assets, keeping source record
-    // numbers for validation errors when a file is shuffled.
-    const indexed = Array.from(rows.entries());
-    indexed.sort(([,a], [,b]) => {
-      if (a[0] !== b[0]) return a[0] < b[0] ? -1 : 1;
-      const x = (a[1] || "").trim(), y = (b[1] || "").trim();
-      return x === y ? 0 : x < y ? -1 : 1;
-    });
-    for (const [index, row] of indexed) {
+    for (const [index, row] of rows.entries()) {
       const line = index + 2,
         date = row[0],
         asset = (row[1] || "").trim();
@@ -239,7 +228,6 @@
       block,
       models
     };
-    if (single) result.longInterval = intervals(days, 40, names)[1];
     // Do not change the enumerable score schema or model exports.
     return Object.defineProperty(result, "daily", {value: makeDaily(keys, gaps)});
   }
