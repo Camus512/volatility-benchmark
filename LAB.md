@@ -51,6 +51,16 @@ In the CSV and practice views, select a candidate in MAE mode. A win means a sma
 
 For example, beating the baseline by 4 units on one day and missing by 1 on two others, with one tie, gives a mean improvement of (4 − 1 − 1) / 4 = 0.5 units. A minority of winning dates can still reduce average error. These counts describe the sample and do not test statistical significance.
 
+## Period review
+
+Select a candidate under MAE, then follow the last-period link below its win count. [Open the example over 656 historical dates](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=en&model=ExtraTrees&periods=1). The private CSV and practice tracks use equal stock weights within each date. The historical track averages the three pool MAEs equally per date and compares against OLS. The historical example extension is separate from the 15 original models.
+
+1. Sort the observed dates and start at the earliest. Split them into consecutive groups without overlap. Missing dates are skipped. Each loss is one date when the candidate's MAE exceeds the reference's. Ties use a slot and count as neither a win nor a loss.
+2. Review a complete group if its loss count meets or exceeds the threshold. The default is 31 losses in 50 dates. Changing the length scales the threshold to approximately the same fraction. Both controls are independent of the bootstrap block length. The last incomplete group is shown without a decision.
+3. Check loss frequency against the size of the errors. A group can lose often but still improve average MAE. The bar shows losses relative to the chosen group length. The tick marks the threshold. **Flagged only** filters the display. **All periods CSV** always exports the selected model's full chronological list, the rule, date bounds, win/loss/tie counts, mean MAE gain (reference minus candidate), and status (review, ok, partial). It contains no asset identifiers or individual forecasts.
+
+These are descriptive checks. A flag can reflect a change in coverage, a different market regime or chance. The 20-day forecast targets can overlap even across group boundaries. Moving the first observation or changing thresholds after inspecting the results can change which periods stand out. There is no calibrated false alarm rate. Recheck flagged dates with stable coverage and a rule fixed before testing on fresh data.
+
 ## Reading scores
 
 MAE is the mean absolute error. RMSE takes the square root **after** averaging squared errors. Each date gets equal weight after averaging across its assets. Gain is reference MAE minus candidate MAE. Relative gain divides this difference by reference MAE. A positive gain is favorable. When the reference MAE is zero, the percentage is undefined.

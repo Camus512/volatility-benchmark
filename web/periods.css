@@ -1,0 +1,87 @@
+#periodJump {
+  display: block;
+  margin-top: 7px;
+  max-width: 100%;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
+  text-align: left;
+  color: #094cc6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: transparent;
+}
+#periodJump:hover { text-decoration: underline }
+#periodReview {
+  margin-top: 18px;
+  scroll-margin-top: 20px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+#periodReview h2 { font-size: 21px; margin-top:12px }
+#periodLead, #periodSummary, #periodMethod {
+  font-size: 13px;
+  line-height:1.6;
+  overflow-wrap: anywhere;
+}
+#periodLead { margin: 4px 0 14px }
+.periodControls {
+  display:flex;
+  align-items: center;
+  flex-wrap:wrap;
+  gap:10px 20px;
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 9px;
+}
+.periodControls label {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--ink);
+  font-size:13px;
+}
+#periodCompare { font-size:14px; font-weight:550; color:var(--ink); margin:0 }
+#periodCompare:empty { display:none }
+.periodResults { margin:14px 0 2px }
+#periodFilter { display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; min-height:32px }
+#periodOnly { margin:0; width:16px; height:16px; accent-color:var(--blue) }
+#periodSummary { margin:0; font-weight:600; color:var(--ink) }
+.periodRow {
+  border-bottom: 1px solid var(--edge);
+  padding: 14px 0;
+  font-size:13px;
+  line-height:1.55;
+}
+.periodRow>div:not(.periodScale) {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap: 4px 10px;
+  overflow-wrap:anywhere;
+}
+.periodRow strong { font: 600 13px/1.45 var(--mono) }
+.periodState { font-size:12px; color:var(--muted); font-weight:600 }
+.flagged .periodState { color:#9e460c }
+.periodScale {
+  position:relative;
+  height:8px;
+  margin:10px 0 8px;
+  background:#e7edf6;
+  border-radius:3px;
+}
+.periodScale i { display:block;height:100%;background:#4975c8;border-radius:3px }
+.periodScale b { position:absolute;top:-3px;width:2px;transform:translateX(-1px);height:14px;background:#24334c }
+.flagged .periodScale i { background:#c45c19 }
+.unfinished .periodScale i { background:#8193ae }
+.periodNumbers { color:var(--muted) }
+.periodNumbers span:last-child { font-weight:600 }
+#periodPager { margin-top: 14px; font-size:13px }
+#periodMethod { margin:14px 0 0;color:var(--muted) }
+@container (max-width: 450px) {
+  .periodControls label { width:100%;justify-content:space-between }
+  .periodRow strong { font-size:12px }
+  .periodNumbers { font-size:12px }
+  #periodReview select { min-height:36px }
+}

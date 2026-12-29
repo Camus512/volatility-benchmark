@@ -36,6 +36,7 @@ const isResearch = () => track === "research";
 const isMix = () => track === "challenge" && origin === "default";
 const baseline = () => isResearch() ? "OLS" : track === "challenge" ? "V20" : "baseline";
 const displayName = m => m.name === "baseline" ? baseline() : m.name;
+const periodReview = setupPeriodReview();
 
 function recipe() {
   return {
@@ -85,6 +86,10 @@ function updateHeader() {
     lang
   });
   if (isMix()) params.set("mix", weights.join("-"));
+  if (isResearch() && setup.models.some(m => m.name === selected)) {
+    params.set("model", selected);
+    if (hash.get("periods") === "1" && selected !== "OLS") params.set("periods", "1");
+  }
   const fragment = "#" + params.toString();
   try {
     history.replaceState(null, "", location.pathname + location.search + fragment);
@@ -174,6 +179,7 @@ function showDays(focus, ref, unit) {
   txt("dayHeadline",t(p.wins+" days closer · "+p.losses+" worse · "+p.ties+" tied",
     p.wins+" 天更准 · "+p.losses+" 天误差更大 · "+p.ties+" 天打平"));
   txt("dayMargins",parts.join(t(" ",""))||t("Both forecasts had the same daily MAE.","两个方法每天的平均绝对误差都相同。"));
+  if (latest.daily) periodReview.show(focus, unit);
 }
 
 function render() {
@@ -184,6 +190,7 @@ function render() {
     origin === "example" ? t("Synthetic example", "模拟示例") : t("Private sample", "自有数据");
   txt("scope", track==="private"?source:id + "  /  " + source + (origin === "file" ? t(" · Local file", " · 本地文件") : ""));
   el("dayEvidence").hidden=true;
+  periodReview.clear();
   txt("dayHeadline","");txt("dayMargins","");
   el("score").hidden = !latest;
   el("csv").disabled = el("json").disabled = !latest;
@@ -205,7 +212,8 @@ function render() {
   const name = displayName(focus);
   const delta = ref[metric] - focus[metric];
   const unit = track === "private" && origin === "file" ? t("input units", "输入单位") : t("daily bp", "日基点");
-  const note = (origin === "default" && isResearch()) || origin==="example" ? t("Example · ", "示例 · ") : "";
+  const note = (origin === "default" && isResearch() && focus.name === r.local) || origin==="example" ?
+    t("Example · ", "示例 · ") : "";
   const diff = delta > 0 ? "lower" : "higher";
   const loss = metric.toUpperCase();
   txt("outcome", note + (Math.abs(delta) < 1e-10 ? t(`${name} ties ${baseline()} on ${loss}`,
@@ -408,6 +416,7 @@ sliders.forEach((s, i) => {
 async function ingest(file) {
   if (!file) return;
   discard();
+  render();
   const token = generation;
   try {
     if (file.size > 6291456) throw Error(t("The file exceeds 6 MiB.", "文件超过 6 MiB。"));
@@ -441,4 +450,7 @@ if(track==="private") {
   origin="example";
   input=example();
 }
-compute();
+if(isResearch() && setup.models.some(m => m.name === hash.get("model"))) selected=hash.get("model");
+compute(Boolean(selected));
+if (isResearch() && selected === hash.get("model") && hash.get("periods") === "1" &&
+    !el("periodReview").hidden) requestAnimationFrame(() => el("periodJump").click());

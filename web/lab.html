@@ -27,7 +27,7 @@
 <div class="gridArt" aria-hidden="true"></div>
 <section class="wrap intro"><div><div class="eyebrow" data-zh="波动率预测评估">Volatility forecast evaluation</div>
 <h1 data-zh="检验你的预测">Test your forecasts</h1>
-<p data-zh="比较同一天、同一只股票的预测误差。看哪种方法更准，优势有多大。">Compare forecasts for the same stocks on the same dates. See which method was closer and by how much.</p></div>
+<p data-zh="用同一批股票、同一批日期比较预测误差。先看谁更准，再找出模型落后的时段。">Compare errors on the same stocks and dates. See which model was closer and when it fell behind.</p></div>
 <span class="local" data-zh="本机运算 · 文件不上传">Files stay on this device</span></section>
 </header>
 <main class="wrap" id="content" tabindex="-1">
@@ -99,7 +99,8 @@
 <p id="sample"></p>
 <div id="score">
 <div id="cards"></div>
-<div id="dayEvidence" hidden><strong id="dayHeadline"></strong><p id="dayMargins"></p></div>
+<div id="dayEvidence" hidden><strong id="dayHeadline"></strong><p id="dayMargins"></p>
+<button type="button" id="periodJump" aria-controls="periodReview" hidden></button></div>
 <div class="line filters"><h3 data-zh="误差排名">Error ranking</h3><div class="actions">
 <label id="blockWrap"><span data-zh="分块天数">Block days</span> <select id="block"><option>20</option><option>40</option></select></label>
 <label><span data-zh="排序">Sort</span> <select id="sort"><option>MAE</option><option>RMSE</option></select></label></div></div>
@@ -108,6 +109,33 @@
 <div id="details"></div>
 </div>
 </div>
+<section id="periodReview" class="panel" hidden aria-labelledby="periodTitle" tabindex="-1">
+<div class="line">
+  <div class="eyebrow" data-zh="分段复查　/　平均绝对误差">PERIOD REVIEW　/　MAE</div>
+  <button id="periodCSV" data-zh="全部区间 CSV ↓">All periods CSV ↓</button>
+</div>
+<h2 id="periodTitle" data-zh="模型在哪些时段落后？">When did the model fall behind?</h2>
+<p id="periodCompare"></p>
+<p id="periodLead"></p>
+<div class="periodControls">
+  <label><span data-zh="每段日期数">Dates per period</span>
+    <select id="periodSize"><option>5</option><option>10</option><option>20</option><option selected>50</option><option>100</option><option>250</option></select>
+  </label>
+  <label><span data-zh="落后多少天就标记">Flag from this many losses</span>
+    <select id="periodThreshold"></select>
+  </label>
+</div>
+<div class="line periodResults">
+  <p id="periodSummary" aria-live="polite"></p>
+  <label id="periodFilter"><input type="checkbox" id="periodOnly"> <span data-zh="只看待复查">Flagged only</span></label>
+</div>
+<div id="periodList"></div>
+<div class="line" id="periodPager" hidden>
+  <button id="periodOlder" data-zh="← 更早">← Older</button><span id="periodPage"></span>
+  <button id="periodNewer" data-zh="更近 →">Newer →</button>
+</div>
+<p class="small" id="periodMethod" data-zh="从首个日期开始，按有数据的日期依次分段，不补缺失日期。打平计入天数，末段不足时只展示。标记只提示复查，预测期重叠时误差可能相关，不能据此认定模型失效或推断误报率。">Periods start at the first observed date. Missing dates are skipped and ties count toward the period length. Partial periods are shown without a flag. Overlapping forecast horizons can link errors. Flags prompt review and carry no guaranteed false alarm rate.</p>
+</section>
 <article class="panel lesson"><div class="eyebrow" data-zh="如何解读">HOW TO READ IT</div><h3 id="question"></h3><p id="explain"></p></article>
 </section>
 </div>

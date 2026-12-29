@@ -8,6 +8,12 @@
 
 Use one row per stock and date, with realized volatility, a baseline forecast and up to 20 candidate forecasts. A minimal header is `day,asset,actual,baseline,MyModel`. We average errors across stocks within each date, then across dates. See [file formats and scoring](LAB.md#your-own-data).
 
+## When did a better model fall behind?
+
+[Inspect ExtraTrees against OLS by period](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=en&model=ExtraTrees&periods=1). ExtraTrees reduced mean absolute error by 0.374 daily basis points overall, yet its error was higher in each of the final three complete 50-date periods. In one of them, it lost on 42 of 50 dates.
+
+Use **Flagged only** to find periods with frequent misses, then compare the average error change. Try the same check on your CSV. The default 31 losses in 50 observed dates is an example review rule. Forecast horizons overlap, so the rule carries no guaranteed false alarm rate. [Period definitions and export](LAB.md#period-review)
+
 ## Reproduce the historical benchmark
 
 The separate stock study forecasts volatility over the next 20 trading days. ExtraTrees beat a baseline that repeats the previous 20 days’ volatility on 455 of 656 forecast dates. Mean absolute error fell from 0.8904 to 0.7904 percentage points. The target windows overlap, so these dates are dependent.

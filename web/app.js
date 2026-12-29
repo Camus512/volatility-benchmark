@@ -91,6 +91,15 @@ function showDetail(d, overall) {
     <div class="arrow">→</div><div class="right"><small>${candidate}</small><div class="stat">${num(d.value)}</div></div></div>
     <div class="gain"><b class="${d.gain<0?"neg":"pos"}">${signed(d.gain)} bp　/　${signed(d.percent)}%</b></div>
     ${result.startsWith("<")?result:`<div class="verdict">${result}</div>`}`;
+  if (overall && meter === "MAE" && state.ols && !isRef) {
+    const link = document.createElement("a");
+    const params = new URLSearchParams({track:"research", lang:state.zh?"zh":"en",
+      model:d.model, periods:"1"});
+    link.href = (location.protocol==="file:"?canonical:"")+"lab.html#"+params;
+    link.className = "periodLink";
+    link.textContent = tx("Compare with OLS by period →", "分时段对比 OLS →");
+    byId("detail").append(link);
+  }
 }
 
 function updateLink() {

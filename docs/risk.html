@@ -4203,10 +4203,13 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
     return results;
   }
 
-  function pairedDays(days, m) {
+  function dailyGain(day, m) {
+    return (day.abs[0] - day.abs[m]) / day.count;
+  }
+
+  function pairedDays(gaps) {
     let wins = 0, losses = 0, ties = 0, sumWin = 0, sumLoss = 0;
-    for (const day of days) {
-      const gap = (day.abs[0] - day.abs[m]) / day.count;
+    for (const gap of gaps) {
       if (gap > 0) { wins++; sumWin += gap; }
       else if (gap < 0) { losses++; sumLoss += -gap; }
       else { ties++; }
@@ -4259,6 +4262,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
     const ci = intervals(days, block, names);
     const mean = (m, k) => days.reduce((s, d) => s + d[k][m] / d.count, 0) / days.length;
     const base = mean(0, "abs");
+    const gaps = names.map((_, m) => Float64Array.from(days, d => dailyGain(d, m)));
     const models = names.map((name, m) => {
       const mae = mean(m, "abs"),
         gain = base - mae,
@@ -4269,11 +4273,11 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
         rmse: Math.sqrt(mean(m, "sq")),
         gain,
         pct: Number.isFinite(pct) ? pct : null,
-        paired: pairedDays(days, m),
+        paired: pairedDays(gaps[m]),
         ci: ci[m]
       };
     });
-    return {
+    const result = {
       days: days.length,
       observations: rows.length,
       start: keys[0],
@@ -4281,9 +4285,16 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
       block,
       models
     };
+    // Do not change the enumerable score schema or model exports.
+    return Object.defineProperty(result, "daily", {value: makeDaily(keys, gaps)});
+  }
+  function makeDaily(keys, gaps) {
+    return m => keys.map((day, i) => ({day, gain: gaps[m][i]}));
   }
   window.VB = {
     parse,
+    pairedDays,
+    makeDaily,
     score
   };
 })();

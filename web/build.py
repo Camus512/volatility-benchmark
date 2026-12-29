@@ -5,6 +5,7 @@ import base64
 import csv
 import json
 import re
+from collections import defaultdict
 from pathlib import Path
 from runpy import run_path
 from urllib.parse import quote
@@ -238,6 +239,53 @@ def checked_recipes(recipes):
     return recipes
 
 
+def daily_losses(file, models):
+    by_model_day = defaultdict(lambda: defaultdict(list))
+    all_days = set()
+
+    with open(file, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            day = row["day"]
+            model = row["model"]
+            pool = row["pool"]
+            mae = float(row["full"])
+            all_days.add(day)
+            by_model_day[model][day].append((pool, mae))
+
+    days = sorted(all_days)
+    if len(days) != 656:
+        raise ValueError(f"Expected 656 dates, got {len(days)}")
+
+    values = []
+    for entry in models:
+        name = entry["name"]
+        official = float(entry["mae"])
+        if name not in by_model_day:
+            raise ValueError(f"Missing model {name}")
+        model_days = by_model_day[name]
+        if set(model_days) != all_days:
+            raise ValueError(f"Model {name} missing some dates")
+
+        row_values = []
+        for day in days:
+            items = model_days[day]
+            pools = [p for p, _ in items]
+            if len(pools) != 3 or set(pools) != {"csi300", "csi500", "csi1000"}:
+                raise ValueError(f"Model {name} day {day} needs 3 distinct pools, got {pools}")
+            mean = sum(m for _, m in items) / 3.0
+            row_values.append(mean)
+
+        overall = sum(row_values) / len(row_values)
+        if abs(overall - official) > 1e-8:
+            raise ValueError(
+                f"Model {name} mean mismatch: {overall} vs official {official}"
+            )
+        values.append(row_values)
+
+    return {"days": days, "values": values}
+
+
 def lab_data():
     with (ROOT / "data/daily.csv").open(encoding="utf-8", newline="") as f:
         dates = [
@@ -256,7 +304,13 @@ def lab_data():
     recipes = checked_recipes(
         json.loads((ROOT / "examples/recipes.json").read_text(encoding="utf-8"))
     )
-    return {"dates": dates, "models": models, "example": example, "recipes": recipes}
+    return {
+        "dates": dates,
+        "models": models,
+        "example": example,
+        "recipes": recipes,
+        "dailyMAE": daily_losses(ROOT / "data/daily.csv", models),
+    }
 
 
 def build_lab():
@@ -267,6 +321,7 @@ def build_lab():
 
     scripts = [
         "engine.js",
+        "periods.js",
         "challenge.js",
         "research.js",
         "mix-core.js",
@@ -284,6 +339,7 @@ def build_lab():
         + observations
         + ');} else if (new URLSearchParams(location.search).get("view") === "mix") {startMix();} else {\n(function(){\n'
         + read("lab.js")
+        + "\n" + read("period-view.js")
         + "\n})();\n}\n"
     )
     data = json.dumps(lab_data(), separators=(",", ":"), allow_nan=False).replace(
@@ -292,7 +348,7 @@ def build_lab():
     for key, value in [
         (
             "CSS",
-            read("lab.css") + "\n" + read("mix.css") + "\n" + read("correlation.css"),
+            "\n".join(read(f) for f in ["lab.css", "periods.css", "mix.css", "correlation.css"]),
         ),
         ("MIX", read("mix.html") + read("correlation.html")),
         ("JS", js),

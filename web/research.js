@@ -15,6 +15,7 @@
       fail("Expected all 1,968 pool-days in extension.py format.",
         "请使用 extension.py 生成的全部 1,968 个股票池与日期组合。");
     const name = rows[0][2];
+    const localLoss = new Map();
     if (!/^[A-Za-z][A-Za-z0-9_]{0,40}$/.test(name) || ["naive", "baseline", ...manifest.models.map(m => m
         .name.toLowerCase())].includes(name.toLowerCase()))
       fail("Use a new model name, distinct from the 15 published methods.", "请使用与已发表的 15 种算法不同的新模型名。");
@@ -36,6 +37,7 @@
           [a, b]
         ].some(([x, y]) => y + 1e-7 < x * x || y > n * x * x + 1e-7)) bad();
       expected.delete(key);
+      localLoss.set(key, mae);
       obs += n;
       abs += mae;
       sq += mse;
@@ -48,14 +50,22 @@
       rmse: Math.sqrt(sq / rows.length),
       noD: noD / rows.length
     }];
-    const base = methods.find(m => m.name === "OLS").mae;
-    const models = methods.map(m => ({
+    const ref = methods.findIndex(m => m.name === "OLS");
+    const base = methods[ref].mae;
+    // Equal weight per pool within date, consistent with the historical study.
+    const {days, values} = manifest.dailyMAE;
+    const local = days.map(day => ["csi1000", "csi300", "csi500"]
+      .reduce((sum, pool) => sum + localLoss.get(day+"/"+pool), 0) / 3);
+    const gaps = [...values, local].map(series =>
+      series.map((loss, i) => values[ref][i] - loss));
+    const models = methods.map((m, i) => ({
       ...m,
+      paired: VB.pairedDays(gaps[i]),
       gain: base - m.mae,
       pct: 100 * (base - m.mae) / base,
       ci: null
     }));
-    return {
+    const result = {
       days: 656,
       observations: obs,
       start: "2024-01-02",
@@ -64,6 +74,7 @@
       models,
       local: name
     };
+    return Object.defineProperty(result, "daily", {value: VB.makeDaily(days, gaps)});
   }
   window.Research = {
     compare

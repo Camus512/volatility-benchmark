@@ -168,3 +168,30 @@ test('daily comparison retains ties and avoids invented margins',()=>{
   const same=VB.score("day,asset,actual,baseline,ModelA\n2024-01-01,A,1,0,2").models[1];
   assert.deepEqual(same.paired,{wins:0,losses:0,ties:1,meanWin:null,meanLoss:null});
 });
+
+test("Historical periods reconcile to the full ranking and ignore file order", () => {
+  const report = Research.compare(manifest.example, manifest);
+  const [header, ...lines] = manifest.example.trim().split("\n");
+  const reversed = Research.compare([header, ...lines.reverse()].join("\n"), manifest);
+  assert.equal(report.models.length, 16);
+  for (const [i, m] of report.models.entries()) {
+    const daily = report.daily(i);
+    assert.equal(daily.length, 656);
+    assert.equal(daily[0].day, report.start);
+    assert.equal(daily.at(-1).day, report.end);
+    assert.deepEqual(daily, reversed.daily(i));
+    const mean = daily.reduce((s, d) => s + d.gain, 0) / daily.length;
+    assert.ok(Math.abs(mean-m.gain) < 1e-8);
+    const p = m.paired;
+    assert.equal(p.wins + p.ties + p.losses, 656);
+    if (m.name === "OLS") assert.equal(p.ties, 656);
+  }
+  const extra = report.models.findIndex(m=>m.name==="ExtraTrees");
+  assert.equal(report.models[extra].paired.wins, 401);
+  const {reviewPeriods} = require("../web/periods.js");
+  const parts = reviewPeriods(report.daily(extra), 50, 31);
+  assert.deepEqual(parts.filter(p=>p.flagged).map(p=>p.losses), [35,36,42]);
+  assert.equal(parts.at(-1).flagged, null);
+  assert.equal(parts.at(-1).days, 6);
+  assert.equal(parts.at(-2).start, "2026-08-25");
+});
