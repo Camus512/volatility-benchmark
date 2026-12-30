@@ -44,3 +44,102 @@ volatility exceeds its 2024 90th percentile. This slice cannot establish
 causality. No known date of structural failure exists in this panel. A losing
 date is not a proven failure. Require improvement in both years and vs the
 simple mean before even considering a forward trial.
+
+## What happened
+
+**Takeaway.** The extra inputs made the estimate worse in both years. Giving
+the adaptive limit four times as much history reduced false alarms under
+overlap, but left them well above target. Neither method drives the website's
+alerts. The [replay](https://camus512.github.io/volatility-benchmark/?study=alarms)
+uses the original scenario limits and reports when outcomes were available.
+
+### A. False alarms in a healthy 252-check period
+
+| Process | 252 past | 504 past | 1,008 past |
+|---|---:|---:|---:|
+| Independent | 4.0% | 4.8% | 4.9% |
+| AR(1), coefficient 0.5 | 11.3% | 11.3% | 9.5% |
+| Overlapping 20-shock sums | 21.4% | 16.5% | 13.4% |
+
+In the overlap case, 119 paths lost their false flag and 39 acquired a new
+one when history increased from 252 to 1,008 dates. At 1,008 dates, 134 of
+1,000 still fired (Wilson 95% interval 11.4–15.7%). The intervals describe
+simulation uncertainty given these processes. Neither the simulated
+correlation nor any of the three rates is an estimate for a live strategy.
+
+[arch's block rule](https://arch.readthedocs.io/en/latest/bootstrap/generated/arch.bootstrap.optimal_block_length.html)
+sets the mean run length for its [stationary bootstrap](https://arch.readthedocs.io/en/latest/bootstrap/generated/arch.bootstrap.StationaryBootstrap.html).
+Under overlap the median fitted length rose from 20 to 33. Random restarts
+can break persistence. A block length selected this way has no guarantee of
+calibrating a maximum over 193 overlapping windows. The observed rates include
+both reference estimation noise and finite bootstrap noise. The paired design
+holds future paths fixed. Resampling seeds differ across history lengths.
+
+### B. How well can we estimate the advantage before outcomes arrive?
+
+Inspired by [NannyML direct loss estimation](https://nannyml.readthedocs.io/en/stable/how_it_works/performance_estimation.html),
+we estimate a signed difference of daily losses directly with a small ridge
+regression. This is a custom experiment. The NannyML package is not required.
+The numbers below measure error in the **estimated advantage** in daily bp,
+separate from either underlying volatility forecast's MAE. Lower is better.
+
+| Information available at close | 2025 · 223 dates | 2026 partial · 211 dates | All 434 |
+|---|---:|---:|---:|
+| Last 60 known gains, mean | 1.194 | 1.003 | 1.101 |
+| Known history, ridge | 0.984 | 1.160 | 1.069 |
+| History and current volatility, ridge | 1.383 | 1.307 | 1.346 |
+
+The augmented method also had higher MAE for all 20 start offsets in each
+year when keeping every twentieth forecast. These phases share information
+with each other. They are not 40 independent replications.
+
+ExtraTrees lost to OLS on 184 dates, leaving 250 non-losses. At a zero cutoff:
+
+| Estimate | Negative calls | Correct negatives | False flags | Losses missed |
+|---|---:|---:|---:|---:|
+| Last 60 mean | 167 | 101 | 66 | 83 |
+| History | 77 | 49 | 28 | 135 |
+| Augmented | 159 | 52 | 107 | 132 |
+
+The augmented fit caught only three more loss dates than the history fit and
+flagged 79 more non-losses. These are *date* counts at a fixed sign threshold.
+They do not measure time to detect a structural change or false alarms over
+a full monitoring episode. Label windows overlap and thresholds here are not
+matched for false alarms. Repeated losses are not independent confirmations.
+
+The prespecified high-volatility slice was **empty**. The 2024 cutoff was
+342.06 daily bp, above the test period maximum of 318.55. We kept the threshold
+and made no subgroup claim. The average actual edge moved from +0.905 to
+−0.519 daily bp between the two years. Annual retraining, market conditions,
+and shifts in asset coverage remain possible explanations. The target still
+conditions on observing future prices, as in [the original study](../METHOD.md).
+
+### Reproduction
+
+The design was committed in [3c2643d](https://github.com/Camus512/volatility-benchmark/commit/3c2643d).
+Run from the repository root in a clean Python 3.12 environment.
+
+```sh
+python -m pip install numpy==2.3.5 arch==9.0.0
+python research/delay.py
+python research/history_length.py
+python -m unittest research.test_delay research.test_history_length
+```
+
+The delayed study alone needs only NumPy. It reads [daily losses](../data/daily.csv)
+and [equal-pool summaries and availability dates](../data/origin.csv).
+Session 0 is 2024-01-02. The session index retains exchange days excluded from
+forecast scoring at annual boundaries. The separate test recalculates all 434
+estimates using outcome dates and an augmented least-squares solver. To rebuild
+the two inputs from locally licensed [panels](panel.py), supply
+`python research/delay.py --panels /path/to/panels`. That step uses only
+calendar, offsets and past volatility. It never reads the future array.
+
+[Delayed-score results](../data/delay.json) · [Calibration counts, intervals and paired changes](../data/history-length.json)
+
+### 中文摘要
+
+- **误报**。模型一直没变时，每组模拟 1,000 次，每次连续观察 252 天。20 日重叠情形中，参考期从 252 日加长到 1,008 日，误报从 214 次降到 134 次。目标为 50 次左右，暂不采用自动门槛。
+- **提前判断**。用收盘时可见的信息，预估这一天的预测在 20 个交易日后会不会输给 OLS。加入当日可见的历史波动率水平和分散程度，预估优势的误差反而上升。相比只用已知表现的回归模型，正确识别落后日多了 3 天，误报却多了 79 天。
+- **能做的诊断**。例如相同两个窗口内，模型误差上升 14.954 日基点，基准也上升 13.734，模型优势就缩小了 1.220 日基点。仅凭这个差值无法判断变化来自市场、股票池还是重新训练。预设的高波动分组在测试期内没有样本，无法据此判断高波动下的表现。
+- **时间边界**。网页保留原定的模拟门槛。回放会区分预测日期与最早可确认结果的日期。没有真实结果时不发出失效判断。

@@ -90,7 +90,20 @@
     return !stat ? "short" : !stat.ci ? "sample" :
       stat.ci[0]>0 ? "above" : stat.ci[1]<0 ? "below" : "unclear";
   }
-  const api={audit,rolling,direction};
+  // Same equal-date windows and exclusion gap as audit. Rank IC has no MAE.
+  function decompose(rows,size,skip) {
+    if (!Number.isInteger(size) || size<1 || !Number.isInteger(skip) || skip<0 ||
+        rows.length<2*size+skip) return null;
+    const mean=(end,key)=>rows.slice(end-size,end).reduce((s,r)=>s+r[key]/size,0);
+    const result={};
+    for (const [name,key] of [["base","baseMAE"],["model","modelMAE"]]) {
+      const previous=mean(rows.length-size-skip,key), recent=mean(rows.length,key);
+      if (!Number.isFinite(previous) || !Number.isFinite(recent)) return null;
+      result[name]={previous,recent,delta:recent-previous};
+    }
+    return result;
+  }
+  const api={audit,rolling,direction,decompose};
   if (typeof module !== "undefined" && module.exports) module.exports=api;
   else window.VBHealth=api;
 })();

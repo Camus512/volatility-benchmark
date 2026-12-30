@@ -20,7 +20,7 @@
     return d <= dim;
   }
 
-  function parse(text, lang) {
+  function parse(text, lang, monitorMode=false) {
     lang = lang || "en";
     if (typeof text !== "string") err("Input must be a string.", "输入必须为字符串。", lang);
     if (new TextEncoder().encode(text).length > MAX_BYTES) err("File exceeds 6 MiB cap.", "文件超过 6 MiB 上限。",
@@ -35,7 +35,9 @@
       c;
 
     function endField() {
-      if (row.length >= 24) err("Too many columns.", "列数超限。", lang);
+      const withDates=monitorMode && (rows[0] || row)[1]==="known_day";
+      if (row.length >= (withDates ? 25 : 24))
+        err("Too many columns.", "列数超限。", lang);
       row.push(field);
       field = "";
     }
@@ -206,7 +208,26 @@
   // Reuse the lab's validation and aggregation. The monitor computes uncertainty
   // only on the selected periods, never on future observations.
   function monitor(text, lang) {
-    const table=parse(text,lang);
+    const table=parse(text,lang,true);
+    const known=new Map();
+    if (table[0][1]==="known_day") {
+      table[0].splice(1,1);
+      for (let i=1;i<table.length;i++) {
+        const [day,date]=table[i];
+        if (!isDate(date) || date<day || (known.has(day) && known.get(day)!==date))
+          err("Invalid or conflicting known_day at row "+(i+1),
+            "结果日期早于预测日、无效或同日不一致，第 "+(i+1)+" 行",lang);
+        known.set(day,date);
+        table[i].splice(1,1);
+      }
+      let last="";
+      for (const day of [...known.keys()].sort()) {
+        if (known.get(day)<last)
+          err("known_day must be nondecreasing by forecast date.",
+            "按预测日排序后，结果日期不能倒退。",lang);
+        last=known.get(day);
+      }
+    }
     if (table[0].length === 2 && table[0][0]==="day" && table[0][1]==="rank_ic") {
       if (table.length<2 || table.length>15001)
         err("Use 1 to 15,000 Rank IC dates.", "请提供 1 到 15,000 个 Rank IC 日期。",lang);
@@ -218,7 +239,9 @@
           err("Check date, duplicate or columns at row "+(i+1), "日期有误、重复或列数不符，第 "+(i+1)+" 行",lang);
         if (!number.test(raw.trim()) || !(value>=-1 && value<=1))
           err("Expected Rank IC from -1 to 1 at row "+(i+1), "Rank IC 应在 −1 到 1 之间，第 "+(i+1)+" 行",lang);
-        rows.push({day,gain:value});
+        const r={day,gain:value};
+        if (known.size) r.known=known.get(day);
+        rows.push(r);
         seen.add(day);
       }
       rows.sort((a,b)=>a.day<b.day?-1:1);
@@ -226,7 +249,12 @@
     }
     const {keys,days,names}=groupForecasts(table,lang);
     const gaps=names.slice(1).map((_,m)=>Float64Array.from(days,d=>dailyGain(d,m+1)));
-    return {ic:false, names:names.slice(1), daily:makeDaily(keys,gaps)};
+    const daily=makeDaily(keys,gaps);
+    // Preserve the gain-only interface for existing consumers.
+    const paired=m=>daily(m).map((r,i)=>({
+      ...r, known:known.get(r.day), baseMAE:days[i].abs[0]/days[i].count, modelMAE:days[i].abs[m+1]/days[i].count
+    }));
+    return {ic:false, names:names.slice(1), daily, paired};
   }
 
   function score(text, block = 20, lang = "en") {

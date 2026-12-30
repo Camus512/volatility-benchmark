@@ -95,13 +95,16 @@ function setupAlarmReview() {
       return day===null ? tx("no flag","未触发") : rows[index+day-1].day;
     });
     el("Sensitivity").textContent=tx(
-      "Reference lag-one correlation "+score.lag1.toFixed(2)+". For independent noise, AR(1) with coefficient 0.5 and overlapping noise, the first flags are "+compare.join(" / ")+".",
-      "参照期相邻两日优势的相关系数为 "+score.lag1.toFixed(2)+"。分别假设每天独立、相邻相关 0.5 和 20 日重叠，首次触发结果依次为 "+compare.join(" / ")+"。");
+      "Reference lag-one correlation "+score.lag1.toFixed(2)+". The first flagged forecast dates under independent noise, AR(1) with coefficient 0.5 and overlapping noise are "+compare.join(" / ")+".",
+      "参照期相邻两日优势的相关系数为 "+score.lag1.toFixed(2)+"。分别假设每天独立、相邻相关 0.5 和 20 日重叠，首次触发对应的预测日依次为 "+compare.join(" / ")+"。");
     if (hit!==null) {
-      const day=rows[index+hit-1].day;
+      const {day,known}=rows[index+hit-1];
       result.dataset.trigger="yes";
-      result.textContent=tx("First flag at forecast date "+day+" · check "+hit,
-        "首次触发复查的预测日为 "+day+"，第 "+hit+" 次检查");
+      result.textContent=known ?
+        tx("First observable on "+known+" · forecast "+day+" · check "+hit,
+          "最早可在 "+known+" 看到预警，对应 "+day+" 的预测，第 "+hit+" 次检查") :
+        tx("First flagged forecast "+day+" · check "+hit+" · outcome date unknown",
+          "首次触发复查的预测日为 "+day+"，第 "+hit+" 次检查。未提供结果公布日");
     } else {
       const minimum=key==="mean60"?60:key==="mean20"?20:1;
       result.textContent=n<minimum ? tx("Need "+(minimum-n)+" more scores for the first window.",

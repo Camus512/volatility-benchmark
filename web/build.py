@@ -170,6 +170,13 @@ def build():
         if row["model"] == "OLS":
             naive[row["day"]].append(row["naive"])
     daily["naive"] = [sum(naive[d])/3 for d in daily["days"]]
+    with (ROOT / "data/origin.csv").open(encoding="utf-8", newline="") as f:
+        origin = list(csv.DictReader(f))
+    if [r["day"] for r in origin] != daily["days"] or any(
+        r["day"] >= r["known"] for r in origin
+    ):
+        raise ValueError("Mismatched outcome calendar")
+    daily["known"] = [r["known"] for r in origin]
     results["monitor"] = daily
     alarms = json.loads((ROOT / "data/alarms.json").read_text(encoding="utf-8"))
     if (alarms["reference"], alarms["horizon"], alarms["before"]) != (252, 252, 126):

@@ -38,13 +38,14 @@
   }
   function rebuild(latest=false) {
     if (local) {
-      series=local.daily(model.selectedIndex);
+      series=local.ic ? local.daily(0) : local.paired(model.selectedIndex);
     } else {
       base.options[0].disabled=model.value==="OLS";
       if (base.options[0].disabled) base.value="naive";
       const ref=base.value==="OLS" ? history.values[history.names.indexOf("OLS")] : history.naive;
       const loss=history.values[model.selectedIndex];
-      series=history.days.map((day,i)=>({day,gain:ref[i]-loss[i]}));
+      series=history.days.map((day,i)=>({day,gain:ref[i]-loss[i],known:history.known[i],
+        baseMAE:ref[i],modelMAE:loss[i]}));
     }
     const size=+windowSize.value;
     const end=latest ? series.length : +cursor.value+1;
@@ -134,10 +135,13 @@
       local ? tx("Local CSV","本机 CSV") : tx("A-share example","A 股历史示例");
     if (!local) base.options[1].text=tx("Past 20d","过去 20 日");
     set("Source",source+"  ·  "+tx("Forecasts through ","预测日截至 ")+asOf);
-    set("Lag",local ? tx("Review only dates with fully realized outcomes. No live feed.",
+    set("Lag",local && rows[end-1].known ?
+      tx("Results available by "+rows[end-1].known+" according to your CSV.",
+        "按文件记录，这批结果到 "+rows[end-1].known+" 才齐全。") :
+      local ? tx("Review only dates with fully realized outcomes. No live feed.",
       "请只保留已知完整结果的日期。此处没有实时数据。") :
-      tx("20-day volatility. Each forecast can only be scored 20 trading days later.",
-      "预测未来 20 日波动率。每个预测日要再等 20 个交易日才能评分。"));
+      tx("Scorable on "+rows[end-1].known+" at the close, 20 trading days after the forecast.",
+      "预测未来 20 日波动率。到 "+rows[end-1].known+" 收盘后才能评完这批预测。"));
     const valid=Number.isInteger(block) && block>=1 && block<=60;
     h("Export").disabled=!valid || !points.length;
     h("Report").hidden=!valid;
@@ -151,8 +155,9 @@
     }
     const report=audit(rows,size,block), {recent:r,previous:p,delta:d,needed,skip}=report;
     const status=direction(r), change=direction(d);
+    const parts=ic ? null : VBHealth.decompose(rows,size,skip);
     snapshot={model:model.value,baseline:base.value,metric:ic?"rank_ic":local?"mae_gain_input_units":"mae_gain_bp",
-      source:simulated?"simulated":local?"local":"historical",asOf,size,block,report};
+      source:simulated?"simulated":local?"local":"historical",asOf,size,block,report,parts,known:rows[end-1].known};
     h("Status").dataset.signal=status;
     set("Status",verdict(report,ic));
     const overall=rows.reduce((s,x)=>s+x.gain,0)/end;
@@ -208,6 +213,27 @@
       }
       return cell;
     }));
+    h("Breakdown").hidden=!parts;
+    if (!parts) {
+      set("Split","");
+      set("Pair","");
+      set("Interpret","");
+    }
+    if (parts) {
+      const {model:m,base:b}=parts;
+      const describe=(title,stat)=>title+" "+fmt(stat.delta);
+      set("Split",describe(tx("Model error","模型误差"),m)+"   ·   "+
+        describe(tx("Baseline error","基准误差"),b)+"   ·   "+unit());
+      const magnitude=x=>fmt(x).replace(/^\+/,"");
+      const pair=s=>magnitude(s.previous)+" → "+magnitude(s.recent);
+      h("Pair").replaceChildren(...[[model.value,m],[base.selectedOptions[0].text,b]].map(([name,s])=>{
+        const part=document.createElement("span");
+        part.textContent=name+" "+pair(s);
+        return part;
+      }));
+      set("Interpret",tx("Earlier → recent mean absolute error. Lower is better. Change in edge equals the change in baseline error minus the change in model error.",
+        "前期 → 近期的平均绝对误差，越小越好。优势变化等于基准误差变化减去模型误差变化。"));
+    }
     let action=advice(report,points,ic,size,block);
     if (direction(p)==="unclear" && change==="below") {
       action+=tx(" The earlier interval includes zero, so an earlier edge was never clear.",
@@ -255,13 +281,14 @@
   byId("sampleFactor").onclick=()=>sample(true);
   h("Export").onclick=()=>{
     if (!snapshot) return;
-    const {model,baseline,metric,source,asOf,size,block,report}=snapshot;
-    const lines=["model,baseline,metric,source,forecast_cutoff,window,block,skip,period,start,end,mean,positive_dates,negative_dates,ties,interval_direction,pointwise_low95,pointwise_high95,resamples"];
+    const {model,baseline,metric,source,asOf,size,block,report,parts,known}=snapshot;
+    const lines=["model,baseline,metric,source,forecast_cutoff,window,block,skip,period,start,end,mean,positive_dates,negative_dates,ties,interval_direction,pointwise_low95,pointwise_high95,resamples,cutoff_outcome_known,model_mae_or_change,baseline_mae_or_change"];
     // Identifiers were validated by the scorer. No filenames or asset IDs are exported.
     for (const name of ["previous","recent","delta"]) {
       const s=report[name];
       lines.push([model,baseline,metric,source,asOf,size,block,report.skip,name,s?.start,s?.end,s?.mean,
-        s?.wins,s?.losses,s?.ties,direction(s),s?.ci?.[0],s?.ci?.[1],s?.ci?3000:""].join(","));
+        s?.wins,s?.losses,s?.ties,direction(s),s?.ci?.[0],s?.ci?.[1],s?.ci?3000:"",
+        known,parts?.model[name],parts?.base[name]].join(","));
     }
     download("review-"+asOf+".csv",lines.join("\r\n"));
   };

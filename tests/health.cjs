@@ -3,6 +3,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { audit, rolling, direction } = require('../web/health.js');
+const { decompose } = require('../web/health.js');
 
 function day(n) {
   const d = new Date(Date.UTC(2024, 0, 1 + n));
@@ -243,6 +244,40 @@ test('no pseudo precision for periodic or corrupt data',()=>{
 
 global.window = global;
 require('../web/engine.js');
+test('reported outcome dates work for both formats and reject ambiguous sequences',()=>{
+  const ic=body=>VB.monitor("day,known_day,rank_ic\n"+body,'en').daily(0);
+  const reversed="2025-02-01,2025-02-15,0.1\n2025-01-01,2025-01-20,0.2";
+  assert.deepEqual(ic(reversed).map(r=>r.known),["2025-01-20","2025-02-15"]);
+  for (const bad of ["2025-01-01,,.4","2025-01-01,2025-02-29,.4",
+      "2025-01-01,2024-12-31,.4",reversed.replace('2025-01-20','2025-03-01')])
+    assert.throws(()=>ic(bad),/known_day/);
+  const header="day,known_day,asset,actual,baseline,M\n";
+  const body="2025-01-01,2025-02-01,A,4,3,4\n2025-01-01,2025-02-01,B,1,4,5";
+  assert.throws(()=>VB.monitor(header+body.replace("02-01","02-02"),'en'),/known_day/);
+  const [r]=VB.monitor(header+body,'en').paired(0);
+  assert.deepEqual(r,{day:'2025-01-01',known:'2025-02-01',gain:0,modelMAE:2,baseMAE:2});
+  const models=Array.from({length:20},(_,i)=>"M"+i);
+  const many=n=>"day,known_day,asset,actual,baseline,"+n.join(',')+"\n2025-01-01,2025-01-01,A,4,3,"+n.map(()=>2).join(',');
+  assert.equal(VB.monitor(many(models),'en').names.length,20);
+  assert.throws(()=>VB.monitor(many([...models,'X']),'en'),/columns/);
+});
+test('an improving model can lose ground when the baseline improves faster',()=>{
+  const r=[[9,6],[11,8],[8000,0],[5,5],[7,7]].map(([baseMAE,modelMAE],i)=>
+    ({day:day(i),baseMAE,modelMAE,gain:baseMAE-modelMAE}));
+  const parts=decompose(r,2,1);
+  assert.deepEqual(parts.model,{previous:7,recent:6,delta:-1});
+  assert.deepEqual(parts.base,{previous:10,recent:6,delta:-4});
+  assert.equal(parts.base.delta-parts.model.delta,audit(r,2,2).delta.mean);
+  assert.equal(decompose(r,3,1),null);
+  assert.equal(decompose(rowsFrom([.1,.3,.2,.1]),2,0),null);
+});
+test('the decomposition weights days equally despite changing asset counts',()=>{
+  const s=VB.monitor("day,asset,actual,baseline,M\n2025-01-02,A,1,2,1\n2025-01-01,A,0,5,2\n2025-01-01,B,0,3,2\n2025-01-03,A,0,4,3\n2025-01-04,A,0,4,1",'en');
+  const rows=s.paired(0), p=decompose(rows,2,0);
+  assert.equal(p.base.previous,2.5);
+  assert.equal(p.model.previous,1);
+  assert.equal(p.base.delta-p.model.delta,audit(rows,2,1).delta.mean);
+});
 test('pre-oriented daily Rank IC, including extremes',()=>{
   const parse = body => VB.monitor('day,rank_ic\n'+body,'en').daily(0);
   assert.deepEqual(parse('2024-01-02,-1\n2024-01-01,1'),rowsFrom([1,-1]));

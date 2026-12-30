@@ -43,6 +43,7 @@
         <code>day,rank_ic</code>
         <p data-zh="每天一个预先算好的秩相关系数，范围 −1 到 1。事先统一方向，让正值表示排名与未来收益同向。">One precomputed rank correlation per date, from −1 to 1. Set the factor direction in advance so positive means better alignment with forward returns.</p>
         <button id="sampleFactor" type="button" data-zh="下载模拟因子 ↓">Simulated Rank IC ↓</button>
+        <p data-zh="两种格式都可在 day 后插入 known_day，填写这批结果全部可用的日期，例如 day,known_day,rank_ic。同一预测日请填同一日期，结果日期不得早于预测日或随预测日倒退。">Optionally insert known_day after day in either format, e.g. day,known_day,rank_ic. Give the date all outcomes became available. Use one date per forecast day, on or after it, in nondecreasing order.</p>
         <p data-zh="日期为 YYYY-MM-DD，文件上限 6 MiB。默认两期对比需要 259 个预测日。">Dates use YYYY-MM-DD. Max 6 MiB. The default two-window check needs 259 dates.</p>
       </details>
       <p role="alert" id="healthError" hidden></p>

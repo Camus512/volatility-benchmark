@@ -61,6 +61,10 @@
 #healthStats :is(small,span,p) {color:var(--muted);font-size:13px;display:block;line-height:1.6}
 #healthStats small {margin-top:4px;color:#293e60}
 #healthAction {font-size:15px;line-height:1.7;font-weight:530}
+#healthBreakdown {margin:0 0 13px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#healthBreakdown summary {font-weight:580;color:#174da8;cursor:pointer;width:fit-content}
+#healthBreakdown p {margin:5px 0;color:#405673;font-size:13px}
+#healthBreakdown #healthPair {font-weight:600;color:#213853;display:flex;flex-wrap:wrap;gap:3px 20px}
 .healthFoot {font-size:13px;color:var(--muted);line-height:1.7;margin-top:5px}
 #healthMethod summary {color:#1753c8;font-weight:580;width:fit-content;margin-top:7px}
 #healthMethod p {max-width:900px;margin:8px 0}
