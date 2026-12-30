@@ -67,3 +67,40 @@ test("the historical replay matches the documented sensitivity check",()=>{
   });
   assert.deepEqual(first,["2026-04-03","2026-04-28",null]);
 });
+
+const { compareRules }=require("../web/alarm-core.js");
+const { worlds }=require("../data/slow.json");
+test("slow replay uses fixed neighbouring count thresholds and ignores future scores",()=>{
+  const bounds=worlds.ar.bounds;
+  const rows=mk([...ref,...Array(252).fill(-1)]);
+  const r=compareRules(rows,252,bounds);
+  assert.equal(r.first.streak,15);
+  assert.equal(r.first.streak_loose,14);
+  assert.equal(r.first.loss50,50);
+  assert.equal(r.first.mean60,60);
+  assert.equal(r.first.small,Math.floor(bounds.small.limit/(13/sd-.125))+1);
+  for(const [method,t] of Object.entries(r.first)) {
+    assert.equal(compareRules(rows.slice(0,251+t),252,bounds).first[method],null);
+    assert.equal(compareRules(rows.slice(0,252+t),252,bounds).first[method],t);
+  }
+  assert.equal(compareRules(rows,251,bounds),null);
+  assert.equal(compareRules(mk([...calm,1]),252,bounds),null);
+  const tie=mk([...ref,...Array(14).fill(-1),0,...Array(14).fill(-1)]);
+  assert.equal(compareRules(tie,252,bounds).first.streak,null);
+  const ev=compareRules(rows,252,worlds.overlap.bounds);
+  assert.equal(ev.first.loss50,null);
+  assert.equal(ev.first.loss50_loose,50);
+});
+test("six alarms share the selected A-share data and respect the observation lag",()=>{
+  const fs=require("node:fs"),path=require("node:path");
+  const html=fs.readFileSync(path.resolve(__dirname,"../docs/index.html"),"utf8");
+  const pack=JSON.parse(html.match(/<script id="study" type="application\/json">([^<]+)<\/script>/)[1]);
+  assert.deepEqual(pack.slow.worlds,worlds);
+  const {days,known,values,names}=pack.monitor;
+  const rows=days.map((day,i)=>({day,known:known[i],gain:values[names.indexOf("OLS")][i]-values[names.indexOf("ExtraTrees")][i]}));
+  const start=rows.length-252;
+  const {first}=compareRules(rows,start,worlds.ar.bounds);
+  assert.deepEqual(first,{streak:103,streak_loose:102,loss50:138,loss50_loose:136,mean60:116,ewma:158,cusum:139,small:146});
+  assert.equal(rows[start+first.small-1].known,"2026-07-13");
+  assert(Object.values(compareRules(rows,start,worlds.overlap.bounds).first).every(x=>x===null));
+});

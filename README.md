@@ -14,6 +14,10 @@ The default comparison uses two 120-date windows separated by 19 dates. In the h
 
 ## Should ten straight losses trigger an alarm?
 
+[**Compare six rules for a fading edge**](https://camus512.github.io/volatility-benchmark/?study=slow#lang=en) · [Design and results](research/SLOW.md)
+
+With lag-one correlation 0.5 and a 5% whole-period target, the calibrated streak rule caught 8.15% of gradual declines by 126 checks. Standard CUSUM caught 15.46%. A smaller allowance caught 15.39% but raised fewer false alarms under a noise shock. Select **Same-data replay** to see when each rule would flag your series. Earlier flags need not be more accurate.
+
 **When could you have known?** In the [replay](https://camus512.github.io/volatility-benchmark/?study=alarms#lang=en), choose **Use latest 252 dates** with the default settings. The first flagged forecast was April 28, 2026. Its result only arrived on **May 29**. Under the overlap proxy there was no flag. Actual false alarm rates are unknown.
 
 The home page accepts an optional `known_day` column directly after `day` for forecasts and factors. Expand the model error line to see how each MAE changed. The report includes both changes and the outcome date when available. [File guide](LAB.md#model-check) · [Why we held back early warnings](research/DELAY.md)

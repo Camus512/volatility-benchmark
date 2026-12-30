@@ -32,7 +32,35 @@
     }
     return {mean,sd,lag1,n,first,crossing};
   }
-  const api={methods,replay};
+  // The extension has independently calibrated limits. Replay deterministic
+  // neighbours of each integer boundary, never a random threshold.
+  function compareRules(rows,start,bounds) {
+    const frozen={mean20:Number.MAX_VALUE};
+    for (const key of ["mean60","ewma","cusum"]) frozen[key]=bounds[key].limit;
+    const old=replay(rows,start,frozen);
+    if (!old) return null;
+    const {mean,sd,n}=old;
+    const {mean60,ewma,cusum}=old.first;
+    const first={streak:null,streak_loose:null,loss50:null,loss50_loose:null,
+      mean60,ewma,cusum,small:null};
+    let small=0, streak=0, loss50=0;
+    for(let i=0;i<n;i++){
+      const gain=rows[start+i].gain;
+      small=Math.max(0,small+(mean-gain)/sd-.125);
+      if(first.small===null && small>bounds.small.limit) first.small=i+1;
+      streak=gain<0?streak+1:0;
+      loss50+=Number(gain<0);
+      if(i>=50) loss50-=Number(rows[start+i-50].gain<0);
+      for(const key of ["streak","loss50"]){
+        if(key==="loss50" && i<49) continue;
+        const count=key==="streak"?streak:loss50;
+        if(first[key]===null && count>bounds[key].limit) first[key]=i+1;
+        if(first[key+"_loose"]===null && count>=bounds[key].limit) first[key+"_loose"]=i+1;
+      }
+    }
+    return {first,n};
+  }
+  const api={methods,replay,compareRules};
   if (typeof module !== "undefined" && module.exports) module.exports=api;
   else window.VBAlarms=api;
 })();

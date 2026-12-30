@@ -70,3 +70,31 @@
 #openAlarms:hover {color:white;text-decoration:underline}
 #alarmSensitivity:not(:empty) {border-left:3px solid #7198df;padding:1px 10px;margin:12px 0;color:#233c64}
 @media(max-width:680px) {#openAlarms {font-size:12px}}
+#slowStudy {margin-top:18px;border-top:1px solid var(--line);scroll-margin-top:24px}
+#slowStudy>summary {display:flex;justify-content:space-between;align-items:center;padding:16px 0 6px;font-size:17px;font-weight:620;line-height:1.4}
+#slowStudy>summary::after {content:"＋";color:#2355ad}
+#slowStudy[open]>summary::after {content:"−"}
+.slowIntro,.slowIntro label,.slowTabs {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.slowIntro {justify-content:space-between;margin:12px 0 14px}
+.slowIntro label {font-size:13px;color:#405673}
+.slowIntro :is(button,select) {border-radius:7px;padding:8px 10px;color:#174da8;background:white;font:550 13px var(--sans);border:1px solid #c4d3ea;min-height:38px}
+.slowIntro button[aria-pressed=true] {background:#173f83;color:white;border-color:#173f83}
+#slowTable {width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}
+#slowTable :is(th,td) {padding:10px 11px;border-bottom:1px solid var(--line);text-align:right}
+#slowTable th {font-weight:570}
+#slowTable th:first-child {text-align:left}
+#slowTable thead {font-size:13px;background:#eef4fc;color:#435971}
+#slowTable .slowFocus th {color:#164fb9}
+#slowTable td[style] {background:linear-gradient(90deg,#d9e9ff var(--share),transparent var(--share));font-weight:620;color:#183e77}
+#slowStudy a {color:#1753c8;font-weight:560}
+#slowDesign {overflow-wrap:anywhere}
+#slowVerdict {font-weight:560;color:var(--ink)}
+@media(max-width:680px) {
+  #slowStudy>summary {font-size:15px}
+  #slowTable thead {position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+  #slowTable:not([hidden]),#slowTable tbody,#slowTable tr {display:block}
+  #slowTable tbody tr {border-top:1px solid var(--line);padding:7px 0}
+  #slowTable tbody :is(td,th) {display:flex;justify-content:space-between;border:none;gap:5px;padding:4px 3px}
+  #slowTable td::before {content:attr(data-key);font-size:12px;text-align:left;color:#405673;font-weight:430}
+  .slowIntro :is(button,select) {font-size:12px;padding:6px 8px;min-height:42px}
+}

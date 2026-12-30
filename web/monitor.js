@@ -218,6 +218,7 @@
       set("Split","");
       set("Pair","");
       set("Interpret","");
+      set("Payoff","");
     }
     if (parts) {
       const {model:m,base:b}=parts;
@@ -233,6 +234,13 @@
       }));
       set("Interpret",tx("Earlier → recent mean absolute error. Lower is better. Change in edge equals the change in baseline error minus the change in model error.",
         "前期 → 近期的平均绝对误差，越小越好。优势变化等于基准误差变化减去模型误差变化。"));
+      const w=VB.pairedDays(rows.slice(-size).map(v=>v.gain));
+      const winSize=w.wins?magnitude(w.meanWin):"—",lossSize=w.losses?magnitude(w.meanLoss):"—";
+      const rate=(w.wins*100/size).toFixed(1)+"%";
+      set("Payoff",tx("Last "+size+" dates · Won on "+rate+" of dates. Average lead "+winSize+
+        ", average deficit "+lossSize+" ("+unit()+"). These measure forecast accuracy, not trading returns.",
+        "近 "+size+" 日，模型有 "+rate+" 的日期更准。赢时平均领先 "+winSize+"，输时平均落后 "+lossSize+
+        "（"+unit()+"）。这里比较预测误差，不能推算交易收益。"));
     }
     let action=advice(report,points,ic,size,block);
     if (direction(p)==="unclear" && change==="below") {

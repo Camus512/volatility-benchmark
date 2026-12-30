@@ -77,5 +77,27 @@
       <p id="alarmSensitivity"></p>
       <p class="alarmSmall" data-zh="回放按上方相关性和误报目标套用模拟门槛，使用起点前 252 日作为参照，最多检查 252 日。模拟退步方式不影响回放。数据未必符合假设，实际误报率未知。反复换起点或方法会增加误报。">Replay applies the simulated limits for the selected dependence and target, using 252 dates before the start and up to 252 checks. The synthetic change has no effect here. Real false alarm rates are unknown. Trying multiple rules or starts can increase false alarms.</p>
     </section>
+    <details id="slowStudy">
+      <summary data-zh="模型慢慢失去优势，哪种方法能发现？">Which rules catch a gradual loss of edge?</summary>
+      <div class="slowIntro">
+        <div class="slowTabs" role="group" aria-label="Compare rules · 预警对照">
+          <button id="slowSim" type="button" aria-pressed="true" data-zh="模拟对比">Simulation</button>
+          <button id="slowReal" type="button" aria-pressed="false" data-zh="同一数据回放">Same-data replay</button>
+        </div>
+        <label><span data-zh="相关性">Dependence</span>
+          <select id="slowNoise">
+            <option value="iid" data-zh="每天独立">Independent dates</option>
+            <option value="ar" selected data-zh="相邻相关 0.5">Lag-one correlation 0.5</option>
+            <option value="overlap" data-zh="20 日重叠模拟">20-date overlap proxy</option>
+          </select>
+        </label>
+      </div>
+      <p id="slowDesign"></p>
+      <table id="slowTable"><thead><tr id="slowHead"></tr></thead><tbody id="slowBody"></tbody></table>
+      <p id="slowVerdict" role="status"></p>
+      <p id="slowCaveat" class="alarmSmall"></p>
+      <p class="alarmSmall" data-zh="连败只数输赢。累积和还看落后的幅度，每天把标准化的退步幅度扣掉一个固定值再累加，最低归零。扣得少，小幅退步更容易累积，报警门槛也要重新算。">A streak counts losses. CUSUM adds the size of each standardized drop minus an allowance, with a floor of zero. A smaller allowance lets small drops accumulate but also requires a new alarm threshold.</p>
+      <a href="https://github.com/Camus512/volatility-benchmark/blob/main/research/SLOW.md" data-zh="实验设计与复算 ↗">Design and replication ↗</a>
+    </details>
   </div>
 </details>

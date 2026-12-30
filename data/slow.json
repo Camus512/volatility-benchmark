@@ -1,0 +1,1000 @@
+{
+  "paths": 40000,
+  "target": 0.05,
+  "seed": 273199,
+  "worlds": {
+    "iid": {
+      "bounds": {
+        "streak": {
+          "limit": 8.0,
+          "loose_weight": 0.19536128456735058
+        },
+        "loss50": {
+          "limit": 30.0,
+          "loose_weight": 0.21444444444444444
+        },
+        "mean60": {
+          "limit": 0.40230118895102945,
+          "loose_weight": 0.0
+        },
+        "ewma": {
+          "limit": 0.7957559401775122,
+          "loose_weight": 0.0
+        },
+        "cusum": {
+          "limit": 12.822545755897899,
+          "loose_weight": 0.0
+        },
+        "small": {
+          "limit": 21.78556560318782,
+          "loose_weight": 0.0
+        }
+      },
+      "counts": {
+        "streak": {
+          "healthy": 1524,
+          "brief": 2500,
+          "scale": 2161,
+          "fade": {
+            "early": 712,
+            "hit60": 1009,
+            "hit126": 3463,
+            "silent": 35825
+          },
+          "reverse": {
+            "early": 712,
+            "hit60": 8145,
+            "hit126": 15553,
+            "silent": 23735
+          }
+        },
+        "streak_loose": {
+          "healthy": 3710,
+          "brief": 5394,
+          "scale": 5026,
+          "fade": {
+            "early": 1812,
+            "hit60": 2159,
+            "hit126": 6609,
+            "silent": 31579
+          },
+          "reverse": {
+            "early": 1812,
+            "hit60": 12570,
+            "hit126": 22116,
+            "silent": 16072
+          }
+        },
+        "loss50": {
+          "healthy": 1703,
+          "brief": 2773,
+          "scale": 3458,
+          "fade": {
+            "early": 683,
+            "hit60": 1559,
+            "hit126": 10371,
+            "silent": 28946
+          },
+          "reverse": {
+            "early": 683,
+            "hit60": 25184,
+            "hit126": 36507,
+            "silent": 2810
+          }
+        },
+        "loss50_loose": {
+          "healthy": 3551,
+          "brief": 5423,
+          "scale": 6500,
+          "fade": {
+            "early": 1425,
+            "hit60": 2863,
+            "hit126": 15056,
+            "silent": 23519
+          },
+          "reverse": {
+            "early": 1425,
+            "hit60": 28937,
+            "hit126": 37407,
+            "silent": 1168
+          }
+        },
+        "mean60": {
+          "healthy": 1968,
+          "brief": 3683,
+          "scale": 7217,
+          "fade": {
+            "early": 804,
+            "hit60": 2041,
+            "hit126": 14321,
+            "silent": 24875
+          },
+          "reverse": {
+            "early": 804,
+            "hit60": 31331,
+            "hit126": 38199,
+            "silent": 997
+          }
+        },
+        "ewma": {
+          "healthy": 1928,
+          "brief": 4122,
+          "scale": 14683,
+          "fade": {
+            "early": 924,
+            "hit60": 2079,
+            "hit126": 9025,
+            "silent": 30051
+          },
+          "reverse": {
+            "early": 924,
+            "hit60": 23757,
+            "hit126": 33894,
+            "silent": 5182
+          }
+        },
+        "cusum": {
+          "healthy": 1887,
+          "brief": 3946,
+          "scale": 11985,
+          "fade": {
+            "early": 854,
+            "hit60": 2399,
+            "hit126": 13365,
+            "silent": 25781
+          },
+          "reverse": {
+            "early": 854,
+            "hit60": 30041,
+            "hit126": 38107,
+            "silent": 1039
+          }
+        },
+        "small": {
+          "healthy": 1973,
+          "brief": 3829,
+          "scale": 6957,
+          "fade": {
+            "early": 564,
+            "hit60": 2120,
+            "hit126": 14708,
+            "silent": 24728
+          },
+          "reverse": {
+            "early": 564,
+            "hit60": 27615,
+            "hit126": 38902,
+            "silent": 534
+          }
+        },
+        "ten": {
+          "healthy": 582,
+          "brief": 1152,
+          "scale": 891,
+          "fade": {
+            "early": 279,
+            "hit60": 425,
+            "hit126": 1660,
+            "silent": 38061
+          },
+          "reverse": {
+            "early": 279,
+            "hit60": 4965,
+            "hit126": 10100,
+            "silent": 29621
+          }
+        },
+        "thirtyOne": {
+          "healthy": 1703,
+          "brief": 2773,
+          "scale": 3458,
+          "fade": {
+            "early": 683,
+            "hit60": 1559,
+            "hit126": 10371,
+            "silent": 28946
+          },
+          "reverse": {
+            "early": 683,
+            "hit60": 25184,
+            "hit126": 36507,
+            "silent": 2810
+          }
+        }
+      },
+      "matched": {
+        "streak": {
+          "healthy": 1951.0597680642286,
+          "brief": 3065.3755575379128,
+          "scale": 2720.7100802854593,
+          "fade": {
+            "early": 926.8974130240856,
+            "hit60": 1233.6654772524532,
+            "hit126": 4077.6066012488845,
+            "silent": 34995.49598572703
+          },
+          "reverse": {
+            "early": 926.8974130240856,
+            "hit60": 9009.473684210527,
+            "hit126": 16835.15611061552,
+            "silent": 22237.946476360394
+          }
+        },
+        "loss50": {
+          "healthy": 2099.293333333333,
+          "brief": 3341.277777777778,
+          "scale": 4110.34,
+          "fade": {
+            "early": 842.1177777777777,
+            "hit60": 1838.6355555555556,
+            "hit126": 11375.672222222223,
+            "silent": 27782.21
+          },
+          "reverse": {
+            "early": 842.1177777777777,
+            "hit60": 25988.81,
+            "hit126": 36700.0,
+            "silent": 2457.882222222222
+          }
+        },
+        "mean60": {
+          "healthy": 1968,
+          "brief": 3683,
+          "scale": 7217,
+          "fade": {
+            "early": 804,
+            "hit60": 2041,
+            "hit126": 14321,
+            "silent": 24875
+          },
+          "reverse": {
+            "early": 804,
+            "hit60": 31331,
+            "hit126": 38199,
+            "silent": 997
+          }
+        },
+        "ewma": {
+          "healthy": 1928,
+          "brief": 4122,
+          "scale": 14683,
+          "fade": {
+            "early": 924,
+            "hit60": 2079,
+            "hit126": 9025,
+            "silent": 30051
+          },
+          "reverse": {
+            "early": 924,
+            "hit60": 23757,
+            "hit126": 33894,
+            "silent": 5182
+          }
+        },
+        "cusum": {
+          "healthy": 1887,
+          "brief": 3946,
+          "scale": 11985,
+          "fade": {
+            "early": 854,
+            "hit60": 2399,
+            "hit126": 13365,
+            "silent": 25781
+          },
+          "reverse": {
+            "early": 854,
+            "hit60": 30041,
+            "hit126": 38107,
+            "silent": 1039
+          }
+        },
+        "small": {
+          "healthy": 1973,
+          "brief": 3829,
+          "scale": 6957,
+          "fade": {
+            "early": 564,
+            "hit60": 2120,
+            "hit126": 14708,
+            "silent": 24728
+          },
+          "reverse": {
+            "early": 564,
+            "hit60": 27615,
+            "hit126": 38902,
+            "silent": 534
+          }
+        }
+      },
+      "paired": {
+        "streak": {
+          "difference": 0.26575983496877786,
+          "low": 0.26064469967312115,
+          "high": 0.2708749702644346
+        },
+        "loss50": {
+          "difference": 0.08330819444444446,
+          "low": 0.07829627651485568,
+          "high": 0.08832011237403323
+        },
+        "mean60": {
+          "difference": 0.009675,
+          "low": 0.006210391334709633,
+          "high": 0.013139608665290365
+        },
+        "ewma": {
+          "difference": 0.142075,
+          "low": 0.13749204425781153,
+          "high": 0.14665795574218848
+        },
+        "cusum": {
+          "difference": 0.033575,
+          "low": 0.030232199628061354,
+          "high": 0.03691780037193865
+        }
+      }
+    },
+    "ar": {
+      "bounds": {
+        "streak": {
+          "limit": 14.0,
+          "loose_weight": 0.12874779541446207
+        },
+        "loss50": {
+          "limit": 35.0,
+          "loose_weight": 0.2724609375
+        },
+        "mean60": {
+          "limit": 0.67520980631159,
+          "loose_weight": 0.0
+        },
+        "ewma": {
+          "limit": 1.2584774764598043,
+          "loose_weight": 0.0
+        },
+        "cusum": {
+          "limit": 32.30639597915051,
+          "loose_weight": 0.0
+        },
+        "small": {
+          "limit": 49.09303491796858,
+          "loose_weight": 0.0
+        }
+      },
+      "counts": {
+        "streak": {
+          "healthy": 1989,
+          "brief": 2405,
+          "scale": 2525,
+          "fade": {
+            "early": 852,
+            "hit60": 975,
+            "hit126": 3089,
+            "silent": 36059
+          },
+          "reverse": {
+            "early": 852,
+            "hit60": 5463,
+            "hit126": 11228,
+            "silent": 27920
+          }
+        },
+        "streak_loose": {
+          "healthy": 3109,
+          "brief": 3676,
+          "scale": 3890,
+          "fade": {
+            "early": 1406,
+            "hit60": 1480,
+            "hit126": 4421,
+            "silent": 34173
+          },
+          "reverse": {
+            "early": 1406,
+            "hit60": 7119,
+            "hit126": 14130,
+            "silent": 24464
+          }
+        },
+        "loss50": {
+          "healthy": 1633,
+          "brief": 2262,
+          "scale": 2704,
+          "fade": {
+            "early": 651,
+            "hit60": 1060,
+            "hit126": 5073,
+            "silent": 34276
+          },
+          "reverse": {
+            "early": 651,
+            "hit60": 10616,
+            "hit126": 22807,
+            "silent": 16542
+          }
+        },
+        "loss50_loose": {
+          "healthy": 2785,
+          "brief": 3657,
+          "scale": 4349,
+          "fade": {
+            "early": 1153,
+            "hit60": 1642,
+            "hit126": 7232,
+            "silent": 31615
+          },
+          "reverse": {
+            "early": 1153,
+            "hit60": 13479,
+            "hit126": 26291,
+            "silent": 12556
+          }
+        },
+        "mean60": {
+          "healthy": 1941,
+          "brief": 2821,
+          "scale": 6973,
+          "fade": {
+            "early": 848,
+            "hit60": 1233,
+            "hit126": 5875,
+            "silent": 33277
+          },
+          "reverse": {
+            "early": 848,
+            "hit60": 11773,
+            "hit126": 23499,
+            "silent": 15653
+          }
+        },
+        "ewma": {
+          "healthy": 1961,
+          "brief": 2760,
+          "scale": 12849,
+          "fade": {
+            "early": 959,
+            "hit60": 1213,
+            "hit126": 4094,
+            "silent": 34947
+          },
+          "reverse": {
+            "early": 959,
+            "hit60": 8347,
+            "hit126": 16054,
+            "silent": 22987
+          }
+        },
+        "cusum": {
+          "healthy": 1976,
+          "brief": 2895,
+          "scale": 7206,
+          "fade": {
+            "early": 651,
+            "hit60": 1327,
+            "hit126": 6184,
+            "silent": 33165
+          },
+          "reverse": {
+            "early": 651,
+            "hit60": 10189,
+            "hit126": 25838,
+            "silent": 13511
+          }
+        },
+        "small": {
+          "healthy": 1923,
+          "brief": 2809,
+          "scale": 4928,
+          "fade": {
+            "early": 312,
+            "hit60": 1248,
+            "hit126": 6156,
+            "silent": 33532
+          },
+          "reverse": {
+            "early": 312,
+            "hit60": 7250,
+            "hit126": 25084,
+            "silent": 14604
+          }
+        },
+        "ten": {
+          "healthy": 16545,
+          "brief": 18178,
+          "scale": 18683,
+          "fade": {
+            "early": 8950,
+            "hit60": 5760,
+            "hit126": 13774,
+            "silent": 17276
+          },
+          "reverse": {
+            "early": 8950,
+            "hit60": 15713,
+            "hit126": 24497,
+            "silent": 6553
+          }
+        },
+        "thirtyOne": {
+          "healthy": 13446,
+          "brief": 15579,
+          "scale": 17116,
+          "fade": {
+            "early": 6143,
+            "hit60": 6035,
+            "hit126": 17785,
+            "silent": 16072
+          },
+          "reverse": {
+            "early": 6143,
+            "hit60": 22777,
+            "hit126": 31627,
+            "silent": 2230
+          }
+        }
+      },
+      "matched": {
+        "streak": {
+          "healthy": 2133.1975308641977,
+          "brief": 2568.6384479717813,
+          "scale": 2700.740740740741,
+          "fade": {
+            "early": 923.3262786596121,
+            "hit60": 1040.0176366843034,
+            "hit126": 3260.4920634920636,
+            "silent": 35816.18165784833
+          },
+          "reverse": {
+            "early": 923.3262786596121,
+            "hit60": 5676.20634920635,
+            "hit126": 11601.62610229277,
+            "silent": 27475.047619047622
+          }
+        },
+        "loss50": {
+          "healthy": 1946.875,
+          "brief": 2642.0830078125,
+          "scale": 3152.1982421875,
+          "fade": {
+            "early": 787.775390625,
+            "hit60": 1218.572265625,
+            "hit126": 5661.2431640625,
+            "silent": 33550.9814453125
+          },
+          "reverse": {
+            "early": 787.775390625,
+            "hit60": 11396.0556640625,
+            "hit126": 23756.25390625,
+            "silent": 15455.970703125
+          }
+        },
+        "mean60": {
+          "healthy": 1941,
+          "brief": 2821,
+          "scale": 6973,
+          "fade": {
+            "early": 848,
+            "hit60": 1233,
+            "hit126": 5875,
+            "silent": 33277
+          },
+          "reverse": {
+            "early": 848,
+            "hit60": 11773,
+            "hit126": 23499,
+            "silent": 15653
+          }
+        },
+        "ewma": {
+          "healthy": 1961,
+          "brief": 2760,
+          "scale": 12849,
+          "fade": {
+            "early": 959,
+            "hit60": 1213,
+            "hit126": 4094,
+            "silent": 34947
+          },
+          "reverse": {
+            "early": 959,
+            "hit60": 8347,
+            "hit126": 16054,
+            "silent": 22987
+          }
+        },
+        "cusum": {
+          "healthy": 1976,
+          "brief": 2895,
+          "scale": 7206,
+          "fade": {
+            "early": 651,
+            "hit60": 1327,
+            "hit126": 6184,
+            "silent": 33165
+          },
+          "reverse": {
+            "early": 651,
+            "hit60": 10189,
+            "hit126": 25838,
+            "silent": 13511
+          }
+        },
+        "small": {
+          "healthy": 1923,
+          "brief": 2809,
+          "scale": 4928,
+          "fade": {
+            "early": 312,
+            "hit60": 1248,
+            "hit126": 6156,
+            "silent": 33532
+          },
+          "reverse": {
+            "early": 312,
+            "hit60": 7250,
+            "hit126": 25084,
+            "silent": 14604
+          }
+        }
+      },
+      "paired": {
+        "streak": {
+          "difference": 0.0723876984126984,
+          "low": 0.06826608488083462,
+          "high": 0.07650931194456219
+        },
+        "loss50": {
+          "difference": 0.0123689208984375,
+          "low": 0.0083214159414034,
+          "high": 0.0164164258554716
+        },
+        "mean60": {
+          "difference": 0.007025,
+          "low": 0.0037876107149109207,
+          "high": 0.01026238928508908
+        },
+        "ewma": {
+          "difference": 0.05155,
+          "low": 0.04787276474571209,
+          "high": 0.05522723525428791
+        },
+        "cusum": {
+          "difference": -0.0007,
+          "low": -0.0030763935115113066,
+          "high": 0.0016763935115113064
+        }
+      }
+    },
+    "overlap": {
+      "bounds": {
+        "streak": {
+          "limit": 58.0,
+          "loose_weight": 0.27699530516431925
+        },
+        "loss50": {
+          "limit": 50.0,
+          "loose_weight": 0.4684937924572499
+        },
+        "mean60": {
+          "limit": 1.7241454565204795,
+          "loose_weight": 0.0
+        },
+        "ewma": {
+          "limit": 2.6496963516480805,
+          "loose_weight": 0.0
+        },
+        "cusum": {
+          "limit": 141.6946513403514,
+          "loose_weight": 0.0
+        },
+        "small": {
+          "limit": 165.56755245873455,
+          "loose_weight": 0.0
+        }
+      },
+      "counts": {
+        "streak": {
+          "healthy": 1997,
+          "brief": 2108,
+          "scale": 2404,
+          "fade": {
+            "early": 786,
+            "hit60": 772,
+            "hit126": 2325,
+            "silent": 36889
+          },
+          "reverse": {
+            "early": 786,
+            "hit60": 2087,
+            "hit126": 5619,
+            "silent": 33595
+          }
+        },
+        "streak_loose": {
+          "healthy": 2201,
+          "brief": 2308,
+          "scale": 2617,
+          "fade": {
+            "early": 863,
+            "hit60": 839,
+            "hit126": 2477,
+            "silent": 36660
+          },
+          "reverse": {
+            "early": 863,
+            "hit60": 2258,
+            "hit126": 5945,
+            "silent": 33192
+          }
+        },
+        "loss50": {
+          "healthy": 0,
+          "brief": 0,
+          "scale": 0,
+          "fade": {
+            "early": 0,
+            "hit60": 0,
+            "hit126": 0,
+            "silent": 40000
+          },
+          "reverse": {
+            "early": 0,
+            "hit60": 0,
+            "hit126": 0,
+            "silent": 40000
+          }
+        },
+        "loss50_loose": {
+          "healthy": 4421,
+          "brief": 4594,
+          "scale": 5032,
+          "fade": {
+            "early": 1828,
+            "hit60": 1605,
+            "hit126": 4367,
+            "silent": 33805
+          },
+          "reverse": {
+            "early": 1828,
+            "hit60": 3948,
+            "hit126": 9281,
+            "silent": 28891
+          }
+        },
+        "mean60": {
+          "healthy": 2062,
+          "brief": 2230,
+          "scale": 5577,
+          "fade": {
+            "early": 902,
+            "hit60": 725,
+            "hit126": 2057,
+            "silent": 37041
+          },
+          "reverse": {
+            "early": 902,
+            "hit60": 2231,
+            "hit126": 4974,
+            "silent": 34124
+          }
+        },
+        "ewma": {
+          "healthy": 2034,
+          "brief": 2154,
+          "scale": 7757,
+          "fade": {
+            "early": 997,
+            "hit60": 690,
+            "hit126": 1773,
+            "silent": 37230
+          },
+          "reverse": {
+            "early": 997,
+            "hit60": 1925,
+            "hit126": 3791,
+            "silent": 35212
+          }
+        },
+        "cusum": {
+          "healthy": 1959,
+          "brief": 2195,
+          "scale": 3881,
+          "fade": {
+            "early": 280,
+            "hit60": 846,
+            "hit126": 2726,
+            "silent": 36994
+          },
+          "reverse": {
+            "early": 280,
+            "hit60": 1780,
+            "hit126": 5994,
+            "silent": 33726
+          }
+        },
+        "small": {
+          "healthy": 1978,
+          "brief": 2193,
+          "scale": 3664,
+          "fade": {
+            "early": 200,
+            "hit60": 785,
+            "hit126": 2823,
+            "silent": 36977
+          },
+          "reverse": {
+            "early": 200,
+            "hit60": 1662,
+            "hit126": 5988,
+            "silent": 33812
+          }
+        },
+        "ten": {
+          "healthy": 39724,
+          "brief": 39757,
+          "scale": 39778,
+          "fade": {
+            "early": 36594,
+            "hit60": 2563,
+            "hit126": 3265,
+            "silent": 141
+          },
+          "reverse": {
+            "early": 36594,
+            "hit60": 3010,
+            "hit126": 3378,
+            "silent": 28
+          }
+        },
+        "thirtyOne": {
+          "healthy": 33522,
+          "brief": 33966,
+          "scale": 34483,
+          "fade": {
+            "early": 22260,
+            "hit60": 7771,
+            "hit126": 13485,
+            "silent": 4255
+          },
+          "reverse": {
+            "early": 22260,
+            "hit60": 11681,
+            "hit126": 16076,
+            "silent": 1664
+          }
+        }
+      },
+      "matched": {
+        "streak": {
+          "healthy": 2053.507042253521,
+          "brief": 2163.3990610328638,
+          "scale": 2463.0,
+          "fade": {
+            "early": 807.3286384976526,
+            "hit60": 790.5586854460095,
+            "hit126": 2367.1032863849764,
+            "silent": 36825.56807511737
+          },
+          "reverse": {
+            "early": 807.3286384976526,
+            "hit60": 2134.3661971830984,
+            "hit126": 5709.300469483568,
+            "silent": 33483.37089201878
+          }
+        },
+        "loss50": {
+          "healthy": 2071.211056453502,
+          "brief": 2152.260482548606,
+          "scale": 2357.460763644882,
+          "fade": {
+            "early": 856.4066526118529,
+            "hit60": 751.9325368938861,
+            "hit126": 2045.9123916608105,
+            "silent": 37097.68095572734
+          },
+          "reverse": {
+            "early": 856.4066526118529,
+            "hit60": 1849.6134926212228,
+            "hit126": 4348.090887795736,
+            "silent": 34795.50245959241
+          }
+        },
+        "mean60": {
+          "healthy": 2062,
+          "brief": 2230,
+          "scale": 5577,
+          "fade": {
+            "early": 902,
+            "hit60": 725,
+            "hit126": 2057,
+            "silent": 37041
+          },
+          "reverse": {
+            "early": 902,
+            "hit60": 2231,
+            "hit126": 4974,
+            "silent": 34124
+          }
+        },
+        "ewma": {
+          "healthy": 2034,
+          "brief": 2154,
+          "scale": 7757,
+          "fade": {
+            "early": 997,
+            "hit60": 690,
+            "hit126": 1773,
+            "silent": 37230
+          },
+          "reverse": {
+            "early": 997,
+            "hit60": 1925,
+            "hit126": 3791,
+            "silent": 35212
+          }
+        },
+        "cusum": {
+          "healthy": 1959,
+          "brief": 2195,
+          "scale": 3881,
+          "fade": {
+            "early": 280,
+            "hit60": 846,
+            "hit126": 2726,
+            "silent": 36994
+          },
+          "reverse": {
+            "early": 280,
+            "hit60": 1780,
+            "hit126": 5994,
+            "silent": 33726
+          }
+        },
+        "small": {
+          "healthy": 1978,
+          "brief": 2193,
+          "scale": 3664,
+          "fade": {
+            "early": 200,
+            "hit60": 785,
+            "hit126": 2823,
+            "silent": 36977
+          },
+          "reverse": {
+            "early": 200,
+            "hit60": 1662,
+            "hit126": 5988,
+            "silent": 33812
+          }
+        }
+      },
+      "paired": {
+        "streak": {
+          "difference": 0.011397417840375587,
+          "low": 0.008289101887752453,
+          "high": 0.01450573379299872
+        },
+        "loss50": {
+          "difference": 0.019427190208479744,
+          "low": 0.016776234541138663,
+          "high": 0.022078145875820826
+        },
+        "mean60": {
+          "difference": 0.01915,
+          "low": 0.01668174468941988,
+          "high": 0.02161825531058012
+        },
+        "ewma": {
+          "difference": 0.02625,
+          "low": 0.02358118106602142,
+          "high": 0.028918818933978577
+        },
+        "cusum": {
+          "difference": 0.002425,
+          "low": 0.0014891463146794752,
+          "high": 0.0033608536853205247
+        }
+      }
+    }
+  }
+}

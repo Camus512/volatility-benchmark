@@ -182,6 +182,10 @@ def build():
     if (alarms["reference"], alarms["horizon"], alarms["before"]) != (252, 252, 126):
         raise ValueError("Unexpected alarm study configuration")
     results["alarms"] = alarms
+    slow = json.loads((ROOT / "data/slow.json").read_text(encoding="utf-8"))
+    if slow["target"] != .05 or set(slow["worlds"]) != set(alarms["scenarios"]):
+        raise ValueError("Unexpected slow decay comparison")
+    results["slow"] = slow
     study = run_path(str(ROOT / "research/spacing.py"))["study"]
     results["spacing"] = study()
     if len(results["spacing"]) != 300:
@@ -224,6 +228,7 @@ def build():
                     "engine.js",
                     "health.js",
                     "alarm-core.js",
+                    "slow.js",
                     "alarms.js",
                     "monitor.js",
                 ]

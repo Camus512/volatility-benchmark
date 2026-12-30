@@ -7,6 +7,8 @@ function setupAlarmReview() {
   const percent = (count,total=paths,digits=1) => (100*count/total).toFixed(digits)+"%";
   const noise=el("Noise"), target=el("Target"), shift=el("Case"), rule=el("Rule");
   const start=el("Start");
+  const compareSlow=setupSlowReview();
+  const slowLink=query.get("study")==="slow";
   const nameOf = m => [...rule.options].find(option=>option.value===m).text;
   const scenario = () => scenarios[noise.value].targets[target.value];
   let rows=[], label="", fresh=true;
@@ -64,13 +66,14 @@ function setupAlarmReview() {
     el("Settings").hidden=short;
     range.textContent="";
     el("Sensitivity").textContent="";
+    compareSlow(rows,label,null);
     if (short) {
       result.textContent=tx("Need "+(253-rows.length)+" more dates to begin. The first 252 set the reference.",
         "前 252 日用作参照，还需 "+(253-rows.length)+" 个评分日才能开始。");
       return;
     }
     if (fresh) {
-      start.value=rows[252].day;
+      start.value=rows[slowLink ? Math.max(252,rows.length-252) : 252].day;
       fresh=false;
     }
     start.min=rows[252].day;
@@ -88,6 +91,7 @@ function setupAlarmReview() {
       return;
     }
     const key=rule.value, hit=score.first[key], n=score.n;
+    compareSlow(rows,label,index);
     // Sensitivity only. Never fit a threshold to the reported segment.
     const compare=["iid","ar","overlap"].map(kind=>{
       const cutoff=scenarios[kind].targets[target.value].cutoff;
@@ -164,9 +168,11 @@ function setupAlarmReview() {
     study.scrollIntoView({block:"start"});
   };
   study.ontoggle=render;
-  if (query.get("study")==="alarms") {
+  if (query.get("study")==="alarms" || slowLink) {
     study.open=true;
-    requestAnimationFrame(()=>study.scrollIntoView({block:"start"}));
+    const focus=slowLink?byId("slowStudy"):study;
+    focus.open=true;
+    requestAnimationFrame(()=>focus.scrollIntoView({block:"start"}));
   }
   return (series,source,reset)=>{
     rows=series;

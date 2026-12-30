@@ -294,3 +294,13 @@ test('same-date pairing, equal date weights, multiple models and error checks',(
   assert.throws(()=>VB.monitor(csv+'\n2024-01-01,X,1,1,1,1','en'));
   assert.throws(()=>VB.monitor(csv.replace('1,3,2,0','1,,2,0'),'en'));
 });
+
+test("frequency and magnitude recover the paired mean even with ties",()=>{
+  for(const a of [[.5,.5,-2],[0,0],[.5,0,.8],[-.8,0]]){
+    const {wins,losses,ties,meanWin,meanLoss}=VB.pairedDays(a);
+    assert.equal(wins+losses+ties,a.length);
+    if (!wins)assert.equal(meanWin,null);
+    if (!losses)assert.equal(meanLoss,null);
+    near((wins*(meanWin??0)-losses*(meanLoss??0))/a.length,a.reduce((s,x)=>s+x,0)/a.length);
+  }
+});
