@@ -3847,8 +3847,8 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
   <path fill="#8ba7ff" d="M13 5h8l-4 8.5z"/>
 </svg>Volatility Benchmark</a>
   <div class="navTabs">
-    <a href="./" data-route="./" data-zh="历史对照">Benchmark</a>
-    <a href="lab.html" data-route="lab.html" data-zh="检验预测">Test forecasts</a>
+    <a href="./" data-route="./" data-zh="模型复查">Model check</a>
+    <a href="lab.html" data-route="lab.html" data-zh="评分实验室">Forecast lab</a>
     <button type="button" data-more aria-haspopup="dialog" aria-controls="moreTools" data-zh="更多工具">More tools</button>
     <button type="button" data-guide aria-haspopup="dialog" data-zh="方法说明">Methods</button>
   </div>
@@ -4014,8 +4014,8 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
       </div>
       <div class="footGroup">
         <span data-zh="预测评估">Evaluation</span>
-        <a href="./" data-route="./" data-zh="历史对照">Benchmark</a>
-        <a href="lab.html" data-route="lab.html" data-zh="检验预测">Test forecasts</a>
+        <a href="./" data-route="./" data-zh="模型复查">Model check</a>
+        <a href="lab.html" data-route="lab.html" data-zh="评分实验室">Forecast lab</a>
         <a href="./?study=spacing" data-tool="./?study=spacing" data-zh="预测日期敏感性">Forecast spacing</a>
       </div>
       <div class="footGroup">
@@ -4040,6 +4040,10 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
 <dialog id="manual" aria-labelledby="guideTitle">
   <div class="manualBody">
     <div class="guideHead"><h2 id="guideTitle" data-zh="如何读懂预测结果">Understanding the scores</h2><button class="exit" aria-label="Close · 关闭" autofocus>×</button></div>
+    <h3 data-zh="怎样判断模型最近是否退步？">How can I spot a decline?</h3>
+    <p data-zh="首页先比较近期预测和基准，再算出近期与前期的差值。优势缩小的模型仍可能比基准更准。若近期区间包含零，目前就难以判断哪一方更准。">The homepage compares recent forecasts with a baseline, then measures how the gap has changed. An edge can shrink and still be positive. If the recent interval includes zero, the comparison is inconclusive.</p>
+    <p data-zh="在因子模式中，Rank IC 是同一天各只股票的因子排名和后续收益排名之间的相关系数。先确定因子方向和持有期，再用没有参与选因子的新数据复查。">Rank IC measures how closely the factor ranks across stocks on a date align with their subsequent return ranks. Fix the direction and horizon first. Recheck on outcomes that played no part in selecting the factor.</p>
+    <a href="https://github.com/Camus512/volatility-benchmark/blob/main/LAB.md#model-check" data-zh="复查方法与局限 ↗">Review method and limits ↗</a>
     <h3 data-zh="模型榜单衡量什么？">What does the benchmark measure?</h3>
     <p data-zh="预测未来 20 个交易日日收益率的标准差，不年化。1 个基点（bp）等于 0.01 个百分点。MAE 是平均绝对误差，RMSE 对大误差更敏感，两者都是越低越好。">Models forecast the standard deviation of the next 20 daily returns, without annualizing. One basis point (bp) is 0.01 percentage points. MAE averages absolute errors. RMSE gives larger errors more weight. Lower is better for both.</p>
     <p data-zh="加入分歧后，把预测误差与去掉分歧特征的同一模型比较。切换到 OLS 后，基准变为包含分歧的普通线性回归。正的降幅表示预测更准。">The first comparison adds a disagreement signal to each model. The second uses ordinary least squares (OLS) with the signal as the reference. Positive gains mean lower error.</p>
@@ -4221,9 +4225,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
     };
   }
 
-  function score(text, block = 20, lang = "en") {
-    if (!Number.isInteger(block) || block < 1) err("Invalid block length.", "分块长度无效。", lang);
-    const [header, ...rows] = parse(text, lang);
+  function groupForecasts([header, ...rows], lang) {
     if (header.slice(0, 4).join(",") !== "day,asset,actual,baseline" ||
       header.length < 5 || !rows.length || header.some(v => !validName(v)) ||
       new Set(header.map(v => v.toLowerCase())).size !== header.length)
@@ -4259,6 +4261,38 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
     const keys = [...groups.keys()].sort(),
       days = keys.map(k => groups.get(k));
     if (keys.length > 15000) err("Limit 15,000 distinct dates.", "最多支持 15,000 个日期。", lang);
+    return {keys, days, names, count: rows.length};
+  }
+
+  // Reuse the lab's validation and aggregation. The monitor computes uncertainty
+  // only on the selected periods, never on future observations.
+  function monitor(text, lang) {
+    const table=parse(text,lang);
+    if (table[0].length === 2 && table[0][0]==="day" && table[0][1]==="rank_ic") {
+      if (table.length<2 || table.length>15001)
+        err("Use 1 to 15,000 Rank IC dates.", "请提供 1 到 15,000 个 Rank IC 日期。",lang);
+      const seen=new Set(), rows=[];
+      const number=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+      for (let i=1; i<table.length; i++) {
+        const [day,raw]=table[i], value=Number(raw);
+        if (table[i].length!==2 || !isDate(day) || seen.has(day))
+          err("Check date, duplicate or columns at row "+(i+1), "日期有误、重复或列数不符，第 "+(i+1)+" 行",lang);
+        if (!number.test(raw.trim()) || !(value>=-1 && value<=1))
+          err("Expected Rank IC from -1 to 1 at row "+(i+1), "Rank IC 应在 −1 到 1 之间，第 "+(i+1)+" 行",lang);
+        rows.push({day,gain:value});
+        seen.add(day);
+      }
+      rows.sort((a,b)=>a.day<b.day?-1:1);
+      return {ic:true, names:["Rank IC"], daily:()=>rows};
+    }
+    const {keys,days,names}=groupForecasts(table,lang);
+    const gaps=names.slice(1).map((_,m)=>Float64Array.from(days,d=>dailyGain(d,m+1)));
+    return {ic:false, names:names.slice(1), daily:makeDaily(keys,gaps)};
+  }
+
+  function score(text, block = 20, lang = "en") {
+    if (!Number.isInteger(block) || block < 1) err("Invalid block length.", "分块长度无效。", lang);
+    const {keys, days, names, count} = groupForecasts(parse(text,lang),lang);
     const ci = intervals(days, block, names);
     const mean = (m, k) => days.reduce((s, d) => s + d[k][m] / d.count, 0) / days.length;
     const base = mean(0, "abs");
@@ -4279,7 +4313,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
     });
     const result = {
       days: days.length,
-      observations: rows.length,
+      observations: count,
       start: keys[0],
       end: keys[keys.length - 1],
       block,
@@ -4293,6 +4327,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
   }
   window.VB = {
     parse,
+    monitor,
     pairedDays,
     makeDaily,
     score

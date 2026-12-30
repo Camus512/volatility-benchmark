@@ -1,0 +1,122 @@
+/* Local performance review */
+.hero:has(#monitor:not([hidden])) {
+  grid-template-columns:minmax(0, .86fr) minmax(0, 1.14fr);
+  gap:5%; padding:42px 0;
+}
+.hero:has(#monitor:not([hidden])) h1 {font-size:clamp(40px,4.4vw,61px);margin:12px 0 16px}
+.hero:has(#monitor:not([hidden])) h1:lang(zh-CN) {font-size:clamp(39px,4.2vw,57px)}
+.hero:has(#monitor:not([hidden])) .deck {max-width:455px;line-height:1.65}
+.hero:has(#monitor:not([hidden])) .heroActions {margin-top:22px}
+#healthFileHelp {max-width:440px}
+#healthFileHelp summary,#lab {font-size:13px;color:#acd5ff;font-weight:540}
+#lab {display:inline-block;margin-top:7px}
+#healthFileHelp summary {margin-top:10px;width:fit-content}
+#healthFileHelp summary:hover,#lab:hover {color:white}
+#healthFormat[open] {font-size:13px;color:#c2d7f3;line-height:1.6}
+#healthFormat code {display:block;margin:12px 0 4px;font:13px/1.6 var(--mono);color:#fff;overflow-wrap:anywhere}
+#healthFormat button,#healthLatest,#healthReset {color:#7ae4ff;font-size:13px;font-weight:540}
+#healthFormat button:hover,#healthLatest:hover,#healthReset:hover {color:white;text-decoration:underline}
+#healthError {color:#ffc6a6;margin-top:10px;font-size:14px;overflow-wrap:anywhere}
+#monitor {border:1px solid #86a9dc47; border-radius:18px;position:relative;min-width:0;
+  background:linear-gradient(135deg,#132d50f7,#0a1a33f2);
+  box-shadow:0 16px 36px #01081733; padding:22px 26px 18px;scroll-margin-top:12px}
+.monitorLine,.monitorRow,.plotKey,.windowField,#healthBlockField label,.healthHeading {
+  display:flex; align-items:center; justify-content:space-between;gap:10px
+}
+.monitorLine {font-size:13px; color:#b8cce7;flex-wrap:wrap}
+#healthSource {letter-spacing:.01em}
+.monitorRow {margin:13px 0 19px;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.monitorRow select,#healthBlock {color:white;font-size:14px;font-weight:550;min-height:36px;min-width:0;
+  max-width:100%; background:#132e50; border:1px solid #506987;border-radius:7px;padding:5px 8px;color-scheme:dark}
+.monitorRow select:disabled {opacity:1;cursor:default;border-color:#38516f}
+#healthModel {max-width:48%}
+#healthVersus,.windowField {font-size:13px;color:#b8cce7}
+.windowField {margin-left:auto;gap:7px}
+#healthStatus {font-size:clamp(22px,2.15vw,30px);line-height:1.3;letter-spacing:-.025em;font-weight:615}
+#healthStatus[data-signal=above] {color:#76f2da}
+#healthStatus[data-signal=below] {color:#ffb588}
+#healthSummary {font-size:14px;color:#e1ecff;line-height:1.5;margin-top:4px}
+.plotKey {font-size:12px;color:#b8cce7;margin-top:18px}
+#healthPlot {width:100%;font-variant-numeric:tabular-nums}
+#healthPlot svg {display:block;width:100%;overflow:visible}
+#healthDate {display:block;cursor:ew-resize;margin:1px 0;width:100%;accent-color:#80d5ff;height:18px}
+.dateLine {color:#b4c9e6;font:12px/1.5 var(--mono)}
+#healthLatest {font:550 12px var(--sans)}
+#healthBlockField {display:flex;gap:14px;align-items:center;border-top:1px solid #395374;margin-top:12px;padding-top:12px;font-size:12px;color:#c2d5ed}
+#healthBlockField label {color:#f4f9ff;flex-shrink:0}
+#healthBlock {width:64px}
+#healthReport {padding:32px 0 27px;border-bottom:1px solid #d6dfea;scroll-margin-top:10px}
+.healthHeading h2 {font-size:clamp(23px,2.1vw,28px);line-height:1.3;font-weight:660;letter-spacing:-.03em}
+.healthHeading p {margin-top:5px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+#healthExport {border-radius:8px;padding:10px 15px;font-size:14px;font-weight:560;color:#174cbb;border:1px solid #c2d1eb;background:white;flex-shrink:0}
+#healthExport:disabled {opacity:.45}
+#healthExport:enabled:hover {background:#edf4ff}
+#healthStats {margin:19px 0 15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white;box-shadow:var(--shadow);border:1px solid var(--line);border-radius:14px}
+#healthStats>div {position:relative;padding:18px 22px}
+#healthStats>div+div {border-left:1px solid var(--line)}
+#healthStats h3 {font:580 14px/1.45 var(--sans);letter-spacing:0}
+#healthStats strong {font-size:30px;display:block;letter-spacing:-.04em;line-height:1.3;font-weight:630;margin:6px 0}
+#healthStats [data-signal=above] strong {color:#047462}
+#healthStats [data-signal=below] strong {color:#ac411e}
+#healthStats :is(small,span,p) {color:var(--muted);font-size:13px;display:block;line-height:1.6}
+#healthStats small {margin-top:4px;color:#293e60}
+#healthAction {font-size:15px;line-height:1.7;font-weight:530}
+.healthFoot {font-size:13px;color:var(--muted);line-height:1.7;margin-top:5px}
+#healthMethod summary {color:#1753c8;font-weight:580;width:fit-content;margin-top:7px}
+#healthMethod p {max-width:900px;margin:8px 0}
+#researchTools #proof {background:linear-gradient(116deg,#142e4e,#102343);margin:24px 0;box-shadow:none}
+@media(max-width:1070px) {
+  .hero:has(#monitor:not([hidden])) {gap:3%;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  #monitor {padding:18px}
+  #healthStats>div {padding:17px}
+  .windowField>span {display:none}
+  .monitorRow select {padding:5px;font-size:13px}
+}
+@media(max-width:840px) {
+  .hero:has(#monitor:not([hidden])) {grid-template-columns:minmax(0,1fr);gap:22px;padding:25px 0}
+  .hero:has(#monitor:not([hidden])) h1,.hero:has(#monitor:not([hidden])) h1:lang(zh-CN) {font-size:clamp(29px,6vw,42px);margin:10px 0}
+  .hero:has(#monitor:not([hidden])) .deck,#healthFileHelp {max-width:640px}
+  .hero:has(#monitor:not([hidden])) .heroActions {margin-top:15px}
+  #healthFileHelp summary,#lab,.pitch .localHint {font-size:12px}
+  #healthStats>div {padding:14px}
+  #healthStats :is(small,span,p){font-size:12px}
+}
+@media(max-width:680px) {
+  #monitor {padding:16px 14px 12px;border-radius:13px}
+  #healthModel {max-width:42%}
+  #healthBase {max-width:27%}
+  .monitorRow {gap:5px;margin:10px 0 13px}
+  .monitorRow select {padding:4px 2px;font-size:12px}
+  .monitorLine,.dateLine,#healthSummary {font-size:12px}
+  .plotKey {font-size:11px;margin-top:14px}
+  #healthPlot {margin:4px 0}
+  #healthPlot text {font-size:16px;letter-spacing:-.055em}
+  #healthBlockField {display:block}
+  #healthBlockField label {justify-content:flex-start;margin-bottom:6px}
+  #healthReport {padding:22px 0}
+  #healthStats {grid-template-columns:1fr;margin:13px 0}
+  #healthStats>div {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 7px}
+  #healthStats>div+div {border-left:0;border-top:1px solid var(--line)}
+  #healthStats strong {grid-row:1 / span 2;grid-column:2;text-align:right;font-size:24px;margin:0}
+  #healthStats small {grid-column:1 / -1}
+  #healthStats p {grid-column:1 / -1}
+  .healthHeading {align-items:flex-start}
+  .healthHeading p {font-size:12px}
+  #healthExport {padding:8px 10px;font-size:12px}
+  #healthAction {font-size:14px}
+}
+@media(max-width:375px) {
+  #healthModel {max-width:35%}
+  .monitorRow select {font-size:11px}
+  .monitorLine,.plotKey,#healthSummary {font-size:11px}
+}
+#healthLag {margin-top:10px;color:#bbcee7;font-size:12px;line-height:1.6}
+#healthDate {width:89%;margin-left:11%}
+#healthGraph .dateLine {margin-left:11%}
+#tryFactor {margin:8px 18px 0 0;color:#acd5ff;font-size:13px;font-weight:540}
+#tryFactor:hover {color:white;text-decoration:underline}
+@media(max-width:680px){
+  #tryFactor {font-size:12px}
+  .dateLine {gap:4px}
+  #healthPlot text {font-size:15px}
+}

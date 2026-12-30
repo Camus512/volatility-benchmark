@@ -164,9 +164,7 @@
     };
   }
 
-  function score(text, block = 20, lang = "en") {
-    if (!Number.isInteger(block) || block < 1) err("Invalid block length.", "分块长度无效。", lang);
-    const [header, ...rows] = parse(text, lang);
+  function groupForecasts([header, ...rows], lang) {
     if (header.slice(0, 4).join(",") !== "day,asset,actual,baseline" ||
       header.length < 5 || !rows.length || header.some(v => !validName(v)) ||
       new Set(header.map(v => v.toLowerCase())).size !== header.length)
@@ -202,6 +200,38 @@
     const keys = [...groups.keys()].sort(),
       days = keys.map(k => groups.get(k));
     if (keys.length > 15000) err("Limit 15,000 distinct dates.", "最多支持 15,000 个日期。", lang);
+    return {keys, days, names, count: rows.length};
+  }
+
+  // Reuse the lab's validation and aggregation. The monitor computes uncertainty
+  // only on the selected periods, never on future observations.
+  function monitor(text, lang) {
+    const table=parse(text,lang);
+    if (table[0].length === 2 && table[0][0]==="day" && table[0][1]==="rank_ic") {
+      if (table.length<2 || table.length>15001)
+        err("Use 1 to 15,000 Rank IC dates.", "请提供 1 到 15,000 个 Rank IC 日期。",lang);
+      const seen=new Set(), rows=[];
+      const number=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+      for (let i=1; i<table.length; i++) {
+        const [day,raw]=table[i], value=Number(raw);
+        if (table[i].length!==2 || !isDate(day) || seen.has(day))
+          err("Check date, duplicate or columns at row "+(i+1), "日期有误、重复或列数不符，第 "+(i+1)+" 行",lang);
+        if (!number.test(raw.trim()) || !(value>=-1 && value<=1))
+          err("Expected Rank IC from -1 to 1 at row "+(i+1), "Rank IC 应在 −1 到 1 之间，第 "+(i+1)+" 行",lang);
+        rows.push({day,gain:value});
+        seen.add(day);
+      }
+      rows.sort((a,b)=>a.day<b.day?-1:1);
+      return {ic:true, names:["Rank IC"], daily:()=>rows};
+    }
+    const {keys,days,names}=groupForecasts(table,lang);
+    const gaps=names.slice(1).map((_,m)=>Float64Array.from(days,d=>dailyGain(d,m+1)));
+    return {ic:false, names:names.slice(1), daily:makeDaily(keys,gaps)};
+  }
+
+  function score(text, block = 20, lang = "en") {
+    if (!Number.isInteger(block) || block < 1) err("Invalid block length.", "分块长度无效。", lang);
+    const {keys, days, names, count} = groupForecasts(parse(text,lang),lang);
     const ci = intervals(days, block, names);
     const mean = (m, k) => days.reduce((s, d) => s + d[k][m] / d.count, 0) / days.length;
     const base = mean(0, "abs");
@@ -222,7 +252,7 @@
     });
     const result = {
       days: days.length,
-      observations: rows.length,
+      observations: count,
       start: keys[0],
       end: keys[keys.length - 1],
       block,
@@ -236,6 +266,7 @@
   }
   window.VB = {
     parse,
+    monitor,
     pairedDays,
     makeDaily,
     score

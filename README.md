@@ -1,6 +1,18 @@
 # Volatility Benchmark
 
-Compare 20-day volatility forecasts on the same stocks and dates. See how often your model beats a baseline, how large the misses are and when the results change.
+**Is your model still working?** ExtraTrees beat linear regression on 401 of 656 forecast dates, but only 29 of the last 120. Check whether your model still beats its baseline and whether its advantage has changed.
+
+[**Open the model check**](https://camus512.github.io/volatility-benchmark/#lang=en) · [Try a simulated fading factor](https://camus512.github.io/volatility-benchmark/?view=factor#lang=en) · [How it works](LAB.md#model-check) · [中文说明](README.zh-CN.md)
+
+[![The rolling 120-date advantage of ExtraTrees over OLS turns negative](assets/review-en.png)](https://camus512.github.io/volatility-benchmark/#lang=en)
+
+- Drag the date slider to replay the example, or open your own CSV locally. Export a review with the settings, dates, means and intervals. No model code, server or account required.
+- **Forecasts** use `day,asset,actual,baseline,MyModel`. Provide one row per date and asset. Gain is baseline mean absolute error minus model mean absolute error. Positive means more accurate.
+- **Ranking factors** use `day,rank_ic`. Set the sign in advance and supply one precomputed rank correlation between scores and forward returns per date. The factor demo is synthetic.
+
+The default comparison uses two 120-date windows separated by 19 dates. In the historical example, recent error exceeded OLS by 0.868 daily basis points, while the earlier interval included zero. This flags recent underperformance. It cannot establish a reliable earlier advantage or permanent failure. These data were previously explored. Repeated checks and model selection can produce false alarms. Recheck on new outcomes.
+
+## Historical experiments and period review
 
 [**Explore the historical example**](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=en&model=ExtraTrees&periods=1) · [**Test your own CSV locally**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=en) · [Compare 15 models](https://camus512.github.io/volatility-benchmark/#lang=en&vs=ols&model=ExtraTrees) · [中文说明](README.zh-CN.md)
 

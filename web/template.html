@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volatility Benchmark · Test forecasts against a baseline</title>
-<meta name="description" content="Score volatility forecasts against your baseline on identical dates and assets. Run a paired CSV comparison in your browser or explore 15 historical models.">
-<meta property="og:title" content="Volatility Benchmark · Test forecasts against a baseline">
-<meta property="og:description" content="Check how much forecast errors changed and how often a model was closer. Compare 15 models or test your CSV locally.">
-<meta property="og:image" content="https://camus512.github.io/volatility-benchmark/preview.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Volatility Benchmark · Is your model still working?</title>
+<meta name="description" content="Check recent model performance against a baseline and an earlier window. Review forecasts or daily Rank IC in your browser.">
+<meta property="og:title" content="Volatility Benchmark · Is your model still working?">
+<meta property="og:description" content="Check recent forecast errors and changes in factor Rank IC with your own data. Files stay on your device.">
+<meta property="og:image" content="https://camus512.github.io/volatility-benchmark/review.png">
 <meta property="og:url" content="https://camus512.github.io/volatility-benchmark/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071327">
@@ -15,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Two simulated stocks finish at the same price but take different paths. Which swings more?">
+<meta property="og:image:alt" content="The rolling 120-date advantage of ExtraTrees over OLS turns negative in the historical example.">
 <!--ICON-->
 <style><!--CSS--></style>
 </head>
@@ -24,32 +25,32 @@
 <!--NAV-->
 <div class="hero wrap">
   <div class="pitch">
-    <div class="eyebrow" data-zh="波动率预测评估">Volatility forecast evaluation</div>
-    <h1><span data-zh="你的预测，">Do your forecasts</span> <em data-zh="能赢过基准吗？">beat the baseline?</em></h1>
-    <p class="deck" data-zh="在相同日期、相同股票上，对比你的模型和基准。看平均误差差多少，模型有多少天更准。">Compare volatility forecasts for the same stocks on the same dates. See how much error changed and how often your model was closer.</p>
+    <div class="eyebrow" data-zh="模型与因子复查">Model &amp; factor review</div>
+    <h1><span data-zh="你的模型，">Is your model</span> <em data-zh="最近还有效吗？">still working?</em></h1>
+    <p class="deck" data-zh="比较模型和基准的预测误差，看最近的优势是否缩小。也可以用每日 Rank IC 检查因子的排序能力。">Check if your forecasts still beat a baseline and whether the gap has changed. You can also check a factor’s daily rank correlation with future returns.</p>
     <div class="heroActions">
-      <a id="lab" href="lab.html#track=private"><span data-zh="检验我的预测">Test my forecasts</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <input type="file" accept=".csv,text/csv" id="healthFile" hidden>
+      <button type="button" id="healthLoad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span data-zh="导入我的 CSV">Open my CSV</span></button>
       <button id="openBoard" type="button" data-zh="查看 15 个模型 ↓">Explore 15 models ↓</button>
     </div>
-    <p class="localHint" data-zh="可直接试用示例。自己的 CSV 仅在本机处理。">Try a sample or use your CSV. Files stay on your device.</p>
+    <div id="healthFileHelp">
+      <p class="localHint" data-zh="文件只在本机处理。只填入已知真实结果的样本外预测。">Files stay on your device. Use out-of-sample forecasts with known outcomes.</p>
+      <details id="healthFormat">
+        <summary data-zh="CSV 格式与示例下载">CSV formats &amp; examples</summary>
+        <code>day,asset,actual,baseline,MyModel</code>
+        <p data-zh="每行填日期、资产、真实值、基准预测和模型预测。数值非负且单位一致，可有 1 至 20 个模型。">One date and asset per row. Use nonnegative actuals, baseline and 1–20 forecasts in the same unit.</p>
+        <button id="sampleForecast" type="button" data-zh="下载模拟预测 ↓">Simulated forecasts ↓</button>
+        <code>day,rank_ic</code>
+        <p data-zh="每天一个预先算好的秩相关系数，范围 −1 到 1。事先统一方向，让正值表示排名与未来收益同向。">One precomputed rank correlation per date, from −1 to 1. Set the factor direction in advance so positive means better alignment with forward returns.</p>
+        <button id="sampleFactor" type="button" data-zh="下载模拟因子 ↓">Simulated Rank IC ↓</button>
+        <p data-zh="日期为 YYYY-MM-DD，文件上限 6 MiB。默认两期对比需要 259 个预测日。">Dates use YYYY-MM-DD. Max 6 MiB. The default two-window check needs 259 dates.</p>
+      </details>
+      <p role="alert" id="healthError" hidden></p>
+    </div>
+    <button type="button" id="tryFactor" data-zh="试试因子衰减示例 →">Try a fading factor →</button>
+    <a id="lab" href="lab.html#track=private" data-zh="进入完整评分实验室 →">Full forecast lab →</a>
   </div>
-  <section class="proof" id="proof" aria-labelledby="proofTitle">
-    <div class="proofHead">
-      <span id="proofTitle" data-zh="历史示例 · A 股 · 2024–2026">Historical test · A-shares · 2024–26</span>
-      <select id="quickModel" aria-label="Select a model · 选择模型"></select>
-    </div>
-    <h2 id="quickResult" aria-live="polite"></h2>
-    <p class="proofKey" data-zh="预测未来 20 日波动率 · 误差越小越好（百分点）">20-day volatility · Lower error is better (percentage points)</p>
-    <div class="proofRow">
-      <div><span id="quickName"></span><strong id="quickValue"></strong></div>
-      <div class="proofTrack"><i id="quickBar"></i></div>
-    </div>
-    <div class="proofRow">
-      <div><span data-zh="基准 · 沿用过去 20 日波动率">Baseline · Prior 20 days</span><strong id="quickRef"></strong></div>
-      <div class="proofTrack"><i id="refBar"></i></div>
-    </div>
-    <p id="quickDays"></p>
-  </section>
+  <!--MONITOR-->
   <section hidden class="tryDemo" id="tryDemo" aria-labelledby="demoQuestion">
     <div class="demoMeta">
       <span data-zh="动手试一试 · 模拟股价">Try it · Simulated prices</span>
@@ -70,6 +71,7 @@
 </div>
 </header>
 <main class="wrap" id="content" tabindex="-1">
+  <!--MONITOR-REPORT-->
   <section class="brief" id="brief" aria-labelledby="briefTitle">
     <div class="introCopy">
       <div class="sectionLabel" data-zh="A 股 · 2024 年 1 月至 2026 年 11 月">Historical stock data · Jan 2024 – Nov 2026</div>
@@ -119,6 +121,23 @@
       <div class="panel years"><h3 data-zh="各年最低误差">Yearly leaders</h3><div id="leaders"></div><p id="annual"></p></div>
     </aside>
   </div>
+  <section class="proof" id="proof" aria-labelledby="proofTitle">
+    <div class="proofHead">
+      <span id="proofTitle" data-zh="历史示例 · A 股 · 2024–2026">Historical test · A-shares · 2024–26</span>
+      <select id="quickModel" aria-label="Select a model · 选择模型"></select>
+    </div>
+    <h2 id="quickResult" aria-live="polite"></h2>
+    <p class="proofKey" data-zh="预测未来 20 日波动率 · 误差越小越好（百分点）">20-day volatility · Lower error is better (percentage points)</p>
+    <div class="proofRow">
+      <div><span id="quickName"></span><strong id="quickValue"></strong></div>
+      <div class="proofTrack"><i id="quickBar"></i></div>
+    </div>
+    <div class="proofRow">
+      <div><span data-zh="基准 · 沿用过去 20 日波动率">Baseline · Prior 20 days</span><strong id="quickRef"></strong></div>
+      <div class="proofTrack"><i id="refBar"></i></div>
+    </div>
+    <p id="quickDays"></p>
+  </section>
   <section class="archive">
     <div class="archiveIntro">
       <div class="eyebrow" data-zh="全部股票和日期">Full historical sample</div>

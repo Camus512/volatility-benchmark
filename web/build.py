@@ -160,6 +160,17 @@ def build():
             if n != r["days"] or abs(delta - (r["naive"] - r["mae"])) > 1e-7:
                 raise ValueError("Mismatched daily and overall errors")
             r["paired"] = e
+    # Only public daily summaries. Preserve all forecast dates and precision.
+    models = [dict(name=r["model"],mae=r["mae"]) for r in results["summary"]
+              if r["year"] == r["pool"] == "all"]
+    daily = daily_losses(ROOT / "data/daily.csv", models)
+    daily["names"] = [m["name"] for m in models]
+    naive = defaultdict(list)
+    for row in rows("daily.csv", "day model naive"):
+        if row["model"] == "OLS":
+            naive[row["day"]].append(row["naive"])
+    daily["naive"] = [sum(naive[d])/3 for d in daily["days"]]
+    results["monitor"] = daily
     study = run_path(str(ROOT / "research/spacing.py"))["study"]
     results["spacing"] = study()
     if len(results["spacing"]) != 300:
@@ -167,6 +178,12 @@ def build():
     html = (
         (ROOT / "web/template.html")
         .read_text(encoding="utf-8")
+        .replace(
+            "<!--MONITOR-->", (ROOT / "web/monitor.html").read_text(encoding="utf-8").strip()
+        )
+        .replace(
+            "<!--MONITOR-REPORT-->", (ROOT / "web/monitor-report.html").read_text(encoding="utf-8").strip()
+        )
         .replace(
             "<!--SPACING-->",
             (ROOT / "web/spacing.html").read_text(encoding="utf-8").strip(),
@@ -177,7 +194,7 @@ def build():
             "CSS",
             "\n".join(
                 (ROOT / "web" / f).read_text(encoding="utf-8")
-                for f in ["style.css", "lesson.css", "spacing.css"]
+                for f in ["style.css", "lesson.css", "spacing.css", "monitor.css"]
             ),
         ),
         (
@@ -190,6 +207,9 @@ def build():
                     "surface.js",
                     "export.js",
                     "spacing.js",
+                    "engine.js",
+                    "health.js",
+                    "monitor.js",
                 ]
             ),
         ),

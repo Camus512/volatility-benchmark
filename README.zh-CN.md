@@ -1,6 +1,18 @@
-# Volatility Benchmark · 波动率预测对照实验
+# Volatility Benchmark · 我的模型最近还有效吗？
 
-用同一批股票、同一批日期检验未来 20 个交易日的波动率预测。看模型有多少天比基准更准、落后时误差有多大，以及它从什么时候开始落后。
+**ExtraTrees 在 656 个预测日里有 401 天赢过线性回归，最近 120 天却只赢了 29 天。** 这个工具让你检查两个问题。模型最近还比基准准吗？即使还在领先，优势有没有缩小？
+
+[**打开模型复查**](https://camus512.github.io/volatility-benchmark/#lang=zh) · [试试模拟因子衰减](https://camus512.github.io/volatility-benchmark/?view=factor#lang=zh) · [计算方法](LAB.md#model-check) · [English](README.md)
+
+[![ExtraTrees 对 OLS 的 120 日滚动误差改善从正转负](assets/review-zh.png)](https://camus512.github.io/volatility-benchmark/#lang=zh)
+
+- 拖动时间轴回看历史，或导入自己的 CSV。文件在本机处理，不需要模型代码和参数。导出报告可记录本次窗口、日期、均值与区间。
+- **预测模型**用 `day,asset,actual,baseline,MyModel`。每个日期、每个资产一行，误差改善为基准的平均绝对误差减去模型的平均绝对误差。正值表示更准。
+- **排序因子**用 `day,rank_ic`。先固定因子方向，再按天计算因子排名与未来收益排名的相关系数。页面只读取已算好的系数。示例为模拟数据。
+
+默认比较最近 120 个预测日和前期 120 个预测日，中间留出 19 个日期。以历史例子为例，近期平均误差比基准高 0.868 日基点，前期优势的区间却包含零。我们看到了近期落后，无法据此断言先前有可靠优势或现在永久失效。样本曾用于探索，频繁查看或挑选模型会增加误报。请在未参与选模的新数据上复查。
+
+## 历史实验与分段复核
 
 [**打开真实历史示例**](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=zh&model=ExtraTrees&periods=1) · [**本地检验自己的 CSV**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh) · [比较 15 个模型](https://camus512.github.io/volatility-benchmark/#lang=zh&vs=ols&model=ExtraTrees) · [English](README.md)
 

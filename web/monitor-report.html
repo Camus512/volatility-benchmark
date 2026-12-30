@@ -1,0 +1,22 @@
+<section id="healthReport" aria-labelledby="healthTitle">
+  <div class="healthHeading">
+    <div>
+      <h2 id="healthTitle" data-zh="优势有变化吗？">Has the edge changed?</h2>
+      <p id="healthContext"></p>
+    </div>
+    <button type="button" id="healthExport" data-zh="导出复查报告 ↓">Export review ↓</button>
+  </div>
+  <div id="healthStats"></div>
+  <p id="healthAction"></p>
+  <div class="healthFoot">
+    <p id="healthLimits"></p>
+    <details id="healthMethod">
+      <summary data-zh="怎么看区间和曲线？">Reading the chart and intervals</summary>
+      <p data-zh="预测模式按日期和资产配对，每天先平均绝对误差，再按日期等权。图上的每一点是截至该预测日、往前一个窗口的平均优势。向左拖动滑块可回看更早的结果。因子模式直接对每日 Rank IC 求平均，零是参照线。">Forecasts are paired by date and asset. We average absolute errors within dates and give dates equal weight. Each point averages the trailing window ending on that forecast date. Drag left to review an earlier cutoff. For factors we average daily Rank IC against zero.</p>
+      <p id="healthAssumptions"></p>
+      <p data-zh="95% 区间包含 0 时，方向难以确定。两期的差值单独估算。每期少于 6 个整块或抽样结果缺少变化时只显示均值。即使够 6 块，估算也可能偏窄。">An interval containing zero leaves the direction unclear. Change has its own interval. Fewer than six full blocks or no variation in resamples leaves only the observed mean. Even six blocks can give narrow intervals.</p>
+      <p data-zh="时间轴按已有预测日排列，缺口不会自动补齐。预测日不同于知道结果的日期，20 日预测需要等未来 20 个交易日走完。重叠窗口连续落后多次不能当作多次独立验证。">Dates are ordered observations, with no gap filling. Forecast dates are not result dates. A 20-day outcome takes 20 trading days to observe. Consecutive negative windows overlap and are not independent confirmations.</p>
+      <p data-zh="历史示例按三组股票池等权，模型逐年重训，样本曾用于探索。若市场、股票池或模型版本变动，差异未必来自模型本身。">The historical example weights three stock pools equally, refits yearly and uses previously explored data. Changes in the market, assets or model version can affect the comparison.</p>
+    </details>
+  </div>
+</section>

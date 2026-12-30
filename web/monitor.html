@@ -1,0 +1,38 @@
+<section id="monitor" aria-labelledby="healthStatus">
+  <div class="monitorLine">
+    <span id="healthSource"></span>
+    <button type="button" id="healthReset" data-zh="清除并返回示例" hidden>Clear &amp; reset</button>
+  </div>
+  <div class="monitorRow">
+    <select aria-label="Model · 模型" id="healthModel"></select>
+    <span id="healthVersus">vs</span>
+    <select aria-label="Baseline · 基准" id="healthBase"></select>
+    <label class="windowField"><span data-zh="窗口">Window</span>
+      <select aria-label="Window in dates · 窗口天数" id="healthWindow">
+        <option value="20" data-zh="20 日">20d</option>
+        <option value="60" data-zh="60 日">60d</option>
+        <option value="120" selected data-zh="120 日">120d</option>
+        <option value="240" data-zh="240 日">240d</option>
+      </select>
+    </label>
+  </div>
+  <h2 id="healthStatus" role="status"></h2>
+  <p id="healthSummary"></p>
+  <div id="healthGraph">
+    <div class="plotKey"><span id="healthMetric"></span><span id="healthSign"></span></div>
+    <div id="healthPlot"></div>
+    <input type="range" id="healthDate" aria-label="Last scored forecast date · 最后一个已评分的预测日" step="1" min="0">
+    <div class="monitorLine dateLine">
+      <span id="healthFirst"></span>
+      <button type="button" id="healthLatest" data-zh="回到最新 →">Latest →</button>
+      <span id="healthEnd"></span>
+    </div>
+  </div>
+  <p id="healthLag"></p>
+  <div id="healthBlockField" hidden>
+    <label><span data-zh="分块长度（预测日）">Block length in dates</span>
+      <input type="number" id="healthBlock" min="1" max="60" step="1" value="20">
+    </label>
+    <span data-zh="按目标重叠和相关性设置，至少覆盖预测期。">Allow for overlap and dependence. Cover at least the forecast horizon.</span>
+  </div>
+</section>
