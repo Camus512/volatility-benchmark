@@ -143,3 +143,24 @@ calendar, offsets and past volatility. It never reads the future array.
 - **提前判断**。用收盘时可见的信息，预估这一天的预测在 20 个交易日后会不会输给 OLS。加入当日可见的历史波动率水平和分散程度，预估优势的误差反而上升。相比只用已知表现的回归模型，正确识别落后日多了 3 天，误报却多了 79 天。
 - **能做的诊断**。例如相同两个窗口内，模型误差上升 14.954 日基点，基准也上升 13.734，模型优势就缩小了 1.220 日基点。仅凭这个差值无法判断变化来自市场、股票池还是重新训练。预设的高波动分组在测试期内没有样本，无法据此判断高波动下的表现。
 - **时间边界**。网页保留原定的模拟门槛。回放会区分预测日期与最早可确认结果的日期。没有真实结果时不发出失效判断。
+
+## Follow-up design · How much does waiting help?
+
+This is a separate exploratory analysis proposed after inspecting the results
+above. Freeze the same 434 forecast origins, target, unit, loss convention,
+history-only ridge and three historical inputs. For each origin t and waiting
+time d in {0, 5, 10, 15} exchange sessions, form features as of close t+d.
+A training example from s must use features as of s+d and a label available
+by t+d. Fit with all such training examples, preserving annual gaps. The
+current forecast's label stays hidden until t+20. A second method simply
+carries the latest known gain forward. No current market features are used.
+
+Primary comparison is mean absolute error of the ridge estimate at d=10 vs
+d=0. Report both years separately and compare against carrying forward the
+latest known gain at the same wait. Show all four waits and loss-date
+classification at a zero cutoff for context. Report the paired direction of
+the primary comparison in the same 20 offset schedules per year. Do not
+select a wait or change the website's alarms based on the best observed
+result. Newer observations can share already realized returns with the target.
+This checks estimation of a pending daily result, not advance prediction of a
+future regime change.
