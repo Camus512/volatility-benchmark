@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from research import delay
+from research import delay, waiting
 
 
 class TestDelay(unittest.TestCase):
@@ -46,6 +46,57 @@ class TestDelay(unittest.TestCase):
         self.x[:] = 1
         out = self.run_model()
         np.testing.assert_allclose(out[:, 1], out[:, 2], atol=1e-12)
+
+    def test_waiting_excludes_pending_results(self):
+        self.t[220:] += 20
+        for wait in waiting.WAITS:
+            before = delay.predict(self.t, self.t+20, self.y, wait=wait)
+            for idx in (210, 220, 255):
+                observed = np.flatnonzero(self.t + 20 <= self.t[idx]+wait)
+                self.assertLess(observed[-1], idx)
+                self.assertEqual(before[idx, 0], self.y[observed[-1]])
+                changed = self.y.copy()
+                changed[observed[-1]+1:] -= 200
+                after = delay.predict(self.t, self.t+20, changed, wait=wait)
+                np.testing.assert_array_equal(before[:idx+1], after[:idx+1])
+        for bad in (-1, 20, 21):
+            with self.assertRaises(ValueError):
+                delay.predict(self.t, self.t+20, self.y, wait=bad)
+
+    def test_waiting_replication(self):
+        # Rebuild the exchange calendar from both sets of actual ISO dates,
+        # including the sessions with no origins between annual folds.
+        with delay.INPUTS.open() as stream:
+            rows = list(csv.DictReader(stream))
+        calendar = sorted({r[k] for r in rows for k in ("day", "known")})
+        days, y = delay.gains()
+        t, _ = delay.inputs(days)
+        np.testing.assert_array_equal(t, [calendar.index(d) for d in days])
+        out = waiting.study()
+        self.assertEqual(out, json.loads(waiting.RESULT.read_text()))
+        test = np.flatnonzero(np.array(days) >= "2025")
+        for wait in waiting.WAITS:
+            features, independent = [], []
+            for i, row in enumerate(rows):
+                end = calendar[calendar.index(row["day"])+wait]
+                known = np.array([p["known"] <= end for p in rows])
+                values = y[known]
+                current = ([values[-1], values[-20:].mean(), values[-60:].mean()]
+                           if len(values) >= 60 else [np.nan]*3)
+                features.append(current)
+                if i not in test:
+                    continue
+                mask = known[:i] & np.isfinite(np.array(features[:i])[:, 0])
+                train, target = np.array(features[:i])[mask], y[:i][mask]
+                z = (train-train.mean(0))/train.std(0)
+                fit = np.linalg.lstsq(np.vstack([z, np.eye(3)*np.sqrt(.1*len(z))]),
+                                      np.r_[target-target.mean(), np.zeros(3)], rcond=None)[0]
+                independent.append([current[0], target.mean() +
+                                    (current-train.mean(0))/train.std(0) @ fit])
+            np.testing.assert_allclose(delay.predict(t, t+20, y, wait=wait)[test],
+                                       independent, atol=1e-10)
+        self.assertEqual(out["total"]["0"]["history"],
+                         json.loads(delay.RESULT.read_text())["total"]["history"])
 
     def test_replication(self):
         days, y = delay.gains()

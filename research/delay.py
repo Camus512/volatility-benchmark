@@ -99,26 +99,34 @@ def ridge(train, outcome, current):
     return outcome.mean() + (current - mean) / scale @ coef
 
 
-def predict(origin, maturity, y, x):
-    """At each close t, use only labels whose end session is at or before t."""
+def predict(origin, maturity, y, x=None, *, wait=0):
+    """Use labels available by close t+wait. Without x compare carry and history."""
     n = len(origin)
-    if (origin.shape != (n,) or y.shape != (n,) or x.shape != (n, 2)
+    if wait not in (0, 5, 10, 15) or (wait and x is not None):
+        raise ValueError("Intermediate reviews use only completed outcomes")
+    if (origin.shape != (n,) or y.shape != (n,)
+            or (x is not None and (x.shape != (n, 2) or not np.isfinite(x).all()))
             or not np.all(np.diff(origin) > 0)
             or not np.array_equal(maturity, origin+20)
-            or not all(np.isfinite(a).all() for a in (origin, x, y))):
+            or not all(np.isfinite(a).all() for a in (origin, y))):
         raise ValueError("Expected ordered, finite observations with a 20-session lag")
-    out = np.full((n, 3), np.nan)
-    features = np.full((n, 5), np.nan)
-    for i, k in enumerate(np.searchsorted(maturity, origin, side="right")):
+    widths = (3,) if x is None else (3, 5)
+    out = np.full((n, 1+len(widths)), np.nan)
+    features = np.full((n, widths[-1]), np.nan)
+    for i, k in enumerate(np.searchsorted(maturity, origin+wait, side="right")):
+        if k > i:
+            raise ValueError("Forecast's own outcome was exposed")
         if k < 60:
             continue
-        features[i] = y[k-1], y[k-20:k].mean(), y[k-60:k].mean(), *x[i]
+        features[i, :3] = y[k-1], y[k-20:k].mean(), y[k-60:k].mean()
+        if x is not None:
+            features[i, 3:] = x[i]
         valid = np.isfinite(features[:k, 0])
         if valid.sum() < 100:
             continue
         train, outcomes = features[:k][valid], y[:k][valid]
-        out[i, 0] = features[i, 2]
-        for j, width in enumerate((3, 5), 1):
+        out[i, 0] = features[i, 0 if x is None else 2]
+        for j, width in enumerate(widths, 1):
             out[i, j] = ridge(train[:, :width], outcomes, features[i, :width])
     return out
 

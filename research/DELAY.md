@@ -164,3 +164,40 @@ select a wait or change the website's alarms based on the best observed
 result. Newer observations can share already realized returns with the target.
 This checks estimation of a pending daily result, not advance prediction of a
 future regime change.
+
+## Follow-up results
+
+The [follow-up design](https://github.com/Camus512/volatility-benchmark/commit/b588ff3)
+set the ten-session wait as the main check. MAE rose from 1.069 to 1.083
+daily bp. It rose in 2025 (0.984 to 1.138, improvement in 4 of 20 offsets)
+and fell in partial 2026 (1.160 to 1.024, improvement in 19 of 20 offsets).
+Waiting ten sessions did not consistently help the history regression.
+
+| Wait | Sessions left | Latest known gain MAE | Ridge MAE | Latest gain · caught / false | Ridge · caught / false |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 20 | 1.309 | 1.069 | 89 / 97 | 49 / 28 |
+| 5 | 15 | 1.245 | 1.162 | 103 / 81 | 38 / 44 |
+| 10 | 10 | 0.992 | 1.083 | 118 / 66 | 53 / 42 |
+| 15 | 5 | 0.705 | 0.844 | 140 / 44 | 104 / 26 |
+
+All four rows score the same 184 losses and 250 non-losses. “Caught” counts
+losses correctly called, “false” counts non-losses called as losses. Using
+the latest known gain at a 15-session wait identified more losses than the
+ridge, with more false flags. The best observed MAE is descriptive only.
+
+**Why this can look impressive.** For a forecast made at t, on day t+15 the
+forecast from t−5 can already have a known outcome. Its 20-return window
+shares 15 returns with the pending window. These are legitimately observed
+by the review date. They can make carrying the previous score forward very
+competitive. The application still requires realized results for the actual
+alarm. None of the pending estimates changes that rule.
+
+**中文解读**。同样是估计 434 个预测日的误差差值，等 10 天再用回归模型判断，
+2025 年更不准，2026 年部分样本更准。到第 15 天，直接沿用最近一次已知的优势，
+184 个实际落后日中识别出 140 个，漏掉 44 个。另有 44 个没落后的日期被误报。
+此时两个窗口最多共享 15 天行情。这个结果只能说明对尚未结束的单次预测有参考
+价值，不能据此宣称提前五天发现模型失效。
+
+Run `python research/waiting.py` to rebuild the [full results](../data/waiting.json).
+The availability tests reconstruct the exchange calendar from ISO dates and
+recalculate all four waits with a separate least-squares solver.

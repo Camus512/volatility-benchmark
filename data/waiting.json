@@ -1,0 +1,250 @@
+{
+  "total": {
+    "n": 434,
+    "losses": 184,
+    "0": {
+      "carry": {
+        "mae": 1.30904,
+        "flagged": 186,
+        "caught": 89,
+        "false": 97,
+        "missed": 95
+      },
+      "history": {
+        "mae": 1.069367,
+        "flagged": 77,
+        "caught": 49,
+        "false": 28,
+        "missed": 135
+      }
+    },
+    "5": {
+      "carry": {
+        "mae": 1.245414,
+        "flagged": 184,
+        "caught": 103,
+        "false": 81,
+        "missed": 81
+      },
+      "history": {
+        "mae": 1.162356,
+        "flagged": 82,
+        "caught": 38,
+        "false": 44,
+        "missed": 146
+      }
+    },
+    "10": {
+      "carry": {
+        "mae": 0.992329,
+        "flagged": 184,
+        "caught": 118,
+        "false": 66,
+        "missed": 66
+      },
+      "history": {
+        "mae": 1.082559,
+        "flagged": 95,
+        "caught": 53,
+        "false": 42,
+        "missed": 131
+      }
+    },
+    "15": {
+      "carry": {
+        "mae": 0.705357,
+        "flagged": 184,
+        "caught": 140,
+        "false": 44,
+        "missed": 44
+      },
+      "history": {
+        "mae": 0.843852,
+        "flagged": 130,
+        "caught": 104,
+        "false": 26,
+        "missed": 80
+      }
+    }
+  },
+  "2025": {
+    "n": 223,
+    "losses": 54,
+    "0": {
+      "carry": {
+        "mae": 1.401969,
+        "flagged": 74,
+        "caught": 20,
+        "false": 54,
+        "missed": 34
+      },
+      "history": {
+        "mae": 0.983614,
+        "flagged": 54,
+        "caught": 29,
+        "false": 25,
+        "missed": 25
+      }
+    },
+    "5": {
+      "carry": {
+        "mae": 1.363566,
+        "flagged": 69,
+        "caught": 25,
+        "false": 44,
+        "missed": 29
+      },
+      "history": {
+        "mae": 1.178149,
+        "flagged": 63,
+        "caught": 22,
+        "false": 41,
+        "missed": 32
+      }
+    },
+    "10": {
+      "carry": {
+        "mae": 1.056535,
+        "flagged": 64,
+        "caught": 33,
+        "false": 31,
+        "missed": 21
+      },
+      "history": {
+        "mae": 1.137562,
+        "flagged": 46,
+        "caught": 20,
+        "false": 26,
+        "missed": 34
+      }
+    },
+    "15": {
+      "carry": {
+        "mae": 0.715604,
+        "flagged": 59,
+        "caught": 43,
+        "false": 16,
+        "missed": 11
+      },
+      "history": {
+        "mae": 0.881252,
+        "flagged": 29,
+        "caught": 20,
+        "false": 9,
+        "missed": 34
+      }
+    },
+    "phase_improvements": [
+      -0.146149,
+      -0.168514,
+      -0.133452,
+      -0.245012,
+      -0.171882,
+      -0.187843,
+      -0.232379,
+      -0.251038,
+      -0.307937,
+      -0.305156,
+      -0.326072,
+      -0.282275,
+      -0.219309,
+      -0.153978,
+      -0.08584,
+      -0.076558,
+      0.007615,
+      0.016904,
+      0.085121,
+      0.103537
+    ]
+  },
+  "2026": {
+    "n": 211,
+    "losses": 130,
+    "0": {
+      "carry": {
+        "mae": 1.210826,
+        "flagged": 112,
+        "caught": 69,
+        "false": 43,
+        "missed": 61
+      },
+      "history": {
+        "mae": 1.159996,
+        "flagged": 23,
+        "caught": 20,
+        "false": 3,
+        "missed": 110
+      }
+    },
+    "5": {
+      "carry": {
+        "mae": 1.120543,
+        "flagged": 115,
+        "caught": 78,
+        "false": 37,
+        "missed": 52
+      },
+      "history": {
+        "mae": 1.145665,
+        "flagged": 19,
+        "caught": 16,
+        "false": 3,
+        "missed": 114
+      }
+    },
+    "10": {
+      "carry": {
+        "mae": 0.924471,
+        "flagged": 120,
+        "caught": 85,
+        "false": 35,
+        "missed": 45
+      },
+      "history": {
+        "mae": 1.024428,
+        "flagged": 49,
+        "caught": 33,
+        "false": 16,
+        "missed": 97
+      }
+    },
+    "15": {
+      "carry": {
+        "mae": 0.694528,
+        "flagged": 125,
+        "caught": 97,
+        "false": 28,
+        "missed": 33
+      },
+      "history": {
+        "mae": 0.804324,
+        "flagged": 101,
+        "caught": 84,
+        "false": 17,
+        "missed": 46
+      }
+    },
+    "phase_improvements": [
+      0.073169,
+      0.112034,
+      0.199651,
+      0.140895,
+      0.175718,
+      0.202057,
+      0.248192,
+      0.276427,
+      0.180549,
+      0.202139,
+      -0.003664,
+      0.015217,
+      0.023535,
+      0.091323,
+      0.124386,
+      0.220145,
+      0.247425,
+      0.045024,
+      0.036423,
+      0.069142
+    ]
+  }
+}
