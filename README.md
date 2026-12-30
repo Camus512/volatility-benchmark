@@ -12,6 +12,14 @@
 
 The default comparison uses two 120-date windows separated by 19 dates. In the historical example, recent error exceeded OLS by 0.868 daily basis points, while the earlier interval included zero. This flags recent underperformance. It cannot establish a reliable earlier advantage or permanent failure. These data were previously explored. Repeated checks and model selection can produce false alarms. Recheck on new outcomes.
 
+## Should ten straight losses trigger an alarm?
+
+[Compare rules and replay your series](https://camus512.github.io/volatility-benchmark/?study=alarms#lang=en) · [Protocol and replication](research/ALARMS.md) · [Simulation results](data/alarms.json)
+
+With no change in mean performance, the chance of ten straight losses somewhere in 252 checks went from **1.6%** with independent noise to **41.4%** with lag-one correlation 0.5. We calibrated each of four rules for the probability of any false alarm across the whole episode.
+
+At a 5% target in the prespecified reversal experiment, a 60-date mean detected 29.85% of changes within 60 dates versus 25.62% for CUSUM. By date 126, CUSUM missed fewer among paths with no early alert. The page lets you vary dependence and replay simulated thresholds on historical forecasts or local data. The real false alarm rate is unknown.
+
 ## Historical experiments and period review
 
 [**Explore the historical example**](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=en&model=ExtraTrees&periods=1) · [**Test your own CSV locally**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=en) · [Compare 15 models](https://camus512.github.io/volatility-benchmark/#lang=en&vs=ols&model=ExtraTrees) · [中文说明](README.zh-CN.md)

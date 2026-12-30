@@ -171,6 +171,10 @@ def build():
             naive[row["day"]].append(row["naive"])
     daily["naive"] = [sum(naive[d])/3 for d in daily["days"]]
     results["monitor"] = daily
+    alarms = json.loads((ROOT / "data/alarms.json").read_text(encoding="utf-8"))
+    if (alarms["reference"], alarms["horizon"], alarms["before"]) != (252, 252, 126):
+        raise ValueError("Unexpected alarm study configuration")
+    results["alarms"] = alarms
     study = run_path(str(ROOT / "research/spacing.py"))["study"]
     results["spacing"] = study()
     if len(results["spacing"]) != 300:
@@ -185,6 +189,9 @@ def build():
             "<!--MONITOR-REPORT-->", (ROOT / "web/monitor-report.html").read_text(encoding="utf-8").strip()
         )
         .replace(
+            "<!--ALARMS-->", (ROOT / "web/alarms.html").read_text(encoding="utf-8").strip()
+        )
+        .replace(
             "<!--SPACING-->",
             (ROOT / "web/spacing.html").read_text(encoding="utf-8").strip(),
         )
@@ -194,7 +201,7 @@ def build():
             "CSS",
             "\n".join(
                 (ROOT / "web" / f).read_text(encoding="utf-8")
-                for f in ["style.css", "lesson.css", "spacing.css", "monitor.css"]
+                for f in ["style.css", "lesson.css", "spacing.css", "monitor.css", "alarms.css"]
             ),
         ),
         (
@@ -209,6 +216,8 @@ def build():
                     "spacing.js",
                     "engine.js",
                     "health.js",
+                    "alarm-core.js",
+                    "alarms.js",
                     "monitor.js",
                 ]
             ),

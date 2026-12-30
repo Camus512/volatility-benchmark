@@ -35,3 +35,54 @@ A false alarm is any first crossing in an entire no-change horizon. Under change
 The paired interval quantifies Monte Carlo noise conditional on the calibrated thresholds. It omits uncertainty from calibration, model selection and the data-generating assumptions. Numerical results should not be generalized to live data. A drop in the mean does not require a sign reversal. A first alarm is a reason to investigate, not evidence of permanent failure or a trading signal.
 
 The score definitions follow the [NIST guide to CUSUM](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm) and the [NIST guide to EWMA](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm). The simulation, finite-horizon calibration and parameters here are project choices.
+
+## Results
+
+[Open the experiment](https://camus512.github.io/volatility-benchmark/?study=alarms#lang=en) · [中文交互实验](https://camus512.github.io/volatility-benchmark/?study=alarms#lang=zh) · [Frozen design before evaluation](https://github.com/Camus512/volatility-benchmark/blob/247fc92/research/ALARMS.md) · [Counts and thresholds](../data/alarms.json)
+
+**A faster early response and fewer eventual misses were different goals.** Under the primary scenario the 60-date mean detected 11,939 reversals within 60 observations versus 10,247 for CUSUM out of the same 40,000 paths. Only CUSUM succeeded in 1,110 cases and only the rolling mean in 2,802. CUSUM minus the mean was **−4.23 percentage points**, with a conditional 95% Monte Carlo interval of **−4.53 to −3.93**. At 126 dates CUSUM missed fewer reversals among paths with no early alarm.
+
+| Rule | False alarm in 252 | Early alarms on changed paths | Caught within 60 / all paths | Missed by 126 / eligible | Median wait if caught | Mean wait capped at 126 |
+|---|---:|---:|---:|---:|---:|---:|
+| 20-date mean | 4.96% | 994 | 20.60% | 59.95% | 57 | 99.77 |
+| 60-date mean | 4.91% | 875 | 29.85% | 39.47% | 60 | 89.62 |
+| EWMA | 5.11% | 1,033 | 21.07% | 58.79% | 58 | 99.09 |
+| CUSUM | 4.96% | 704 | 25.62% | 33.78% | 70 | 89.19 |
+
+Each false-alarm estimate uses an independent validation batch relative to calibration. The outcomes share paths across rules. The achieved probabilities are close but unequal. Among changed paths, 39,125 were eligible for the 60-date mean and 39,296 for CUSUM. Conditioning on eligibility instead would give 60-date detection rates of 30.52% and 26.08%. The difference in capped mean waits was under half an observation. The cumulative rule did not win the prespecified early endpoint.
+
+### What makes a warning untrustworthy?
+
+A long losing streak can result from persistence alone. The table shows the fraction of healthy 252-date paths that would have raised at least one false alarm, with daily checks throughout. The 31-of-50 rule here rolls daily. The older lab groups dates into separate blocks.
+
+| Noise | Ten consecutive losses | At least 31 losses in 50 | Any of all four rules at individual 5% targets |
+|---|---:|---:|---:|
+| Independent | 1.59% | 4.06% | 10.09% |
+| AR(1), coefficient 0.5 | 41.37% | 33.33% | 10.21% |
+| Overlap proxy | 99.28% | 83.27% | 9.31% |
+
+- Under AR(1), using the 60-date mean threshold calibrated on independent observations raised the validation false alarm rate from 4.91% to 38.34%. Using its matching threshold but raising noise SD by 50% halfway through, with the same mean as before, gave 17.17%.
+- At a matched 5% target, strong persistence made an abrupt reversal hard to detect. The 60-date mean caught 77.69% of reversals within 60 observations under independence but only 5.57% under the overlap proxy. For a smaller drop to zero in the AR(1) setting, the same rule missed 80.19% by 126 observations among eligible paths. No flag is weak reassurance.
+- These settings are deliberately stylized. The method comparison is conditional on the magnitude, timing, horizon, starting sample, fixed parameters and simulated dependence. Daily Rank IC is bounded, so a Gaussian simulation is only a sensitivity check. The 20-shock proxy does not reconstruct the joint distribution of realized volatility errors.
+
+### Replaying a real series
+
+The web page reuses the selected model's daily loss differences or supplied Rank IC. Each episode freezes the immediately preceding 252 observations as its reference. Pick the first monitored forecast date, or use the latest 252 dates within the current cutoff. A non-trading start advances to the next available date. A shorter episode is not a full 252-check test. Changing the synthetic shift changes the simulation table only. Only the chosen noise model, horizon target and detector determine a replay threshold. Constant or nearly constant references are rejected. Reference lag-one autocorrelation is the lag-one product sum divided by the full centered sum of squares. It does not identify a noise model.
+
+For example, choose ExtraTrees vs OLS, the latest 252 dates, 60-date mean and 5%. The reference from 2024-08-19 to 2025-09-29 has lag-one autocorrelation about 0.85. The independent threshold first flags forecast origin 2026-04-03. Under AR(1) the first flagged origin is 2026-04-28. Under the overlap proxy there is no crossing. Each outcome is known **20 trading days after** the origin. There is no verified change point in the real example. None of these dates establishes when the model failed. Refitting, volatility changes and the composition of the asset universe can all affect the series.
+
+### Replication
+
+Run from the repository root with Python 3.12 and NumPy 2.3.5. The website is built from the committed aggregates and does not need NumPy or a server.
+
+```sh
+python -m unittest research.test_alarms
+python research/alarms.py --check
+python research/verify_alarms.py
+node --test tests/alarms.cjs
+python web/build.py --check
+```
+
+Run `python research/alarms.py` to regenerate the aggregate file and `python web/build.py` to rebuild the site. The experiment also exports a 108-row CSV covering the 3 noise settings, 3 targets, 3 changes and 4 rules. The false-alarm counts repeat across change types. Do not add them up.
+
+**Post-design checks.** Twelve additional simulations with seeds 129–140 each recalibrated limits on 10,000 fresh paths and tested 10,000 separate reversal paths. The primary difference ranged from −5.39 to −3.54 percentage points. A run-length recursion gave 1.5686% for the independent ten-loss rule. A separate scalar implementation with 8,000 paths per dependent setting gave 40.93% and 99.18% for the two dependent ten-loss probabilities. These checks examine simulation stability, not live forecasting performance.

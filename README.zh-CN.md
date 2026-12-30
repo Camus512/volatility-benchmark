@@ -12,6 +12,16 @@
 
 默认比较最近 120 个预测日和前期 120 个预测日，中间留出 19 个日期。以历史例子为例，近期平均误差比基准高 0.868 日基点，前期优势的区间却包含零。我们看到了近期落后，无法据此断言先前有可靠优势或现在永久失效。样本曾用于探索，频繁查看或挑选模型会增加误报。请在未参与选模的新数据上复查。
 
+## 连输 10 天就该报警吗？
+
+[打开预警实验与回放](https://camus512.github.io/volatility-benchmark/?study=alarms#lang=zh) · [研究设计和复算方法](research/ALARMS.md) · [完整模拟结果](data/alarms.json)
+
+即使模型一直保持相同优势，连续检查 252 天，出现一次 10 连败的概率也会随每日表现的相关性变化。模拟中，每天独立时约为 **1.6%**，相邻相关为 0.5 时约为 **41.4%**。因此我们按整段时间内的误报概率设定门槛。
+
+在事先选定的突然反转实验中，四种方法各自的误报目标均为 5%。60 日均值在变化后 60 日内检出 29.85%，累积和法（CUSUM）检出 25.62%。看到第 126 日，累积和法在变化前未误报的样本中漏报更少。只看“成功报警时等了多久”容易忽略那些始终没发现的变化。
+
+在页面上切换衰减方式和相关性，再用当前模型或因子数据回放。门槛来自模拟，页面会对照不同假设给出首次触发的预测日期。对 20 日预测，真正能看到信号还要等 20 个交易日。实际误报率未知。
+
 ## 历史实验与分段复核
 
 [**打开真实历史示例**](https://camus512.github.io/volatility-benchmark/lab.html#track=research&lang=zh&model=ExtraTrees&periods=1) · [**本地检验自己的 CSV**](https://camus512.github.io/volatility-benchmark/lab.html#track=private&lang=zh) · [比较 15 个模型](https://camus512.github.io/volatility-benchmark/#lang=zh&vs=ols&model=ExtraTrees) · [English](README.md)

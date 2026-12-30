@@ -1,0 +1,1503 @@
+{
+  "paths": 40000,
+  "reference": 252,
+  "horizon": 252,
+  "before": 126,
+  "seed": 20261230,
+  "scenarios": {
+    "iid": {
+      "streak10": 636,
+      "loss31": 1624,
+      "targets": {
+        "1": {
+          "cutoff": {
+            "mean20": 0.8634974430385733,
+            "mean60": 0.48273834928600173,
+            "ewma": 0.9172003418602376,
+            "cusum": 17.062545481273176
+          },
+          "false": {
+            "mean20": 410,
+            "mean60": 433,
+            "ewma": 412,
+            "cusum": 447
+          },
+          "union": 978,
+          "iid": {
+            "mean20": 410,
+            "mean60": 433,
+            "ewma": 412,
+            "cusum": 447
+          },
+          "scale": {
+            "mean20": 6317,
+            "mean60": 3190,
+            "ewma": 7423,
+            "cusum": 4767
+          },
+          "changes": {
+            "gone": {
+              "mean20": {
+                "early": 204,
+                "eligible": 39796,
+                "hit20": 401,
+                "hit60": 2034,
+                "miss": 35235,
+                "median": 67.0,
+                "capped": 119.285581
+              },
+              "mean60": {
+                "early": 192,
+                "eligible": 39808,
+                "hit20": 153,
+                "hit60": 3469,
+                "miss": 30198,
+                "median": 72.0,
+                "capped": 113.667554
+              },
+              "ewma": {
+                "early": 184,
+                "eligible": 39816,
+                "hit20": 324,
+                "hit60": 1814,
+                "miss": 35640,
+                "median": 69.0,
+                "capped": 119.972951
+              },
+              "cusum": {
+                "early": 194,
+                "eligible": 39806,
+                "hit20": 215,
+                "hit60": 3209,
+                "miss": 28987,
+                "median": 79.0,
+                "capped": 112.929533
+              },
+              "paired": {
+                "cusumOnly": 541,
+                "mean60Only": 801,
+                "difference": -0.0065,
+                "low": -0.00829392,
+                "high": -0.00470608
+              }
+            },
+            "reverse": {
+              "mean20": {
+                "early": 204,
+                "eligible": 39796,
+                "hit20": 3305,
+                "hit60": 14487,
+                "miss": 14947,
+                "median": 51.0,
+                "capped": 82.925193
+              },
+              "mean60": {
+                "early": 192,
+                "eligible": 39808,
+                "hit20": 707,
+                "hit60": 24015,
+                "miss": 4014,
+                "median": 54.0,
+                "capped": 64.809184
+              },
+              "ewma": {
+                "early": 184,
+                "eligible": 39816,
+                "hit20": 2686,
+                "hit60": 13532,
+                "miss": 15512,
+                "median": 54.0,
+                "capped": 85.059122
+              },
+              "cusum": {
+                "early": 194,
+                "eligible": 39806,
+                "hit20": 1342,
+                "hit60": 22467,
+                "miss": 2738,
+                "median": 53.0,
+                "capped": 61.898357
+              },
+              "paired": {
+                "cusumOnly": 874,
+                "mean60Only": 2422,
+                "difference": -0.0387,
+                "low": -0.04148748,
+                "high": -0.03591252
+              }
+            },
+            "gradual": {
+              "mean20": {
+                "early": 204,
+                "eligible": 39796,
+                "hit20": 67,
+                "hit60": 3203,
+                "miss": 20758,
+                "median": 82.0,
+                "capped": 105.556538
+              },
+              "mean60": {
+                "early": 192,
+                "eligible": 39808,
+                "hit20": 53,
+                "hit60": 2944,
+                "miss": 8428,
+                "median": 85.0,
+                "capped": 93.9323
+              },
+              "ewma": {
+                "early": 184,
+                "eligible": 39816,
+                "hit20": 66,
+                "hit60": 3167,
+                "miss": 21047,
+                "median": 83.0,
+                "capped": 105.997061
+              },
+              "cusum": {
+                "early": 194,
+                "eligible": 39806,
+                "hit20": 62,
+                "hit60": 3682,
+                "miss": 7656,
+                "median": 85.0,
+                "capped": 93.157539
+              },
+              "paired": {
+                "cusumOnly": 1238,
+                "mean60Only": 500,
+                "difference": 0.01845,
+                "low": 0.01641522,
+                "high": 0.02048478
+              }
+            }
+          }
+        },
+        "5": {
+          "cutoff": {
+            "mean20": 0.7443557556092876,
+            "mean60": 0.40309984280368044,
+            "ewma": 0.7951681785790743,
+            "cusum": 12.7462346053309
+          },
+          "false": {
+            "mean20": 2078,
+            "mean60": 1994,
+            "ewma": 2022,
+            "cusum": 2066
+          },
+          "union": 4034,
+          "iid": {
+            "mean20": 2078,
+            "mean60": 1994,
+            "ewma": 2022,
+            "cusum": 2066
+          },
+          "scale": {
+            "mean20": 12722,
+            "mean60": 7234,
+            "ewma": 14917,
+            "cusum": 12336
+          },
+          "changes": {
+            "gone": {
+              "mean20": {
+                "early": 1027,
+                "eligible": 38973,
+                "hit20": 1346,
+                "hit60": 5942,
+                "miss": 27005,
+                "median": 61.0,
+                "capped": 106.750981
+              },
+              "mean60": {
+                "early": 844,
+                "eligible": 39156,
+                "hit20": 691,
+                "hit60": 8297,
+                "miss": 20641,
+                "median": 64.0,
+                "capped": 98.949714
+              },
+              "ewma": {
+                "early": 982,
+                "eligible": 39018,
+                "hit20": 1307,
+                "hit60": 5669,
+                "miss": 27330,
+                "median": 62.0,
+                "capped": 107.410272
+              },
+              "cusum": {
+                "early": 947,
+                "eligible": 39053,
+                "hit20": 1086,
+                "hit60": 8004,
+                "miss": 20990,
+                "median": 66.0,
+                "capped": 98.932374
+              },
+              "paired": {
+                "cusumOnly": 1389,
+                "mean60Only": 1682,
+                "difference": -0.007325,
+                "low": -0.0100395,
+                "high": -0.0046105
+              }
+            },
+            "reverse": {
+              "mean20": {
+                "early": 1027,
+                "eligible": 38973,
+                "hit20": 7608,
+                "hit60": 24174,
+                "miss": 5065,
+                "median": 38.0,
+                "capped": 56.940318
+              },
+              "mean60": {
+                "early": 844,
+                "eligible": 39156,
+                "hit20": 2276,
+                "hit60": 31076,
+                "miss": 1063,
+                "median": 46.0,
+                "capped": 50.240091
+              },
+              "ewma": {
+                "early": 982,
+                "eligible": 39018,
+                "hit20": 6792,
+                "hit60": 23692,
+                "miss": 5261,
+                "median": 41.0,
+                "capped": 58.049311
+              },
+              "cusum": {
+                "early": 947,
+                "eligible": 39053,
+                "hit20": 5369,
+                "hit60": 30091,
+                "miss": 1058,
+                "median": 38.0,
+                "capped": 45.819681
+              },
+              "paired": {
+                "cusumOnly": 1149,
+                "mean60Only": 2134,
+                "difference": -0.024625,
+                "low": -0.02742222,
+                "high": -0.02182778
+              }
+            },
+            "gradual": {
+              "mean20": {
+                "early": 1027,
+                "eligible": 38973,
+                "hit20": 306,
+                "hit60": 8057,
+                "miss": 9588,
+                "median": 74.0,
+                "capped": 87.993431
+              },
+              "mean60": {
+                "early": 844,
+                "eligible": 39156,
+                "hit20": 265,
+                "hit60": 7188,
+                "miss": 3106,
+                "median": 76.0,
+                "capped": 80.482506
+              },
+              "ewma": {
+                "early": 982,
+                "eligible": 39018,
+                "hit20": 309,
+                "hit60": 8205,
+                "miss": 9563,
+                "median": 74.0,
+                "capped": 88.018658
+              },
+              "cusum": {
+                "early": 947,
+                "eligible": 39053,
+                "hit20": 277,
+                "hit60": 9442,
+                "miss": 3376,
+                "median": 73.0,
+                "capped": 79.022303
+              },
+              "paired": {
+                "cusumOnly": 3283,
+                "mean60Only": 1029,
+                "difference": 0.05635,
+                "low": 0.05318008,
+                "high": 0.05951992
+              }
+            }
+          }
+        },
+        "10": {
+          "cutoff": {
+            "mean20": 0.686091216630307,
+            "mean60": 0.359417179296992,
+            "ewma": 0.7370032561910049,
+            "cusum": 10.954514989302897
+          },
+          "false": {
+            "mean20": 4080,
+            "mean60": 4067,
+            "ewma": 4079,
+            "cusum": 4099
+          },
+          "union": 7398,
+          "iid": {
+            "mean20": 4080,
+            "mean60": 4067,
+            "ewma": 4079,
+            "cusum": 4099
+          },
+          "scale": {
+            "mean20": 16928,
+            "mean60": 10683,
+            "ewma": 19365,
+            "cusum": 18001
+          },
+          "changes": {
+            "gone": {
+              "mean20": {
+                "early": 2009,
+                "eligible": 37991,
+                "hit20": 2250,
+                "hit60": 8990,
+                "miss": 21152,
+                "median": 56.0,
+                "capped": 96.877997
+              },
+              "mean60": {
+                "early": 1781,
+                "eligible": 38219,
+                "hit20": 1266,
+                "hit60": 11893,
+                "miss": 14760,
+                "median": 60.0,
+                "capped": 88.37047
+              },
+              "ewma": {
+                "early": 2054,
+                "eligible": 37946,
+                "hit20": 2172,
+                "hit60": 8683,
+                "miss": 21328,
+                "median": 58.0,
+                "capped": 97.467269
+              },
+              "cusum": {
+                "early": 1901,
+                "eligible": 38099,
+                "hit20": 2046,
+                "hit60": 11126,
+                "miss": 16454,
+                "median": 59.0,
+                "capped": 89.670385
+              },
+              "paired": {
+                "cusumOnly": 2014,
+                "mean60Only": 2781,
+                "difference": -0.019175,
+                "low": -0.02256289,
+                "high": -0.01578711
+              }
+            },
+            "reverse": {
+              "mean20": {
+                "early": 2009,
+                "eligible": 37991,
+                "hit20": 10378,
+                "hit60": 27976,
+                "miss": 2369,
+                "median": 32.0,
+                "capped": 45.920823
+              },
+              "mean60": {
+                "early": 1781,
+                "eligible": 38219,
+                "hit20": 3793,
+                "hit60": 33265,
+                "miss": 408,
+                "median": 41.0,
+                "capped": 43.687093
+              },
+              "ewma": {
+                "early": 2054,
+                "eligible": 37946,
+                "hit20": 9397,
+                "hit60": 27561,
+                "miss": 2489,
+                "median": 34.0,
+                "capped": 46.759738
+              },
+              "cusum": {
+                "early": 1901,
+                "eligible": 38099,
+                "hit20": 8770,
+                "hit60": 32030,
+                "miss": 598,
+                "median": 32.0,
+                "capped": 38.85976
+              },
+              "paired": {
+                "cusumOnly": 1239,
+                "mean60Only": 2474,
+                "difference": -0.030875,
+                "low": -0.03384545,
+                "high": -0.02790455
+              }
+            },
+            "gradual": {
+              "mean20": {
+                "early": 2009,
+                "eligible": 37991,
+                "hit20": 572,
+                "hit60": 11376,
+                "miss": 5491,
+                "median": 69.0,
+                "capped": 78.661762
+              },
+              "mean60": {
+                "early": 1781,
+                "eligible": 38219,
+                "hit20": 511,
+                "hit60": 10502,
+                "miss": 1529,
+                "median": 71.0,
+                "capped": 73.346398
+              },
+              "ewma": {
+                "early": 2054,
+                "eligible": 37946,
+                "hit20": 612,
+                "hit60": 11560,
+                "miss": 5464,
+                "median": 69.0,
+                "capped": 78.459126
+              },
+              "cusum": {
+                "early": 1901,
+                "eligible": 38099,
+                "hit20": 598,
+                "hit60": 13086,
+                "miss": 2076,
+                "median": 67.0,
+                "capped": 71.945668
+              },
+              "paired": {
+                "cusumOnly": 4302,
+                "mean60Only": 1718,
+                "difference": 0.0646,
+                "low": 0.06085119,
+                "high": 0.06834881
+              }
+            }
+          }
+        }
+      }
+    },
+    "ar": {
+      "streak10": 16549,
+      "loss31": 13330,
+      "targets": {
+        "1": {
+          "cutoff": {
+            "mean20": 1.4282899575412624,
+            "mean60": 0.8185349276857801,
+            "ewma": 1.4551734255909563,
+            "cusum": 47.15782348033301
+          },
+          "false": {
+            "mean20": 346,
+            "mean60": 436,
+            "ewma": 412,
+            "cusum": 413
+          },
+          "union": 983,
+          "iid": {
+            "mean20": 15004,
+            "mean60": 9733,
+            "ewma": 14766,
+            "cusum": 12952
+          },
+          "scale": {
+            "mean20": 5257,
+            "mean60": 2787,
+            "ewma": 6395,
+            "cusum": 1986
+          },
+          "changes": {
+            "gone": {
+              "mean20": {
+                "early": 184,
+                "eligible": 39816,
+                "hit20": 143,
+                "hit60": 693,
+                "miss": 38351,
+                "median": 63.0,
+                "capped": 123.770092
+              },
+              "mean60": {
+                "early": 161,
+                "eligible": 39839,
+                "hit20": 95,
+                "hit60": 916,
+                "miss": 37134,
+                "median": 74.0,
+                "capped": 122.531439
+              },
+              "ewma": {
+                "early": 190,
+                "eligible": 39810,
+                "hit20": 162,
+                "hit60": 727,
+                "miss": 38268,
+                "median": 65.0,
+                "capped": 123.6579
+              },
+              "cusum": {
+                "early": 68,
+                "eligible": 39932,
+                "hit20": 99,
+                "hit60": 697,
+                "miss": 36757,
+                "median": 89.0,
+                "capped": 122.683988
+              },
+              "paired": {
+                "cusumOnly": 317,
+                "mean60Only": 536,
+                "difference": -0.005475,
+                "low": -0.00690511,
+                "high": -0.00404489
+              }
+            },
+            "reverse": {
+              "mean20": {
+                "early": 184,
+                "eligible": 39816,
+                "hit20": 649,
+                "hit60": 3086,
+                "miss": 33289,
+                "median": 64.0,
+                "capped": 115.980385
+              },
+              "mean60": {
+                "early": 161,
+                "eligible": 39839,
+                "hit20": 239,
+                "hit60": 5532,
+                "miss": 25889,
+                "median": 69.0,
+                "capped": 107.362685
+              },
+              "ewma": {
+                "early": 190,
+                "eligible": 39810,
+                "hit20": 655,
+                "hit60": 3264,
+                "miss": 32738,
+                "median": 65.0,
+                "capped": 115.328184
+              },
+              "cusum": {
+                "early": 68,
+                "eligible": 39932,
+                "hit20": 217,
+                "hit60": 2969,
+                "miss": 24189,
+                "median": 89.0,
+                "capped": 110.003431
+              },
+              "paired": {
+                "cusumOnly": 515,
+                "mean60Only": 3078,
+                "difference": -0.064075,
+                "low": -0.06694427,
+                "high": -0.06120573
+              }
+            },
+            "gradual": {
+              "mean20": {
+                "early": 184,
+                "eligible": 39816,
+                "hit20": 50,
+                "hit60": 838,
+                "miss": 35226,
+                "median": 85.0,
+                "capped": 121.173398
+              },
+              "mean60": {
+                "early": 161,
+                "eligible": 39839,
+                "hit20": 53,
+                "hit60": 745,
+                "miss": 30015,
+                "median": 94.0,
+                "capped": 117.653957
+              },
+              "ewma": {
+                "early": 190,
+                "eligible": 39810,
+                "hit20": 52,
+                "hit60": 915,
+                "miss": 34820,
+                "median": 86.0,
+                "capped": 120.803215
+              },
+              "cusum": {
+                "early": 68,
+                "eligible": 39932,
+                "hit20": 55,
+                "hit60": 656,
+                "miss": 30789,
+                "median": 102.0,
+                "capped": 119.422669
+              },
+              "paired": {
+                "cusumOnly": 325,
+                "mean60Only": 414,
+                "difference": -0.002225,
+                "low": -0.00355688,
+                "high": -0.00089312
+              }
+            }
+          }
+        },
+        "5": {
+          "cutoff": {
+            "mean20": 1.2172269158314606,
+            "mean60": 0.6751694075670804,
+            "ewma": 1.254903333012931,
+            "cusum": 32.25716993941693
+          },
+          "false": {
+            "mean20": 1985,
+            "mean60": 1965,
+            "ewma": 2042,
+            "cusum": 1986
+          },
+          "union": 4082,
+          "iid": {
+            "mean20": 22820,
+            "mean60": 15337,
+            "ewma": 23074,
+            "cusum": 22200
+          },
+          "scale": {
+            "mean20": 11255,
+            "mean60": 6867,
+            "ewma": 12842,
+            "cusum": 7157
+          },
+          "changes": {
+            "gone": {
+              "mean20": {
+                "early": 994,
+                "eligible": 39006,
+                "hit20": 645,
+                "hit60": 2466,
+                "miss": 33909,
+                "median": 62.0,
+                "capped": 117.839845
+              },
+              "mean60": {
+                "early": 875,
+                "eligible": 39125,
+                "hit20": 418,
+                "hit60": 3157,
+                "miss": 31373,
+                "median": 70.0,
+                "capped": 115.052652
+              },
+              "ewma": {
+                "early": 1033,
+                "eligible": 38967,
+                "hit20": 672,
+                "hit60": 2510,
+                "miss": 33696,
+                "median": 63.0,
+                "capped": 117.627531
+              },
+              "cusum": {
+                "early": 704,
+                "eligible": 39296,
+                "hit20": 492,
+                "hit60": 2945,
+                "miss": 30478,
+                "median": 78.0,
+                "capped": 114.59319
+              },
+              "paired": {
+                "cusumOnly": 786,
+                "mean60Only": 998,
+                "difference": -0.0053,
+                "low": -0.00736901,
+                "high": -0.00323099
+              }
+            },
+            "reverse": {
+              "mean20": {
+                "early": 994,
+                "eligible": 39006,
+                "hit20": 2119,
+                "hit60": 8240,
+                "miss": 23383,
+                "median": 57.0,
+                "capped": 99.76801
+              },
+              "mean60": {
+                "early": 875,
+                "eligible": 39125,
+                "hit20": 897,
+                "hit60": 11939,
+                "miss": 15442,
+                "median": 60.0,
+                "capped": 89.615821
+              },
+              "ewma": {
+                "early": 1033,
+                "eligible": 38967,
+                "hit20": 2107,
+                "hit60": 8429,
+                "miss": 22910,
+                "median": 58.0,
+                "capped": 99.089306
+              },
+              "cusum": {
+                "early": 704,
+                "eligible": 39296,
+                "hit20": 1098,
+                "hit60": 10247,
+                "miss": 13273,
+                "median": 70.0,
+                "capped": 89.189994
+              },
+              "paired": {
+                "cusumOnly": 1110,
+                "mean60Only": 2802,
+                "difference": -0.0423,
+                "low": -0.04533663,
+                "high": -0.03926337
+              }
+            },
+            "gradual": {
+              "mean20": {
+                "early": 994,
+                "eligible": 39006,
+                "hit20": 241,
+                "hit60": 2827,
+                "miss": 27097,
+                "median": 80.0,
+                "capped": 111.903476
+              },
+              "mean60": {
+                "early": 875,
+                "eligible": 39125,
+                "hit20": 230,
+                "hit60": 2646,
+                "miss": 20597,
+                "median": 88.0,
+                "capped": 107.072537
+              },
+              "ewma": {
+                "early": 1033,
+                "eligible": 38967,
+                "hit20": 294,
+                "hit60": 2973,
+                "miss": 26729,
+                "median": 81.0,
+                "capped": 111.453563
+              },
+              "cusum": {
+                "early": 704,
+                "eligible": 39296,
+                "hit20": 277,
+                "hit60": 2815,
+                "miss": 19988,
+                "median": 91.0,
+                "capped": 107.131082
+              },
+              "paired": {
+                "cusumOnly": 916,
+                "mean60Only": 747,
+                "difference": 0.004225,
+                "low": 0.00222719,
+                "high": 0.00622281
+              }
+            }
+          }
+        },
+        "10": {
+          "cutoff": {
+            "mean20": 1.114865710551968,
+            "mean60": 0.6012751624574676,
+            "ewma": 1.154920173994828,
+            "cusum": 26.43597883462416
+          },
+          "false": {
+            "mean20": 4000,
+            "mean60": 3911,
+            "ewma": 4012,
+            "cusum": 3899
+          },
+          "union": 7185,
+          "iid": {
+            "mean20": 26628,
+            "mean60": 18910,
+            "ewma": 27006,
+            "cusum": 27097
+          },
+          "scale": {
+            "mean20": 15403,
+            "mean60": 10049,
+            "ewma": 17267,
+            "cusum": 11773
+          },
+          "changes": {
+            "gone": {
+              "mean20": {
+                "early": 2047,
+                "eligible": 37953,
+                "hit20": 1126,
+                "hit60": 4100,
+                "miss": 29692,
+                "median": 61.0,
+                "capped": 112.177298
+              },
+              "mean60": {
+                "early": 1783,
+                "eligible": 38217,
+                "hit20": 783,
+                "hit60": 5082,
+                "miss": 26701,
+                "median": 66.0,
+                "capped": 108.594369
+              },
+              "ewma": {
+                "early": 2099,
+                "eligible": 37901,
+                "hit20": 1155,
+                "hit60": 4193,
+                "miss": 29487,
+                "median": 61.0,
+                "capped": 111.874357
+              },
+              "cusum": {
+                "early": 1658,
+                "eligible": 38342,
+                "hit20": 976,
+                "hit60": 5004,
+                "miss": 25986,
+                "median": 71.0,
+                "capped": 107.855693
+              },
+              "paired": {
+                "cusumOnly": 1058,
+                "mean60Only": 1136,
+                "difference": -0.00195,
+                "low": -0.00424512,
+                "high": 0.00034512
+              }
+            },
+            "reverse": {
+              "mean20": {
+                "early": 2047,
+                "eligible": 37953,
+                "hit20": 3382,
+                "hit60": 11924,
+                "miss": 17013,
+                "median": 53.0,
+                "capped": 88.091929
+              },
+              "mean60": {
+                "early": 1783,
+                "eligible": 38217,
+                "hit20": 1622,
+                "hit60": 15763,
+                "miss": 10425,
+                "median": 57.0,
+                "capped": 78.947929
+              },
+              "ewma": {
+                "early": 2099,
+                "eligible": 37901,
+                "hit20": 3336,
+                "hit60": 12037,
+                "miss": 16681,
+                "median": 53.0,
+                "capped": 87.508166
+              },
+              "cusum": {
+                "early": 1658,
+                "eligible": 38342,
+                "hit20": 2141,
+                "hit60": 14907,
+                "miss": 9038,
+                "median": 60.0,
+                "capped": 77.422148
+              },
+              "paired": {
+                "cusumOnly": 1452,
+                "mean60Only": 2308,
+                "difference": -0.0214,
+                "low": -0.02439733,
+                "high": -0.01840267
+              }
+            },
+            "gradual": {
+              "mean20": {
+                "early": 2047,
+                "eligible": 37953,
+                "hit20": 487,
+                "hit60": 4561,
+                "miss": 21360,
+                "median": 78.0,
+                "capped": 104.651727
+              },
+              "mean60": {
+                "early": 1783,
+                "eligible": 38217,
+                "hit20": 478,
+                "hit60": 4409,
+                "miss": 15242,
+                "median": 83.0,
+                "capped": 99.360311
+              },
+              "ewma": {
+                "early": 2099,
+                "eligible": 37901,
+                "hit20": 531,
+                "hit60": 4812,
+                "miss": 20878,
+                "median": 77.0,
+                "capped": 103.917205
+              },
+              "cusum": {
+                "early": 1658,
+                "eligible": 38342,
+                "hit20": 519,
+                "hit60": 4845,
+                "miss": 14640,
+                "median": 84.0,
+                "capped": 98.838976
+              },
+              "paired": {
+                "cusumOnly": 1349,
+                "mean60Only": 913,
+                "difference": 0.0109,
+                "low": 0.00857196,
+                "high": 0.01322804
+              }
+            }
+          }
+        }
+      }
+    },
+    "overlap": {
+      "streak10": 39712,
+      "loss31": 33306,
+      "targets": {
+        "1": {
+          "cutoff": {
+            "mean20": 3.5026665434464896,
+            "mean60": 2.2254618802330572,
+            "ewma": 3.300491064341553,
+            "cusum": 210.05643428600584
+          },
+          "false": {
+            "mean20": 349,
+            "mean60": 384,
+            "ewma": 337,
+            "cusum": 412
+          },
+          "union": 826,
+          "iid": {
+            "mean20": 35433,
+            "mean60": 28516,
+            "ewma": 33319,
+            "cusum": 33681
+          },
+          "scale": {
+            "mean20": 2874,
+            "mean60": 1961,
+            "ewma": 2860,
+            "cusum": 1059
+          },
+          "changes": {
+            "gone": {
+              "mean20": {
+                "early": 178,
+                "eligible": 39822,
+                "hit20": 69,
+                "hit60": 212,
+                "miss": 39381,
+                "median": 62.0,
+                "capped": 125.303752
+              },
+              "mean60": {
+                "early": 174,
+                "eligible": 39826,
+                "hit20": 58,
+                "hit60": 267,
+                "miss": 39233,
+                "median": 65.0,
+                "capped": 125.133204
+              },
+              "ewma": {
+                "early": 173,
+                "eligible": 39827,
+                "hit20": 77,
+                "hit60": 230,
+                "miss": 39363,
+                "median": 61.5,
+                "capped": 125.243302
+              },
+              "cusum": {
+                "early": 21,
+                "eligible": 39979,
+                "hit20": 38,
+                "hit60": 209,
+                "miss": 39152,
+                "median": 90.0,
+                "capped": 125.116761
+              },
+              "paired": {
+                "cusumOnly": 137,
+                "mean60Only": 195,
+                "difference": -0.00145,
+                "low": -0.00234272,
+                "high": -0.00055728
+              }
+            },
+            "reverse": {
+              "mean20": {
+                "early": 178,
+                "eligible": 39822,
+                "hit20": 137,
+                "hit60": 435,
+                "miss": 38938,
+                "median": 61.0,
+                "capped": 124.587565
+              },
+              "mean60": {
+                "early": 174,
+                "eligible": 39826,
+                "hit20": 90,
+                "hit60": 579,
+                "miss": 38440,
+                "median": 70.0,
+                "capped": 124.074047
+              },
+              "ewma": {
+                "early": 173,
+                "eligible": 39827,
+                "hit20": 149,
+                "hit60": 478,
+                "miss": 38838,
+                "median": 63.0,
+                "capped": 124.432395
+              },
+              "cusum": {
+                "early": 21,
+                "eligible": 39979,
+                "hit20": 51,
+                "hit60": 322,
+                "miss": 38202,
+                "median": 95.0,
+                "capped": 124.310838
+              },
+              "paired": {
+                "cusumOnly": 178,
+                "mean60Only": 435,
+                "difference": -0.006425,
+                "low": -0.00763656,
+                "high": -0.00521344
+              }
+            },
+            "gradual": {
+              "mean20": {
+                "early": 178,
+                "eligible": 39822,
+                "hit20": 39,
+                "hit60": 219,
+                "miss": 39139,
+                "median": 78.0,
+                "capped": 125.122696
+              },
+              "mean60": {
+                "early": 174,
+                "eligible": 39826,
+                "hit20": 46,
+                "hit60": 232,
+                "miss": 38799,
+                "median": 86.0,
+                "capped": 124.876563
+              },
+              "ewma": {
+                "early": 173,
+                "eligible": 39827,
+                "hit20": 50,
+                "hit60": 239,
+                "miss": 39070,
+                "median": 79.0,
+                "capped": 125.03824
+              },
+              "cusum": {
+                "early": 21,
+                "eligible": 39979,
+                "hit20": 29,
+                "hit60": 205,
+                "miss": 38734,
+                "median": 98.0,
+                "capped": 124.888491
+              },
+              "paired": {
+                "cusumOnly": 143,
+                "mean60Only": 170,
+                "difference": -0.000675,
+                "low": -0.00154188,
+                "high": 0.00019188
+              }
+            }
+          }
+        },
+        "5": {
+          "cutoff": {
+            "mean20": 2.8244898181046088,
+            "mean60": 1.7212112772804162,
+            "ewma": 2.656641248600671,
+            "cusum": 139.63602225169078
+          },
+          "false": {
+            "mean20": 1950,
+            "mean60": 2057,
+            "ewma": 1972,
+            "cusum": 2105
+          },
+          "union": 3723,
+          "iid": {
+            "mean20": 36996,
+            "mean60": 30684,
+            "ewma": 35453,
+            "cusum": 36183
+          },
+          "scale": {
+            "mean20": 7779,
+            "mean60": 5697,
+            "ewma": 7783,
+            "cusum": 4215
+          },
+          "changes": {
+            "gone": {
+              "mean20": {
+                "early": 1020,
+                "eligible": 38980,
+                "hit20": 297,
+                "hit60": 922,
+                "miss": 37080,
+                "median": 62.0,
+                "capped": 122.903566
+              },
+              "mean60": {
+                "early": 967,
+                "eligible": 39033,
+                "hit20": 290,
+                "hit60": 1117,
+                "miss": 36531,
+                "median": 66.0,
+                "capped": 122.180283
+              },
+              "ewma": {
+                "early": 1023,
+                "eligible": 38977,
+                "hit20": 315,
+                "hit60": 968,
+                "miss": 37008,
+                "median": 62.0,
+                "capped": 122.779024
+              },
+              "cusum": {
+                "early": 347,
+                "eligible": 39653,
+                "hit20": 275,
+                "hit60": 1179,
+                "miss": 36176,
+                "median": 79.0,
+                "capped": 121.509823
+              },
+              "paired": {
+                "cusumOnly": 710,
+                "mean60Only": 648,
+                "difference": 0.00155,
+                "low": -0.00025566,
+                "high": 0.00335566
+              }
+            },
+            "reverse": {
+              "mean20": {
+                "early": 1020,
+                "eligible": 38980,
+                "hit20": 547,
+                "hit60": 1749,
+                "miss": 35453,
+                "median": 61.0,
+                "capped": 120.214007
+              },
+              "mean60": {
+                "early": 967,
+                "eligible": 39033,
+                "hit20": 434,
+                "hit60": 2227,
+                "miss": 34051,
+                "median": 66.0,
+                "capped": 118.624472
+              },
+              "ewma": {
+                "early": 1023,
+                "eligible": 38977,
+                "hit20": 598,
+                "hit60": 1837,
+                "miss": 35235,
+                "median": 62.0,
+                "capped": 119.842189
+              },
+              "cusum": {
+                "early": 347,
+                "eligible": 39653,
+                "hit20": 403,
+                "hit60": 1935,
+                "miss": 33420,
+                "median": 81.0,
+                "capped": 118.328147
+              },
+              "paired": {
+                "cusumOnly": 933,
+                "mean60Only": 1225,
+                "difference": -0.0073,
+                "low": -0.00957516,
+                "high": -0.00502484
+              }
+            },
+            "gradual": {
+              "mean20": {
+                "early": 1020,
+                "eligible": 38980,
+                "hit20": 194,
+                "hit60": 975,
+                "miss": 36152,
+                "median": 76.0,
+                "capped": 122.169241
+              },
+              "mean60": {
+                "early": 967,
+                "eligible": 39033,
+                "hit20": 247,
+                "hit60": 1030,
+                "miss": 35139,
+                "median": 83.5,
+                "capped": 121.301335
+              },
+              "ewma": {
+                "early": 1023,
+                "eligible": 38977,
+                "hit20": 215,
+                "hit60": 1026,
+                "miss": 35970,
+                "median": 76.0,
+                "capped": 121.935244
+              },
+              "cusum": {
+                "early": 347,
+                "eligible": 39653,
+                "hit20": 213,
+                "hit60": 1148,
+                "miss": 34933,
+                "median": 88.0,
+                "capped": 120.790634
+              },
+              "paired": {
+                "cusumOnly": 705,
+                "mean60Only": 587,
+                "difference": 0.00295,
+                "low": 0.00118894,
+                "high": 0.00471106
+              }
+            }
+          }
+        },
+        "10": {
+          "cutoff": {
+            "mean20": 2.504346315509615,
+            "mean60": 1.4927229758146248,
+            "ewma": 2.3476111003011093,
+            "cusum": 109.76996141012926
+          },
+          "false": {
+            "mean20": 3953,
+            "mean60": 4094,
+            "ewma": 4000,
+            "cusum": 4158
+          },
+          "union": 6836,
+          "iid": {
+            "mean20": 37583,
+            "mean60": 31719,
+            "ewma": 36342,
+            "cusum": 37083
+          },
+          "scale": {
+            "mean20": 11698,
+            "mean60": 8789,
+            "ewma": 11786,
+            "cusum": 7349
+          },
+          "changes": {
+            "gone": {
+              "mean20": {
+                "early": 2101,
+                "eligible": 37899,
+                "hit20": 591,
+                "hit60": 1768,
+                "miss": 34389,
+                "median": 60.0,
+                "capped": 120.004697
+              },
+              "mean60": {
+                "early": 1935,
+                "eligible": 38065,
+                "hit20": 547,
+                "hit60": 2078,
+                "miss": 33703,
+                "median": 63.0,
+                "capped": 119.004939
+              },
+              "ewma": {
+                "early": 2148,
+                "eligible": 37852,
+                "hit20": 620,
+                "hit60": 1815,
+                "miss": 34226,
+                "median": 60.0,
+                "capped": 119.789285
+              },
+              "cusum": {
+                "early": 1020,
+                "eligible": 38980,
+                "hit20": 626,
+                "hit60": 2331,
+                "miss": 33302,
+                "median": 71.0,
+                "capped": 117.677322
+              },
+              "paired": {
+                "cusumOnly": 1209,
+                "mean60Only": 956,
+                "difference": 0.006325,
+                "low": 0.00404587,
+                "high": 0.00860413
+              }
+            },
+            "reverse": {
+              "mean20": {
+                "early": 2101,
+                "eligible": 37899,
+                "hit20": 999,
+                "hit60": 3058,
+                "miss": 31899,
+                "median": 59.0,
+                "capped": 115.686351
+              },
+              "mean60": {
+                "early": 1935,
+                "eligible": 38065,
+                "hit20": 739,
+                "hit60": 3726,
+                "miss": 30063,
+                "median": 65.0,
+                "capped": 113.468094
+              },
+              "ewma": {
+                "early": 2148,
+                "eligible": 37852,
+                "hit20": 1070,
+                "hit60": 3245,
+                "miss": 31533,
+                "median": 59.0,
+                "capped": 115.041742
+              },
+              "cusum": {
+                "early": 1020,
+                "eligible": 38980,
+                "hit20": 856,
+                "hit60": 3672,
+                "miss": 29240,
+                "median": 74.5,
+                "capped": 112.468522
+              },
+              "paired": {
+                "cusumOnly": 1529,
+                "mean60Only": 1583,
+                "difference": -0.00135,
+                "low": -0.00408348,
+                "high": 0.00138348
+              }
+            },
+            "gradual": {
+              "mean20": {
+                "early": 2101,
+                "eligible": 37899,
+                "hit20": 396,
+                "hit60": 1774,
+                "miss": 32948,
+                "median": 74.0,
+                "capped": 118.910182
+              },
+              "mean60": {
+                "early": 1935,
+                "eligible": 38065,
+                "hit20": 422,
+                "hit60": 1874,
+                "miss": 31674,
+                "median": 81.0,
+                "capped": 117.757284
+              },
+              "ewma": {
+                "early": 2148,
+                "eligible": 37852,
+                "hit20": 416,
+                "hit60": 1898,
+                "miss": 32630,
+                "median": 73.0,
+                "capped": 118.473317
+              },
+              "cusum": {
+                "early": 1020,
+                "eligible": 38980,
+                "hit20": 499,
+                "hit60": 2262,
+                "miss": 31388,
+                "median": 82.0,
+                "capped": 116.597358
+              },
+              "paired": {
+                "cusumOnly": 1207,
+                "mean60Only": 819,
+                "difference": 0.0097,
+                "low": 0.00749648,
+                "high": 0.01190352
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

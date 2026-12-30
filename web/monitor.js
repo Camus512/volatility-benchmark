@@ -1,6 +1,8 @@
 // Self-contained review. No persistence, no network and no private settings in links.
 (() => {
   if (learning) return;
+  const alertReview=setupAlarmReview();
+  let resetAlarm=true;
   const h = name => byId("health"+name);
   const set = (key,value)=>text("health"+key,value);
   const history = data.monitor;
@@ -18,6 +20,7 @@
     simulated=demo;
     byId("tryFactor").hidden=!!upload;
     local=upload;
+    resetAlarm=true;
     const names=local ? local.names : history.names;
     model.replaceChildren(...names.map(m=>new Option(m,m)));
     if (!local) model.value="ExtraTrees";
@@ -167,6 +170,8 @@
       h("Latest").hidden=end===series.length;
     }
     const names=ic?"Rank IC" : model.value+" vs "+base.selectedOptions[0].text;
+    alertReview(rows,source+" · "+names+" · "+asOf,resetAlarm);
+    resetAlarm=false;
     set("Context",names+"  ·  "+(ic ? tx("Mean daily Rank IC vs zero","每日 Rank IC 均值与零比较") :
       tx("Baseline MAE − model MAE in "+unit(),"基准平均绝对误差 − 模型平均绝对误差，单位为"+unit())));
     const stats = [

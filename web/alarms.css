@@ -1,0 +1,72 @@
+#alertStudy {
+  background:white; margin-top:20px; border:1px solid #cbd9ee; border-radius:14px;
+  box-shadow:var(--shadow); scroll-margin-top:16px;
+}
+#alertStudy>summary {
+  display:flex; align-items:center; gap:12px; border-radius:14px;
+  padding:20px 24px; font-weight:630; font-size:17px; letter-spacing:-.02em;
+}
+#alertStudy>summary::-webkit-details-marker {display:none}
+#alertStudy>summary:hover {background:#f2f7ff}
+#alertStudy>summary::after {content:"+"; color:#1d56cd; font-size:23px; line-height:1; font-weight:450}
+#alertStudy[open]>summary::after {content:"−"}
+#alertStudy>summary small {margin-left:auto;color:#42618d; font-size:13px; font-weight:500; letter-spacing:0}
+.alarmBadge {color:#1548b5;background:#e8f0ff;padding:5px 10px;border-radius:6px;font-size:13px;letter-spacing:0}
+.alarmBody {padding:22px 26px 26px;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.alarmBody h3 {font-size:21px;letter-spacing:-.025em;line-height:1.35}
+.alarmBody p {margin:7px 0;color:#405673}
+.alarmControls {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:14px;margin:19px 0 15px}
+.alarmControls label {display:grid;gap:5px;min-width:0;font-size:13px;font-weight:560;color:#435971}
+.alarmControls :is(select,input,button) {background:white;font:520 14px var(--sans);color:var(--ink);padding:8px 11px;width:100%;min-width:0;height:41px;border:1px solid #bdcde2;border-radius:8px}
+.alarmControls button {color:#144fbd}
+#alarmTable {border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}
+#alarmTable :is(th,td) {padding:14px 13px;text-align:right;border-bottom:1px solid var(--line)}
+#alarmTable th:first-child {text-align:left;font-weight:580}
+#alarmTable thead th {background:#f0f5fb;color:#415676;font-size:13px;font-weight:580}
+#alarmTable td:nth-child(3) {position:relative;isolation:isolate;font-weight:630;color:#174ab2}
+#alarmTable td:nth-child(3)::before {content:"";position:absolute;inset:8px 3px 8px auto;width:var(--w);max-width:98%;z-index:-1;background:#e3eeff;border-right:2px solid #5589ef}
+.alarmBody .alarmSmall {font-size:13px;color:var(--muted)}
+.alarmBody #alarmFinding {font-weight:570;color:var(--ink);margin-top:15px}
+.alarmBody #alarmWarning {margin:12px 0;background:#fff7ec;color:#7c4014;padding:12px 16px;border-radius:8px}
+.alarmNotes {font-size:13px}
+.alarmNotes :is(summary,a,button) {color:#1753c8;font-weight:580;width:fit-content}
+.alarmNotes button {margin-left:15px}
+#alarmReplay {margin-top:21px;padding:20px;background:#f2f6fd;border-radius:11px}
+#alarmSeries {overflow-wrap:anywhere}
+#alarmResult {font-size:17px;font-weight:600;color:#143c85}
+#alarmResult[data-trigger=yes] {color:#974317}
+#alarmRecent:disabled {opacity:.5;cursor:default}
+@media(max-width:780px){
+  #alertStudy>summary {padding:16px;font-size:15px;gap:8px}
+  #alertStudy>summary small {display:none}
+  #alertStudy>summary::after {margin-left:auto}
+  .alarmBadge {flex-shrink:0;font-size:12px;padding:5px}
+  .alarmBody {padding:16px;font-size:13px}
+  .alarmBody h3 {font-size:18px}
+  .alarmControls {gap:8px}
+  .alarmControls :is(select,input,button) {font-size:13px;padding:6px}
+  #alarmTable {font-size:13px}
+  #alarmTable :is(th,td) {padding:12px 5px}
+  #alarmTable thead th {font-size:12px}
+  #alarmReplay {padding:14px}
+}
+@media(max-width:590px){
+  #alertStudy>summary {display:grid;grid-template-columns:auto 1fr auto}
+  .alarmBody {padding:14px 12px}
+  .alarmControls {grid-template-columns:1fr;margin:13px 0}
+  .alarmControls label {grid-template-columns:42% minmax(0,1fr);align-items:center;font-size:12px}
+  #alarmTable thead {position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+  #alarmTable,#alarmTable tbody {display:block}
+  #alarmTable tbody tr {display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:7px 0;column-gap:12px}
+  #alarmTable tbody :is(th,td) {border:none;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:5px 0;min-width:0}
+  #alarmTable tbody th {grid-column:1/-1;font-size:14px}
+  #alarmTable td::before {display:none}
+  #alarmTable td::after {content:attr(data-key);order:-1;color:var(--muted);font-size:11px;font-weight:440;text-align:left}
+  .alarmNotes button {margin:5px 0;display:block}
+  #alarmTable tbody {font-size:12px}
+  #alarmTable :is(th,td) {word-break:normal}
+}
+#openAlarms {margin:8px 18px 0 0;color:#89e1ff;font-size:13px;font-weight:590}
+#openAlarms:hover {color:white;text-decoration:underline}
+#alarmSensitivity:not(:empty) {border-left:3px solid #7198df;padding:1px 10px;margin:12px 0;color:#233c64}
+@media(max-width:680px) {#openAlarms {font-size:12px}}

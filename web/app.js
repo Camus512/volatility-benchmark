@@ -18,7 +18,7 @@ const learning = query.get("view")==="learn";
 byId("scheduleTools").open=query.get("study")==="spacing";
 if (learning) {
   byId("tryDemo").hidden=false;
-  for (const id of ["proof","monitor","healthReport","healthLoad","healthFileHelp","tryFactor"]) byId(id).hidden=true;
+  for (const id of ["proof","monitor","healthReport","healthLoad","healthFileHelp","tryFactor","openAlarms"]) byId(id).hidden=true;
   document.querySelector(".paths").hidden=false;
   const set=(selector,en,zh)=>{
     const node=document.querySelector(".pitch "+selector);
