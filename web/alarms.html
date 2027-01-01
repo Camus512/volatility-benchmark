@@ -1,12 +1,22 @@
 <details id="alertStudy">
   <summary>
     <span class="alarmBadge" data-zh="预警实验">Alarm study</span>
-    <span data-zh="模型退步后，多久能发现？">How soon can we spot a decline?</span>
-    <small data-zh="对比 4 种方法 · 回放当前数据">Compare 4 rules · Replay your data</small>
+    <span data-zh="模型预警有多快、多准？">How fast and reliable are the alerts?</span>
+    <small data-zh="检出速度 · 误报成本 · 数据回放">Speed · False alarms · Replay</small>
   </summary>
   <div class="alarmBody">
-    <h3 data-zh="先控制误报，再比谁发现得早">Compare speed at the same false alarm target</h3>
-    <p data-zh="假设模型表现一直没变。连续检查 252 天，每种方法至少误报一次的概率应该控制在多少？选好目标，再看模型真的退步时会怎样。">If performance stays steady, how often can a rule raise a false alarm over 252 checks? Set that target, then see what happens when performance actually declines.</p>
+    <div class="alarmModes" role="group" aria-label="Simulation view · 模拟视图">
+      <button type="button" id="alarmSpeed" aria-pressed="true" data-zh="检出速度">Detection speed</button>
+      <button type="button" id="alarmCosts" aria-pressed="false" data-zh="误报与成本">False alarms &amp; cost</button>
+    </div>
+    <div id="alarmSpeedIntro">
+      <h3 data-zh="先控制误报，再比谁发现得早">Compare speed at the same false alarm target</h3>
+      <p data-zh="假设模型表现一直没变。连续检查 252 天，每种方法至少误报一次的概率应该控制在多少？选好目标，再看模型真的退步时会怎样。">If performance stays steady, how often can a rule raise a false alarm over 252 checks? Set that target, then see what happens when performance actually declines.</p>
+    </div>
+    <div id="alarmCostIntro" hidden>
+      <h3 data-zh="有多少预警发生在模型退步后？">How many alerts come after a decline?</h3>
+      <p data-zh="把模拟结果换算成每 10,000 个监测期的预计次数。每期最多检查 252 次，首次报警即停止。试试收紧门槛能减少多少误报，又会漏掉多少次退步。">See the expected counts per 10,000 periods, with up to 252 checks each. Monitoring stops at the first alert. Compare false alerts and misses at different thresholds.</p>
+    </div>
     <div class="alarmControls">
       <label><span data-zh="每日优势的相关性">Dependence across dates</span>
         <select id="alarmNoise">
@@ -31,6 +41,44 @@
       </label>
     </div>
     <p id="alarmDesign"></p>
+    <section id="alarmMix" hidden>
+      <div class="mixInputs">
+        <label><span data-zh="发生退步的监测期占比">Periods with a decline</span>
+          <span><input id="alarmPrevalence" type="number" min="0" max="100" step="any" value="1" inputmode="decimal"> %</span>
+        </label>
+        <label><span data-zh="一次漏报相当于几次误报">Cost of a miss in false alarms</span>
+          <span><input id="alarmRatio" type="number" min="0" max="100000" step="any" value="10" inputmode="decimal"> ×</span>
+        </label>
+      </div>
+      <p id="alarmInvalid" role="alert" hidden></p>
+      <div id="alarmEstimates">
+        <div class="mixLead" role="status">
+          <div><strong id="alarmShare"></strong><span data-zh="报警中确实已退步的比例">Alerts after a decline</span></div>
+          <div>
+            <b id="alarmBreakdown"></b>
+            <div class="mixTrack" aria-hidden="true"><i id="alarmBar"></i></div>
+            <span id="alarmSources"></span>
+          </div>
+        </div>
+        <table id="alarmCostsTable">
+          <caption data-zh="每 10,000 期的预计结果。选择方法可查看明细并同步下方回放。">Expected per 10,000 periods. Select a rule for details and replay below.</caption>
+          <thead><tr>
+            <th scope="col" data-zh="预警方法">Rule</th>
+            <th scope="col" data-zh="查准率">Precision</th>
+            <th scope="col" data-zh="检出">Caught</th>
+            <th scope="col" data-zh="误报">False alerts</th>
+            <th scope="col" data-zh="漏报">Missed</th>
+            <th scope="col" data-zh="总成本">Total cost</th>
+          </tr></thead>
+          <tbody id="alarmCostRows"></tbody>
+        </table>
+        <p id="alarmTrade" role="status"></p>
+        <p id="alarmEven"></p>
+        <p class="alarmSmall" data-zh="误报一次计 1 单位成本。退步前就报警会消耗一次复查，也会漏掉后来的退步，两项都计入。成本按未舍入的期望次数计算。模拟假设无法给出你上传模型的失效概率。">A false alarm costs one unit. An early alarm incurs both a wasted review and a missed decline. Costs use unrounded counts. These simulations cannot estimate the probability that your own model has failed.</p>
+        <button id="alarmCostCsv" type="button" data-zh="下载 3 档门槛的成本对比 CSV ↓">Download costs at all 3 targets ↓</button>
+      </div>
+    </section>
+    <div id="alarmTiming">
     <table id="alarmTable">
       <thead><tr>
         <th scope="col" data-zh="预警方法">Rule</th>
@@ -44,6 +92,7 @@
     <p class="alarmSmall" data-zh="检出率分母为全部变化路径，变化前误报不算检出。漏报和平均等待只统计变化前没响过警报的路径。变化当天记 1 日，漏报记 126 日。">Detection uses all changed paths. Early alarms get no credit. Misses and mean waits exclude paths with early alarms. The change date counts as day 1 and a miss costs 126 days.</p>
     <p id="alarmFinding" role="status"></p>
     <p id="alarmWarning"></p>
+    </div>
     <details class="alarmNotes">
       <summary data-zh="计算方法、压力测试与原始数据">Calculations, stress tests and raw results</summary>
       <p data-zh="每种相关结构分别用 4 万条正常路径设定门槛，另用 4 万条正常路径验证误报，再用 4 万条路径模拟变化。每条路径先用 252 日估计均值和标准差，再逐日检查 252 次。重叠模拟把连续 20 个独立冲击相加后除以 √20，相邻相关约 0.95。">For each noise setting, 40,000 healthy paths set limits, 40,000 new healthy paths validate false alarms and another 40,000 simulate changes. Each path uses 252 reference dates, then 252 checks. The overlap proxy sums 20 consecutive independent shocks and divides by √20, giving lag-one correlation 0.95.</p>

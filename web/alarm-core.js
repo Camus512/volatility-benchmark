@@ -60,7 +60,31 @@
     }
     return {first,n};
   }
-  const api={methods,replay,compareRules};
+  // Expected counts per 10,000 monitoring periods. Only the first alarm is acted on.
+  function alertMix(paths,falseCount,{early,eligible,miss},p,ratio) {
+    if(!Number.isSafeInteger(paths) || paths<=0 || early+eligible!==paths ||
+       ![falseCount,early,eligible,miss].every(n=>Number.isSafeInteger(n) && n>=0 && n<=paths) ||
+       miss>eligible) throw new RangeError("Inconsistent simulation counts");
+    if(!Number.isFinite(p) || p<0 || p>1 || !Number.isFinite(ratio) || ratio<0)
+      throw new RangeError("Invalid change probability or miss cost");
+    const changed=10000*p/paths;
+    const hit=changed*(eligible-miss);
+    const falseStable=10000*(1-p)*falseCount/paths;
+    const falseEarly=changed*early;
+    // A premature review consumes the alarm and leaves the later decline undetected.
+    const missed=changed*(early+miss);
+    const falseAlarms=falseStable+falseEarly;
+    const precision=hit+falseAlarms===0 ? null : hit/(hit+falseAlarms);
+    return {hit,falseStable,falseEarly,falseAlarms,missed,precision,cost:falseAlarms+ratio*missed};
+  }
+  function breakEven(a,b) {
+    // Solve Fa + r*Ma = Fb + r*Mb. A positive crossover needs opposing costs.
+    const extraMisses=a.missed-b.missed;
+    if(!extraMisses)return null;
+    const ratio=(b.falseAlarms-a.falseAlarms)/extraMisses;
+    return Number.isFinite(ratio) && ratio>0 ? ratio : null;
+  }
+  const api={methods,replay,compareRules,alertMix,breakEven};
   if (typeof module !== "undefined" && module.exports) module.exports=api;
   else window.VBAlarms=api;
 })();

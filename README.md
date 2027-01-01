@@ -14,6 +14,10 @@ The default comparison uses two 120-date windows separated by 19 dates. In the h
 
 ## Should ten straight losses trigger an alarm?
 
+[**How often does an alert follow a decline?**](https://camus512.github.io/volatility-benchmark/?study=precision#lang=en) · [Calculation](research/ALARMS.md#alert-costs)
+
+Suppose 1% of monitoring periods contain a decline. In the default abrupt reversal simulation with lag-one correlation 0.5, tightening the 60-date mean's false alarm target from 5% to 1% saves about 380 false alerts per 10,000 periods but misses 24 more declines. The costs balance when a miss costs about 15.63 false alerts. Change both assumptions, compare four rules and export all three targets. These simulations cannot tell whether a specific live alarm is correct.
+
 [**Compare six rules for a fading edge**](https://camus512.github.io/volatility-benchmark/?study=slow#lang=en) · [Design and results](research/SLOW.md)
 
 With lag-one correlation 0.5 and a 5% whole-period target, the calibrated streak rule caught 8.15% of gradual declines by 126 checks. Standard CUSUM caught 15.46%. A smaller allowance caught 15.39% but raised fewer false alarms under a noise shock. Select **Same-data replay** to see when each rule would flag your series. Earlier flags need not be more accurate.

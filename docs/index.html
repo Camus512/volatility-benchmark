@@ -3030,6 +3030,51 @@ button.row {
   .slowIntro :is(button,select) {font-size:12px;padding:6px 8px;min-height:42px}
 }
 
+.alarmModes {display:inline-flex;gap:4px;padding:4px;background:#edf2fa;border-radius:10px;margin-bottom:17px}
+.alarmModes button {font-size:14px;line-height:1.4;padding:8px 15px;border-radius:7px;font-weight:600;color:#3f587b}
+.alarmModes button[aria-pressed=true] {background:#174eb4;color:white}
+.mixInputs {display:flex;flex-wrap:wrap;gap:8px 30px;margin:15px 0}
+.mixInputs label {display:flex;align-items:center;gap:9px;font-weight:550;color:#435971}
+.mixInputs input {font:inherit;font-variant-numeric:tabular-nums;padding:7px 8px;border:1px solid #adbfda;border-radius:7px;width:86px;color:var(--ink);background:white}
+#alarmInvalid {color:#932c17}
+.mixLead {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:25px;padding:18px 22px;background:#112e54;color:white;border-radius:11px;font-variant-numeric:tabular-nums}
+.mixLead strong {display:block;color:#8af0dc;font-size:34px;line-height:1.18;letter-spacing:-.035em}
+.mixLead b {font-size:15px;font-weight:580}
+.mixLead span {font-size:13px;color:#deeafa}
+.mixTrack {height:9px;border-radius:4px;overflow:hidden;background:#547197;margin:8px 0 6px}
+.mixTrack i {display:block;background:#8af0dc;height:100%}
+#alarmCostsTable {width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#alarmCostsTable caption {text-align:left;color:#47617f;font-size:13px;padding:14px 0 6px}
+#alarmCostsTable :is(th,td) {text-align:right;padding:9px;border-bottom:1px solid var(--line)}
+#alarmCostsTable :is(th,td):first-child {text-align:left}
+#alarmCostsTable thead {font-size:13px;color:#415676}
+#alarmCostsTable tr.chosen {background:#edf5ff;color:#0d439f}
+#alarmCostsTable td:nth-child(2) {font-weight:630}
+#alarmCostsTable button,#alarmCostCsv {color:#174eb4;font-weight:580;text-underline-offset:3px;text-decoration:underline}
+#alarmCostsTable button {padding:2px 0}
+#alarmTrade {margin-top:15px;font-weight:590;color:var(--ink)}
+#alarmCostCsv {margin:3px 0 8px;font-size:13px}
+@media (max-width:720px) {
+  .alarmModes button {font-size:12px;padding:9px 7px}
+  .mixInputs {display:grid;grid-template-columns:1fr}
+  .mixInputs label {justify-content:space-between}
+  .mixInputs label>span:last-child {flex:none}
+  .mixInputs input {width:76px}
+  .mixLead {grid-template-columns:1fr;gap:8px;padding:14px}
+  .mixLead strong {display:inline-block;margin-right:10px;font-size:26px}
+  .mixLead b {font-size:13px}
+  .mixLead span {font-size:12px}
+  #alarmCostsTable thead {position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+  #alarmCostsTable,#alarmCostsTable tbody,#alarmCostsTable caption {display:block}
+  #alarmCostsTable tbody tr {display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;border-top:1px solid var(--line);padding:7px}
+  #alarmCostsTable tbody :is(th,td) {border:none;display:flex;justify-content:space-between;align-items:center;padding:0;min-width:0;font-size:12px;overflow-wrap:anywhere}
+  #alarmCostsTable tbody td::before {content:attr(data-key);color:#405673;font-size:11px;font-weight:420;text-align:left;margin-right:4px}
+  #alarmCostsTable button {text-align:left;min-height:32px;font-size:13px}
+}
+@media(max-width:390px){
+  #alarmCostsTable tbody tr {grid-template-columns:1fr}
+}
+
 /* Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -3948,7 +3993,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
       </details>
       <p role="alert" id="healthError" hidden></p>
     </div>
-    <button type="button" id="openAlarms" aria-controls="alertStudy" data-zh="预警实验与回放 ↓">Alarm study &amp; replay ↓</button>
+    <button type="button" id="openAlarms" aria-controls="alertStudy" data-zh="预警实验、误报成本与回放 ↓">Alarm study, costs &amp; replay ↓</button>
     <button type="button" id="tryFactor" data-zh="试试因子衰减示例 →">Try a fading factor →</button>
     <a id="lab" href="lab.html#track=private" data-zh="进入完整评分实验室 →">Full forecast lab →</a>
   </div>
@@ -4040,12 +4085,22 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
   <details id="alertStudy">
   <summary>
     <span class="alarmBadge" data-zh="预警实验">Alarm study</span>
-    <span data-zh="模型退步后，多久能发现？">How soon can we spot a decline?</span>
-    <small data-zh="对比 4 种方法 · 回放当前数据">Compare 4 rules · Replay your data</small>
+    <span data-zh="模型预警有多快、多准？">How fast and reliable are the alerts?</span>
+    <small data-zh="检出速度 · 误报成本 · 数据回放">Speed · False alarms · Replay</small>
   </summary>
   <div class="alarmBody">
-    <h3 data-zh="先控制误报，再比谁发现得早">Compare speed at the same false alarm target</h3>
-    <p data-zh="假设模型表现一直没变。连续检查 252 天，每种方法至少误报一次的概率应该控制在多少？选好目标，再看模型真的退步时会怎样。">If performance stays steady, how often can a rule raise a false alarm over 252 checks? Set that target, then see what happens when performance actually declines.</p>
+    <div class="alarmModes" role="group" aria-label="Simulation view · 模拟视图">
+      <button type="button" id="alarmSpeed" aria-pressed="true" data-zh="检出速度">Detection speed</button>
+      <button type="button" id="alarmCosts" aria-pressed="false" data-zh="误报与成本">False alarms &amp; cost</button>
+    </div>
+    <div id="alarmSpeedIntro">
+      <h3 data-zh="先控制误报，再比谁发现得早">Compare speed at the same false alarm target</h3>
+      <p data-zh="假设模型表现一直没变。连续检查 252 天，每种方法至少误报一次的概率应该控制在多少？选好目标，再看模型真的退步时会怎样。">If performance stays steady, how often can a rule raise a false alarm over 252 checks? Set that target, then see what happens when performance actually declines.</p>
+    </div>
+    <div id="alarmCostIntro" hidden>
+      <h3 data-zh="有多少预警发生在模型退步后？">How many alerts come after a decline?</h3>
+      <p data-zh="把模拟结果换算成每 10,000 个监测期的预计次数。每期最多检查 252 次，首次报警即停止。试试收紧门槛能减少多少误报，又会漏掉多少次退步。">See the expected counts per 10,000 periods, with up to 252 checks each. Monitoring stops at the first alert. Compare false alerts and misses at different thresholds.</p>
+    </div>
     <div class="alarmControls">
       <label><span data-zh="每日优势的相关性">Dependence across dates</span>
         <select id="alarmNoise">
@@ -4070,6 +4125,44 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
       </label>
     </div>
     <p id="alarmDesign"></p>
+    <section id="alarmMix" hidden>
+      <div class="mixInputs">
+        <label><span data-zh="发生退步的监测期占比">Periods with a decline</span>
+          <span><input id="alarmPrevalence" type="number" min="0" max="100" step="any" value="1" inputmode="decimal"> %</span>
+        </label>
+        <label><span data-zh="一次漏报相当于几次误报">Cost of a miss in false alarms</span>
+          <span><input id="alarmRatio" type="number" min="0" max="100000" step="any" value="10" inputmode="decimal"> ×</span>
+        </label>
+      </div>
+      <p id="alarmInvalid" role="alert" hidden></p>
+      <div id="alarmEstimates">
+        <div class="mixLead" role="status">
+          <div><strong id="alarmShare"></strong><span data-zh="报警中确实已退步的比例">Alerts after a decline</span></div>
+          <div>
+            <b id="alarmBreakdown"></b>
+            <div class="mixTrack" aria-hidden="true"><i id="alarmBar"></i></div>
+            <span id="alarmSources"></span>
+          </div>
+        </div>
+        <table id="alarmCostsTable">
+          <caption data-zh="每 10,000 期的预计结果。选择方法可查看明细并同步下方回放。">Expected per 10,000 periods. Select a rule for details and replay below.</caption>
+          <thead><tr>
+            <th scope="col" data-zh="预警方法">Rule</th>
+            <th scope="col" data-zh="查准率">Precision</th>
+            <th scope="col" data-zh="检出">Caught</th>
+            <th scope="col" data-zh="误报">False alerts</th>
+            <th scope="col" data-zh="漏报">Missed</th>
+            <th scope="col" data-zh="总成本">Total cost</th>
+          </tr></thead>
+          <tbody id="alarmCostRows"></tbody>
+        </table>
+        <p id="alarmTrade" role="status"></p>
+        <p id="alarmEven"></p>
+        <p class="alarmSmall" data-zh="误报一次计 1 单位成本。退步前就报警会消耗一次复查，也会漏掉后来的退步，两项都计入。成本按未舍入的期望次数计算。模拟假设无法给出你上传模型的失效概率。">A false alarm costs one unit. An early alarm incurs both a wasted review and a missed decline. Costs use unrounded counts. These simulations cannot estimate the probability that your own model has failed.</p>
+        <button id="alarmCostCsv" type="button" data-zh="下载 3 档门槛的成本对比 CSV ↓">Download costs at all 3 targets ↓</button>
+      </div>
+    </section>
+    <div id="alarmTiming">
     <table id="alarmTable">
       <thead><tr>
         <th scope="col" data-zh="预警方法">Rule</th>
@@ -4083,6 +4176,7 @@ const languageHash = zh => zh ? "#lang=zh" : browserChinese ? "#lang=en" : "";</
     <p class="alarmSmall" data-zh="检出率分母为全部变化路径，变化前误报不算检出。漏报和平均等待只统计变化前没响过警报的路径。变化当天记 1 日，漏报记 126 日。">Detection uses all changed paths. Early alarms get no credit. Misses and mean waits exclude paths with early alarms. The change date counts as day 1 and a miss costs 126 days.</p>
     <p id="alarmFinding" role="status"></p>
     <p id="alarmWarning"></p>
+    </div>
     <details class="alarmNotes">
       <summary data-zh="计算方法、压力测试与原始数据">Calculations, stress tests and raw results</summary>
       <p data-zh="每种相关结构分别用 4 万条正常路径设定门槛，另用 4 万条正常路径验证误报，再用 4 万条路径模拟变化。每条路径先用 252 日估计均值和标准差，再逐日检查 252 次。重叠模拟把连续 20 个独立冲击相加后除以 √20，相邻相关约 0.95。">For each noise setting, 40,000 healthy paths set limits, 40,000 new healthy paths validate false alarms and another 40,000 simulate changes. Each path uses 252 reference dates, then 252 checks. The overlap proxy sums 20 consecutive independent shocks and divides by √20, giving lag-one correlation 0.95.</p>
@@ -5591,7 +5685,31 @@ byId("graphic").onclick = () => {
     }
     return {first,n};
   }
-  const api={methods,replay,compareRules};
+  // Expected counts per 10,000 monitoring periods. Only the first alarm is acted on.
+  function alertMix(paths,falseCount,{early,eligible,miss},p,ratio) {
+    if(!Number.isSafeInteger(paths) || paths<=0 || early+eligible!==paths ||
+       ![falseCount,early,eligible,miss].every(n=>Number.isSafeInteger(n) && n>=0 && n<=paths) ||
+       miss>eligible) throw new RangeError("Inconsistent simulation counts");
+    if(!Number.isFinite(p) || p<0 || p>1 || !Number.isFinite(ratio) || ratio<0)
+      throw new RangeError("Invalid change probability or miss cost");
+    const changed=10000*p/paths;
+    const hit=changed*(eligible-miss);
+    const falseStable=10000*(1-p)*falseCount/paths;
+    const falseEarly=changed*early;
+    // A premature review consumes the alarm and leaves the later decline undetected.
+    const missed=changed*(early+miss);
+    const falseAlarms=falseStable+falseEarly;
+    const precision=hit+falseAlarms===0 ? null : hit/(hit+falseAlarms);
+    return {hit,falseStable,falseEarly,falseAlarms,missed,precision,cost:falseAlarms+ratio*missed};
+  }
+  function breakEven(a,b) {
+    // Solve Fa + r*Ma = Fb + r*Mb. A positive crossover needs opposing costs.
+    const extraMisses=a.missed-b.missed;
+    if(!extraMisses)return null;
+    const ratio=(b.falseAlarms-a.falseAlarms)/extraMisses;
+    return Number.isFinite(ratio) && ratio>0 ? ratio : null;
+  }
+  const api={methods,replay,compareRules,alertMix,breakEven};
   if (typeof module !== "undefined" && module.exports) module.exports=api;
   else window.VBAlarms=api;
 })();
@@ -5710,9 +5828,82 @@ function setupAlarmReview() {
   const start=el("Start");
   const compareSlow=setupSlowReview();
   const slowLink=query.get("study")==="slow";
+  let costs=query.get("study")==="precision";
+  const prevalence=el("Prevalence"),ratio=el("Ratio");
   const nameOf = m => [...rule.options].find(option=>option.value===m).text;
   const scenario = () => scenarios[noise.value].targets[target.value];
   let rows=[], label="", fresh=true;
+
+  function mixAt(t,key) {
+    const s=scenarios[noise.value].targets[t];
+    return VBAlarms.alertMix(paths,s.false[key],s.changes[shift.value][key],
+      prevalence.valueAsNumber/100,ratio.valueAsNumber);
+  }
+  function paintMix() {
+    const invalid=[prevalence,ratio].some(input=>!input.validity.valid || !Number.isFinite(input.valueAsNumber));
+    el("Invalid").hidden=!invalid;
+    el("Estimates").hidden=invalid;
+    if(invalid) {
+      el("Invalid").textContent=tx("Enter a percentage from 0 to 100 and a cost from 0 to 100,000.",
+        "请填写 0 到 100 之间的退步百分比，以及 0 到 100,000 之间的漏报成本倍数。");
+      return;
+    }
+    const num=n=>n>0 && n<.05?"<0.05":n.toLocaleString("en-US",{maximumFractionDigits:1});
+    const share=v=>v===null?"—":v>0 && v<.00005?"<0.005%":(v*100).toFixed(2)+"%";
+    const active=rule.value, name=nameOf(active), r=mixAt(target.value,active);
+    el("Share").textContent=share(r.precision);
+    el("Bar").style.width=100*(r.precision??0)+"%";
+    el("Breakdown").textContent=name+" · "+tx(
+      num(r.hit)+" correct alerts and "+num(r.falseAlarms)+" false alerts",
+      "检出 "+num(r.hit)+" 次，误报 "+num(r.falseAlarms)+" 次");
+    el("Sources").textContent=tx(
+      num(r.falseStable)+" alerts in stable periods and "+num(r.falseEarly)+" before the decline.",
+      "误报中，"+num(r.falseStable)+" 次发生在正常期，"+num(r.falseEarly)+" 次发生在退步之前。");
+    const labels=Array.from(el("CostsTable").tHead.rows[0].cells,c=>c.textContent);
+    const body=el("CostRows");
+    methods.forEach((key,i)=>{
+      const v=mixAt(target.value,key);
+      let row=body.rows[i];
+      if(!row) {
+        row=body.insertRow();
+        const th=document.createElement("th"), b=document.createElement("button");
+        b.type="button";
+        b.onclick=()=>{rule.value=key;render();};
+        th.scope="row";
+        th.append(b);
+        row.append(th);
+        for(let j=1;j<labels.length;j++)row.insertCell();
+      }
+      const b=row.cells[0].firstChild;
+      b.textContent=nameOf(key);
+      b.setAttribute("aria-pressed",String(active===key));
+      row.classList.toggle("chosen",active===key);
+      [share(v.precision),num(v.hit),num(v.falseAlarms),num(v.missed),num(v.cost)].forEach((value,j)=>{
+        row.cells[j+1].dataset.key=labels[j+1];
+        row.cells[j+1].textContent=value;
+      });
+    });
+    const a=target.value, b=a==="1"?"5":"1", alt=mixAt(b,active);
+    el("Trade").textContent=tx(
+      name+" · Change the false alarm target from "+a+"% to "+b+"%. Expected misses go from "+num(r.missed)+" to "+num(alt.missed)+
+      ", false alerts from "+num(r.falseAlarms)+" to "+num(alt.falseAlarms)+" and cost from "+num(r.cost)+" to "+num(alt.cost)+".",
+      name+" · 将误报目标从 "+a+"% 调到 "+b+"%，预计漏报从 "+num(r.missed)+" 次变为 "+num(alt.missed)+
+      " 次，误报从 "+num(r.falseAlarms)+" 次变为 "+num(alt.falseAlarms)+" 次，总成本从 "+num(r.cost)+" 变为 "+num(alt.cost)+"。");
+    const crossover=VBAlarms.breakEven(r,alt);
+    const fewerMisses=r.missed<alt.missed?a:b;
+    const fewerFalse=r.falseAlarms<alt.falseAlarms?a:b;
+    const cheaper=r.cost<alt.cost?a:b;
+    if(crossover!==null) {
+      const threshold=Number(crossover.toPrecision(4)).toLocaleString("en-US",{maximumSignificantDigits:4});
+      el("Even").textContent=tx(
+        "The two targets break even when one miss costs about "+threshold+" false alerts. Above that ratio, "+fewerMisses+"% costs less. Below it, "+fewerFalse+"% costs less.",
+        "一次漏报的成本约等于 "+threshold+" 次误报时，两档成本相同。高于这个倍数，"+fewerMisses+"% 更省，低于它，"+fewerFalse+"% 更省。");
+    } else {
+      el("Even").textContent=r.cost===alt.cost?tx("The costs are equal at this setting.","当前设置下两档成本相同。"):
+        tx("No positive break-even ratio. At this setting "+cheaper+"% costs less.",
+           "在正的漏报成本下，两档成本没有交点。当前设置下 "+cheaper+"% 更省。");
+    }
+  }
 
   function paintTable() {
     const world=scenarios[noise.value], selected=scenario(), stats=selected.changes[shift.value];
@@ -5829,14 +6020,47 @@ function setupAlarmReview() {
 
   function render() {
     if (!study.open) return;
+    el("Speed").setAttribute("aria-pressed",String(!costs));
+    el("Costs").setAttribute("aria-pressed",String(costs));
+    el("SpeedIntro").hidden=el("Timing").hidden=costs;
+    el("CostIntro").hidden=el("Mix").hidden=!costs;
     paintTable();
+    if(costs)paintMix();
     paintReplay();
   }
+  function setView(showCosts) {
+    costs=showCosts;
+    const link=new URL(location.href);
+    link.searchParams.set("study",costs?"precision":"alarms");
+    try {history.replaceState(null,"",link);} catch { /* file URLs may disallow changes */ }
+    render();
+  }
+  el("Speed").onclick=()=>setView(false);
+  el("Costs").onclick=()=>setView(true);
+  prevalence.oninput=ratio.oninput=paintMix;
   for (const input of [noise,target,shift,rule]) input.onchange=render;
   start.onchange=paintReplay;
   el("Recent").onclick=()=>{
     start.value=rows[rows.length-252].day;
     paintReplay();
+  };
+  function downloadCsv(lines,file) {
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+    a.download=file;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  }
+  el("CostCsv").onclick=()=>{
+    const lines=["noise,change,target_pct,method,prevalence_pct,miss_cost,periods,caught,false_stable,false_early,false_total,missed,precision_fraction,total_cost"];
+    for(const t of Object.keys(scenarios[noise.value].targets)) {
+      for(const key of methods) {
+        const r=mixAt(t,key);
+        lines.push([noise.value,shift.value,t,key,prevalence.valueAsNumber,ratio.valueAsNumber,10000,
+          r.hit,r.falseStable,r.falseEarly,r.falseAlarms,r.missed,r.precision,r.cost].join(","));
+      }
+    }
+    downloadCsv(lines,"alarm-costs.csv");
   };
   el("Download").onclick=()=>{
     const header="noise,target_pct,change,method,cutoff,paths_per_set,false_count,union_count,iid_limits_false_count,scale_jump_false_count,early,eligible,hit20,hit60,miss126,median_if_detected,capped_mean";
@@ -5852,11 +6076,7 @@ function setupAlarmReview() {
         }
       }
     }
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
-    a.download="alarm-simulation.csv";
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    downloadCsv(lines,"alarm-simulation.csv");
   };
   byId("openAlarms").onclick=()=>{
     if (byId("healthReport").hidden) {
@@ -5869,7 +6089,7 @@ function setupAlarmReview() {
     study.scrollIntoView({block:"start"});
   };
   study.ontoggle=render;
-  if (query.get("study")==="alarms" || slowLink) {
+  if (query.get("study")==="alarms" || slowLink || costs) {
     study.open=true;
     const focus=slowLink?byId("slowStudy"):study;
     focus.open=true;

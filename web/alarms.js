@@ -9,9 +9,82 @@ function setupAlarmReview() {
   const start=el("Start");
   const compareSlow=setupSlowReview();
   const slowLink=query.get("study")==="slow";
+  let costs=query.get("study")==="precision";
+  const prevalence=el("Prevalence"),ratio=el("Ratio");
   const nameOf = m => [...rule.options].find(option=>option.value===m).text;
   const scenario = () => scenarios[noise.value].targets[target.value];
   let rows=[], label="", fresh=true;
+
+  function mixAt(t,key) {
+    const s=scenarios[noise.value].targets[t];
+    return VBAlarms.alertMix(paths,s.false[key],s.changes[shift.value][key],
+      prevalence.valueAsNumber/100,ratio.valueAsNumber);
+  }
+  function paintMix() {
+    const invalid=[prevalence,ratio].some(input=>!input.validity.valid || !Number.isFinite(input.valueAsNumber));
+    el("Invalid").hidden=!invalid;
+    el("Estimates").hidden=invalid;
+    if(invalid) {
+      el("Invalid").textContent=tx("Enter a percentage from 0 to 100 and a cost from 0 to 100,000.",
+        "请填写 0 到 100 之间的退步百分比，以及 0 到 100,000 之间的漏报成本倍数。");
+      return;
+    }
+    const num=n=>n>0 && n<.05?"<0.05":n.toLocaleString("en-US",{maximumFractionDigits:1});
+    const share=v=>v===null?"—":v>0 && v<.00005?"<0.005%":(v*100).toFixed(2)+"%";
+    const active=rule.value, name=nameOf(active), r=mixAt(target.value,active);
+    el("Share").textContent=share(r.precision);
+    el("Bar").style.width=100*(r.precision??0)+"%";
+    el("Breakdown").textContent=name+" · "+tx(
+      num(r.hit)+" correct alerts and "+num(r.falseAlarms)+" false alerts",
+      "检出 "+num(r.hit)+" 次，误报 "+num(r.falseAlarms)+" 次");
+    el("Sources").textContent=tx(
+      num(r.falseStable)+" alerts in stable periods and "+num(r.falseEarly)+" before the decline.",
+      "误报中，"+num(r.falseStable)+" 次发生在正常期，"+num(r.falseEarly)+" 次发生在退步之前。");
+    const labels=Array.from(el("CostsTable").tHead.rows[0].cells,c=>c.textContent);
+    const body=el("CostRows");
+    methods.forEach((key,i)=>{
+      const v=mixAt(target.value,key);
+      let row=body.rows[i];
+      if(!row) {
+        row=body.insertRow();
+        const th=document.createElement("th"), b=document.createElement("button");
+        b.type="button";
+        b.onclick=()=>{rule.value=key;render();};
+        th.scope="row";
+        th.append(b);
+        row.append(th);
+        for(let j=1;j<labels.length;j++)row.insertCell();
+      }
+      const b=row.cells[0].firstChild;
+      b.textContent=nameOf(key);
+      b.setAttribute("aria-pressed",String(active===key));
+      row.classList.toggle("chosen",active===key);
+      [share(v.precision),num(v.hit),num(v.falseAlarms),num(v.missed),num(v.cost)].forEach((value,j)=>{
+        row.cells[j+1].dataset.key=labels[j+1];
+        row.cells[j+1].textContent=value;
+      });
+    });
+    const a=target.value, b=a==="1"?"5":"1", alt=mixAt(b,active);
+    el("Trade").textContent=tx(
+      name+" · Change the false alarm target from "+a+"% to "+b+"%. Expected misses go from "+num(r.missed)+" to "+num(alt.missed)+
+      ", false alerts from "+num(r.falseAlarms)+" to "+num(alt.falseAlarms)+" and cost from "+num(r.cost)+" to "+num(alt.cost)+".",
+      name+" · 将误报目标从 "+a+"% 调到 "+b+"%，预计漏报从 "+num(r.missed)+" 次变为 "+num(alt.missed)+
+      " 次，误报从 "+num(r.falseAlarms)+" 次变为 "+num(alt.falseAlarms)+" 次，总成本从 "+num(r.cost)+" 变为 "+num(alt.cost)+"。");
+    const crossover=VBAlarms.breakEven(r,alt);
+    const fewerMisses=r.missed<alt.missed?a:b;
+    const fewerFalse=r.falseAlarms<alt.falseAlarms?a:b;
+    const cheaper=r.cost<alt.cost?a:b;
+    if(crossover!==null) {
+      const threshold=Number(crossover.toPrecision(4)).toLocaleString("en-US",{maximumSignificantDigits:4});
+      el("Even").textContent=tx(
+        "The two targets break even when one miss costs about "+threshold+" false alerts. Above that ratio, "+fewerMisses+"% costs less. Below it, "+fewerFalse+"% costs less.",
+        "一次漏报的成本约等于 "+threshold+" 次误报时，两档成本相同。高于这个倍数，"+fewerMisses+"% 更省，低于它，"+fewerFalse+"% 更省。");
+    } else {
+      el("Even").textContent=r.cost===alt.cost?tx("The costs are equal at this setting.","当前设置下两档成本相同。"):
+        tx("No positive break-even ratio. At this setting "+cheaper+"% costs less.",
+           "在正的漏报成本下，两档成本没有交点。当前设置下 "+cheaper+"% 更省。");
+    }
+  }
 
   function paintTable() {
     const world=scenarios[noise.value], selected=scenario(), stats=selected.changes[shift.value];
@@ -128,14 +201,47 @@ function setupAlarmReview() {
 
   function render() {
     if (!study.open) return;
+    el("Speed").setAttribute("aria-pressed",String(!costs));
+    el("Costs").setAttribute("aria-pressed",String(costs));
+    el("SpeedIntro").hidden=el("Timing").hidden=costs;
+    el("CostIntro").hidden=el("Mix").hidden=!costs;
     paintTable();
+    if(costs)paintMix();
     paintReplay();
   }
+  function setView(showCosts) {
+    costs=showCosts;
+    const link=new URL(location.href);
+    link.searchParams.set("study",costs?"precision":"alarms");
+    try {history.replaceState(null,"",link);} catch { /* file URLs may disallow changes */ }
+    render();
+  }
+  el("Speed").onclick=()=>setView(false);
+  el("Costs").onclick=()=>setView(true);
+  prevalence.oninput=ratio.oninput=paintMix;
   for (const input of [noise,target,shift,rule]) input.onchange=render;
   start.onchange=paintReplay;
   el("Recent").onclick=()=>{
     start.value=rows[rows.length-252].day;
     paintReplay();
+  };
+  function downloadCsv(lines,file) {
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+    a.download=file;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  }
+  el("CostCsv").onclick=()=>{
+    const lines=["noise,change,target_pct,method,prevalence_pct,miss_cost,periods,caught,false_stable,false_early,false_total,missed,precision_fraction,total_cost"];
+    for(const t of Object.keys(scenarios[noise.value].targets)) {
+      for(const key of methods) {
+        const r=mixAt(t,key);
+        lines.push([noise.value,shift.value,t,key,prevalence.valueAsNumber,ratio.valueAsNumber,10000,
+          r.hit,r.falseStable,r.falseEarly,r.falseAlarms,r.missed,r.precision,r.cost].join(","));
+      }
+    }
+    downloadCsv(lines,"alarm-costs.csv");
   };
   el("Download").onclick=()=>{
     const header="noise,target_pct,change,method,cutoff,paths_per_set,false_count,union_count,iid_limits_false_count,scale_jump_false_count,early,eligible,hit20,hit60,miss126,median_if_detected,capped_mean";
@@ -151,11 +257,7 @@ function setupAlarmReview() {
         }
       }
     }
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
-    a.download="alarm-simulation.csv";
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    downloadCsv(lines,"alarm-simulation.csv");
   };
   byId("openAlarms").onclick=()=>{
     if (byId("healthReport").hidden) {
@@ -168,7 +270,7 @@ function setupAlarmReview() {
     study.scrollIntoView({block:"start"});
   };
   study.ontoggle=render;
-  if (query.get("study")==="alarms" || slowLink) {
+  if (query.get("study")==="alarms" || slowLink || costs) {
     study.open=true;
     const focus=slowLink?byId("slowStudy"):study;
     focus.open=true;

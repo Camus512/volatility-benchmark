@@ -98,3 +98,48 @@
   #slowTable td::before {content:attr(data-key);font-size:12px;text-align:left;color:#405673;font-weight:430}
   .slowIntro :is(button,select) {font-size:12px;padding:6px 8px;min-height:42px}
 }
+
+.alarmModes {display:inline-flex;gap:4px;padding:4px;background:#edf2fa;border-radius:10px;margin-bottom:17px}
+.alarmModes button {font-size:14px;line-height:1.4;padding:8px 15px;border-radius:7px;font-weight:600;color:#3f587b}
+.alarmModes button[aria-pressed=true] {background:#174eb4;color:white}
+.mixInputs {display:flex;flex-wrap:wrap;gap:8px 30px;margin:15px 0}
+.mixInputs label {display:flex;align-items:center;gap:9px;font-weight:550;color:#435971}
+.mixInputs input {font:inherit;font-variant-numeric:tabular-nums;padding:7px 8px;border:1px solid #adbfda;border-radius:7px;width:86px;color:var(--ink);background:white}
+#alarmInvalid {color:#932c17}
+.mixLead {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:25px;padding:18px 22px;background:#112e54;color:white;border-radius:11px;font-variant-numeric:tabular-nums}
+.mixLead strong {display:block;color:#8af0dc;font-size:34px;line-height:1.18;letter-spacing:-.035em}
+.mixLead b {font-size:15px;font-weight:580}
+.mixLead span {font-size:13px;color:#deeafa}
+.mixTrack {height:9px;border-radius:4px;overflow:hidden;background:#547197;margin:8px 0 6px}
+.mixTrack i {display:block;background:#8af0dc;height:100%}
+#alarmCostsTable {width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#alarmCostsTable caption {text-align:left;color:#47617f;font-size:13px;padding:14px 0 6px}
+#alarmCostsTable :is(th,td) {text-align:right;padding:9px;border-bottom:1px solid var(--line)}
+#alarmCostsTable :is(th,td):first-child {text-align:left}
+#alarmCostsTable thead {font-size:13px;color:#415676}
+#alarmCostsTable tr.chosen {background:#edf5ff;color:#0d439f}
+#alarmCostsTable td:nth-child(2) {font-weight:630}
+#alarmCostsTable button,#alarmCostCsv {color:#174eb4;font-weight:580;text-underline-offset:3px;text-decoration:underline}
+#alarmCostsTable button {padding:2px 0}
+#alarmTrade {margin-top:15px;font-weight:590;color:var(--ink)}
+#alarmCostCsv {margin:3px 0 8px;font-size:13px}
+@media (max-width:720px) {
+  .alarmModes button {font-size:12px;padding:9px 7px}
+  .mixInputs {display:grid;grid-template-columns:1fr}
+  .mixInputs label {justify-content:space-between}
+  .mixInputs label>span:last-child {flex:none}
+  .mixInputs input {width:76px}
+  .mixLead {grid-template-columns:1fr;gap:8px;padding:14px}
+  .mixLead strong {display:inline-block;margin-right:10px;font-size:26px}
+  .mixLead b {font-size:13px}
+  .mixLead span {font-size:12px}
+  #alarmCostsTable thead {position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+  #alarmCostsTable,#alarmCostsTable tbody,#alarmCostsTable caption {display:block}
+  #alarmCostsTable tbody tr {display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;border-top:1px solid var(--line);padding:7px}
+  #alarmCostsTable tbody :is(th,td) {border:none;display:flex;justify-content:space-between;align-items:center;padding:0;min-width:0;font-size:12px;overflow-wrap:anywhere}
+  #alarmCostsTable tbody td::before {content:attr(data-key);color:#405673;font-size:11px;font-weight:420;text-align:left;margin-right:4px}
+  #alarmCostsTable button {text-align:left;min-height:32px;font-size:13px}
+}
+@media(max-width:390px){
+  #alarmCostsTable tbody tr {grid-template-columns:1fr}
+}

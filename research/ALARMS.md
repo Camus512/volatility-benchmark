@@ -65,6 +65,24 @@ A long losing streak can result from persistence alone. The table shows the frac
 - At a matched 5% target, strong persistence made an abrupt reversal hard to detect. The 60-date mean caught 77.69% of reversals within 60 observations under independence but only 5.57% under the overlap proxy. For a smaller drop to zero in the AR(1) setting, the same rule missed 80.19% by 126 observations among eligible paths. No flag is weak reassurance.
 - These settings are deliberately stylized. The method comparison is conditional on the magnitude, timing, horizon, starting sample, fixed parameters and simulated dependence. Daily Rank IC is bounded, so a Gaussian simulation is only a sensitivity check. The 20-shock proxy does not reconstruct the joint distribution of realized volatility errors.
 
+### Alert costs
+
+[Compare false alerts and misses](https://camus512.github.io/volatility-benchmark/?study=precision#lang=en) using the existing held-out simulations. Each period contains 252 checks and stops at the first alarm. Assume a fraction **p** of periods start to decline at check 127. The controls set this assumption and the relative cost **r** of a missed decline. Neither is estimated from the current series. Applying a rule to multiple periods does not require them to be independent for the expected counts, though clustering matters for uncertainty.
+
+Each simulation batch has N = 40,000 paths. Let F be the observed false alarm count in the stable validation batch. In the changed batch, E paths alarm before the change and M paths have no alarm. The remaining N − E − M raise their first alarm on checks 127 through 252. The cost view uses the full post-change window. The speed view separately shows 60-check detection and conditional misses among paths with no early alarm.
+
+| Quantity per 10,000 periods | Calculation |
+|---|---|
+| Correct alerts H | 10,000 × p × (N − E − M) / N |
+| False alerts A | 10,000 × ((1 − p) × F + p × E) / N |
+| Missed declines L | 10,000 × p × (E + M) / N |
+| Precision | H / (H + A), undefined if there are no alerts |
+| Relative cost | A + r × L |
+
+A premature alarm incurs a wasted review and prevents a later detection in that period. A system that restarts after review needs its own simulation. Correct reviews have zero incremental cost here. The calculation excludes trading returns, time to detection and uncertainty in the assumed rates. The calculator uses the measured stable false alarm count, even when it differs from the target. It assumes one rule chosen in advance.
+
+For two settings a and b, the positive break-even ratio, if one exists, is (A_b − A_a) / (L_a − L_b). In the default AR(1) reversal scenario with the 60-date mean and p = 0.01, the 5% target has 488.525 expected false alerts and 40.7925 missed declines. The 1% target has 108.3125 and 65.125. At r = 10 the corresponding costs are 896.45 and 759.5625. At r = 20 the ordering reverses. The crossing near 15.63 is conditional on these simulation estimates. No new thresholds were fitted. Check the arithmetic with `node --test tests/alert-costs.cjs`.
+
 ### Replaying a real series
 
 The web page reuses the selected model's daily loss differences or supplied Rank IC. Each episode freezes the immediately preceding 252 observations as its reference. Pick the first monitored forecast date, or use the latest 252 dates within the current cutoff. A non-trading start advances to the next available date. A shorter episode is not a full 252-check test. Changing the synthetic shift changes the simulation table only. Only the chosen noise model, horizon target and detector determine a replay threshold. Constant or nearly constant references are rejected. Reference lag-one autocorrelation is the lag-one product sum divided by the full centered sum of squares. It does not identify a noise model.
